@@ -359,17 +359,13 @@ body.drawer-open { overflow: hidden; }
 @media (min-width: 1600px) { .site-shell { padding: 20px 24px 0; } }
 
 /* Let inner content breathe on ultra-wide while the stage spans the viewport */
-.hero-stage > nav,
 .hero-stage > .mobile-drawer { max-width: 1400px; margin-inline: auto; }
 @media (min-width: 768px) {
-  .site-header {
+  .hero-stage > nav.site-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   }
-  .site-header > div:last-child { justify-self: end; }
-}
-@media (min-width: 1600px) {
-  .hero-stage > nav { max-width: 1600px; }
+  .hero-stage > nav.site-header > div:last-child { justify-self: end; }
 }
 
 /* ==========================================================================
