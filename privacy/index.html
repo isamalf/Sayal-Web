@@ -99,6 +99,9 @@
       </div>
     </nav>
     <div id="mobile-drawer" class="mobile-drawer md:hidden">
+      <button class="mobile-drawer-close" type="button" aria-label="Close menu">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
       <a href="/#features" data-i18n="nav_app">App</a>
       <a href="/#faq" data-i18n="nav_faq">Questions</a>
       <a href="/#contact" data-i18n="nav_contact">Contact</a>
@@ -109,7 +112,7 @@
     <div class="relative z-10 max-w-4xl mx-auto text-center pt-10 sm:pt-14">
       <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-black/5 shadow-sm text-[12px] font-semibold text-sayal mb-5">Legal</span>
       <h1 class="text-[34px] sm:text-[46px] font-extrabold tracking-[-0.035em] leading-[1.05]">Privacy Policy</h1>
-      <p class="mt-3 text-[13px] text-muted">Last updated: 9 November 2026</p>
+      <p class="mt-3 text-[13px] text-muted">Last updated: December 2026</p>
     </div>
   </header>
   <main class="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
@@ -132,28 +135,29 @@
         </nav>
       </aside>
       <article class="legal-body minimal-card max-w-4xl mx-auto p-6 sm:p-10">
-<div class="notice"><strong>In short:</strong> Sayal makes investing easier with a simple app for your linked brokerage account and personal wealth goals. We collect the details needed to run Sayal, never sell your personal data, and let you delete your account from inside the app.</div>
+<div class="notice"><strong>In short:</strong> Sayal is an educational investing platform for simulated practice, savings goals and market information, with optional linked brokerage access. We collect the information needed to provide Sayal, never sell your personal data, and let you delete your account in the app.</div>
 
 <h2 id="who-we-are">Who we are</h2>
 <p>Sayal ("we", "us") operates the Sayal mobile application and the website at <a href="https://sayal.qa">sayal.qa</a>. You can reach us at <a href="mailto:support@sayal.qa">support@sayal.qa</a>.</p>
 
 <h2 id="what-sayal-is-and-is-not">What Sayal is, and is not</h2>
-<p>Sayal is a financial technology application and software tool that makes it easy to link your brokerage account, follow your US stock investments, and set personal wealth and savings goals. You can use Sayal in Arabic or English and view prices in QAR or USD for convenience. If you choose, Practice Mode lets you learn risk-free with virtual money. Sayal is not a broker-dealer, bank, or investment adviser, does not custody funds, and does not provide investment advice. Live brokerage services and trade execution are provided by your linked third-party brokerage account at your direction.</p>
+<p>Sayal is a software and educational investing platform for simulated paper trading, savings goals, market data visualization and AI-generated educational research. You can use Sayal in Arabic or English and view prices in QAR or USD for convenience. You may optionally authorize an OAuth connection to a third-party brokerage. Sayal is not a broker-dealer, bank or investment adviser, does not custody funds and does not provide investment advice; any live brokerage services and trade execution are provided by your linked broker under its own terms and privacy policy.</p>
 
 <h2 id="information-we-collect">Information we collect</h2>
 <ul>
-  <li><strong>Account details you provide:</strong> first and last name, email address, mobile phone number, date of birth, country of residence, preferred language, and your Sayal account password (stored only as a salted Argon2 hash; we cannot read it).</li>
-  <li><strong>Your choices:</strong> whether you have agreed to receive marketing from us, and, if you tell us, how you heard about Sayal.</li>
-  <li><strong>Activity in the app:</strong> your personal goals and, if you use Practice Mode, simulated orders, positions, watchlist and history.</li>
-  <li><strong>Linked brokerage account (optional):</strong> if you link your account via OAuth, Sayal stores only the encrypted OAuth access and refresh tokens needed to display your portfolio and pass your self-directed trade instructions to your connected third-party brokerage. We never collect or see your brokerage password or bank credentials.</li>
-  <li><strong>Technical data:</strong> IP address and basic request logs used for security, abuse prevention and rate limiting.</li>
+  <li><strong>Account details:</strong> your email address, full name, country and currency preferences, and your Sayal account password (stored only as a salted Argon2 hash; we cannot read it). You may optionally provide a phone number and date of birth; date of birth is used for 18+ age verification.</li>
+  <li><strong>In-app information:</strong> your simulated practice portfolios, savings goals, watchlists and related app activity.</li>
+  <li><strong>Linked brokerage account (optional):</strong> if you authorize an OAuth connection, Sayal stores encrypted OAuth access and refresh tokens and receives the brokerage information needed to show your linked account. We never collect or see your brokerage password or bank credentials.</li>
+  <li><strong>Device and service information:</strong> device push notification tokens for FCM/APNs delivery, crash diagnostics, anonymized product analytics, IP address and basic request logs used for security, abuse prevention and rate limiting.</li>
 </ul>
-<p>We do not collect government identification numbers, bank credentials, card details or precise location.</p>
+<p>We do not collect government identification numbers, bank credentials, payment card details or precise location.</p>
 
 <h2 id="how-we-use-it">How we use it</h2>
 <ul>
   <li>To create and operate your account and keep you signed in.</li>
-  <li>To send essential service emails, such as password resets.</li>
+  <li>To provide AI-generated educational Stock Briefs, Portfolio Health checks and Goal Strategist plans when you choose to use those features and consent to the required data sharing.</li>
+  <li>To deliver push notifications, diagnose crashes and understand anonymized product usage.</li>
+  <li>To send essential service emails, including 6-digit verification codes, password resets and account security alerts.</li>
   <li>To understand interest in Sayal and, where you have consented, to contact you about Sayal, including future products. You can withdraw marketing consent at any time in Settings or by emailing us.</li>
   <li>To keep the service secure and prevent abuse.</li>
 </ul>
@@ -162,11 +166,15 @@
 <p>We process your data to perform our agreement with you (running your account), with your consent (marketing), and for our legitimate interests in operating a secure service and understanding demand for it.</p>
 
 <h2 id="who-we-share-it-with">Who we share it with</h2>
+<h3>Third-party AI processing</h3>
+<p>Sayal Pro and Sayal AI features use Google (Gemini API) to generate educational Stock Briefs, Portfolio Health checks and Goal Strategist plans. Before sending personal portfolio or goal data to Google Gemini, Sayal obtains your explicit in-app consent. The data sent may include ticker symbols, a portfolio allocation or holdings summary, goal targets and timelines, and your language or currency preference. We never send your name, email address, phone number, password or payment card details to Gemini for these features. You can revoke AI data sharing at any time in <strong>Settings → Privacy &amp; AI</strong>. Paid Gemini API requests are governed by Google's commercial API data protection terms and are not used to train public models.</p>
+<h3>Third-party service providers</h3>
 <ul>
-  <li><strong>Licensed third-party market data providers</strong> — provide the market quotes and calendars shown in the app. We may send them the stock symbols being viewed; we do not send them your personal details for this purpose.</li>
-  <li><strong>Your connected third-party brokerage</strong> — when you link your account, it provides the portfolio data you ask to view and receives your self-directed trade instructions for execution at your direction.</li>
-  <li><strong>Mailgun</strong> — delivers our transactional emails (your email address and the message content).</li>
-  <li><strong>Hosting providers</strong> — our servers and database run on cloud infrastructure in the United States.</li>
+  <li><strong>Google (Gemini API &amp; Firebase):</strong> AI educational summaries, push notification delivery through Firebase Cloud Messaging (FCM), and crash reporting through Firebase Crashlytics.</li>
+  <li><strong>RevenueCat, Apple App Store and Google Play:</strong> subscription management and billing verification. Sayal never sees or stores credit card numbers.</li>
+  <li><strong>Alpaca Securities LLC:</strong> market data and, if you choose, user-authorized live brokerage OAuth linking. Brokerage KYC, custody and real-money execution take place exclusively on Alpaca's platform under Alpaca's own privacy policy.</li>
+  <li><strong>Mailgun:</strong> transactional security emails, including 6-digit verification codes, password resets and account security alerts.</li>
+  <li><strong>Fly.io:</strong> cloud hosting and encrypted PostgreSQL database infrastructure.</li>
 </ul>
 <p>We do not sell your personal data and we do not share it with advertisers or data brokers.</p>
 
@@ -177,7 +185,7 @@
 <p>We keep your account data for as long as your account exists. When you delete your account, your profile, sessions, simulated orders, positions and history are permanently deleted from our live database immediately; residual copies in encrypted backups are purged within 30 days. Security logs are retained for up to 90 days.</p>
 
 <h2 id="your-rights">Your rights</h2>
-<p>You can view and edit your name, phone number and marketing preference in Settings. You can delete your account, and with it all of your data, from <em>Settings → Delete account</em>, or by following <a href="../delete-account/">these instructions</a>. Depending on where you live you may also have rights to access, correct, port or restrict processing of your data, or to complain to a supervisory authority. Email us to exercise any of these.</p>
+<p>You can revoke AI data sharing in <strong>Settings → Privacy &amp; AI</strong> and disable push notifications in your device settings. You can request an export or ask questions about your data by emailing <a href="mailto:support@sayal.qa">support@sayal.qa</a>. You can permanently delete your account in <strong>Settings → Delete Account</strong> or at <a href="https://sayal.qa/delete-account">https://sayal.qa/delete-account</a>. Depending on where you live, you may also have rights to access, correct, port or restrict processing of your data, or to complain to a supervisory authority.</p>
 
 <h2 id="children">Children</h2>
 <p>Sayal is for adults. You must be at least 18 years old to create an account, and we verify age from the date of birth you provide. We do not knowingly collect data from anyone under 18; if you believe we have, contact us and we will delete it.</p>

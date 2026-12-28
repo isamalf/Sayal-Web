@@ -1,4 +1,4 @@
-/* Sayal shared: language engine + mobile drawer + QR. Used by all subpages. */
+/* Sayal shared: language engine + mobile drawer. Used by all subpages. */
 (function () {
   'use strict';
       const i18nPage = {
@@ -56,7 +56,7 @@
           label_email: 'Email',
           label_message: 'Message',
           btn_send: 'Send Message',
-          footer_disclaimer: 'Investing involves risk, including the possible loss of the money you invest. Past performance does not guarantee future results. Practice mode uses virtual funds only.'
+          footer_disclaimer: 'Investing involves risk, including the possible loss of the money you invest. Past performance does not guarantee future results. Practice mode uses virtual funds only. Contact <a href="mailto:support@sayal.qa">support@sayal.qa</a>.'
         },
         ar: {
           brand: 'سيال',
@@ -112,7 +112,7 @@
           label_email: 'البريد الإلكتروني',
           label_message: 'الرسالة',
           btn_send: 'إرسال الرسالة',
-          footer_disclaimer: 'ينطوي الاستثمار على مخاطر، بما في ذلك احتمال خسارة رأس المال المستثمر. الأداء السابق لا يضمن النتائج المستقبلية. وضع التدريب يستخدم أموالاً افتراضية فقط.'
+          footer_disclaimer: 'ينطوي الاستثمار على مخاطر، بما في ذلك احتمال خسارة رأس المال المستثمر. الأداء السابق لا يضمن النتائج المستقبلية. وضع التدريب يستخدم أموالاً افتراضية فقط. للدعم: <a href="mailto:support@sayal.qa">support@sayal.qa</a>.'
         }
       }
   var langBtn = document.getElementById('global-lang-btn');
@@ -154,30 +154,26 @@
   var btn = document.getElementById('mobile-menu-btn');
   var drawer = document.getElementById('mobile-drawer');
   if (btn && drawer) {
+    var closeDrawer = function () {
+      drawer.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+      document.body.classList.remove('drawer-open');
+    };
     btn.addEventListener('click', function () {
       var open = drawer.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       document.body.classList.toggle('drawer-open', open);
     });
+    var closeBtn = drawer.querySelector('.mobile-drawer-close');
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
     drawer.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        drawer.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('drawer-open');
-      });
+      a.addEventListener('click', closeDrawer);
     });
-  }
-
-  var qt = document.getElementById('qr-target');
-  if (qt && typeof window.qrcode === 'function') {
-    try {
-      var qr = window.qrcode(0, 'M');
-      qr.addData('https://sayal.qa/download/');
-      qr.make();
-      qt.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 0, scalable: true });
-      var svg = qt.querySelector('svg');
-      if (svg) { svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%'); }
-    } catch (e) { qt.style.display = 'none'; }
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+    });
   }
 })();
 
