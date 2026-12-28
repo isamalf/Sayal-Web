@@ -361,11 +361,12 @@ body.drawer-open { overflow: hidden; }
 /* Let inner content breathe on ultra-wide while the stage spans the viewport */
 .hero-stage > .mobile-drawer { max-width: 1400px; margin-inline: auto; }
 @media (min-width: 768px) {
-  .hero-stage > nav.site-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  .hero-stage > nav.site-header > div:nth-child(2) {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
   }
-  .hero-stage > nav.site-header > div:last-child { justify-self: end; }
 }
 
 /* ==========================================================================
