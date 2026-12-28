@@ -22,6 +22,9 @@
           badge_start: 'Start Trading',
           eyebrow_faq: 'FAQs',
           eyebrow_contact: 'Say Hello',
+          support_eyebrow: 'We’re here to help',
+          support_heading: 'Help & Support',
+          support_subtitle: 'Need help with Sayal? Email us at <a class="text-[#26B84C] underline underline-offset-4" href="mailto:support@sayal.qa">support@sayal.qa</a> or fill out the form below. Share a few details and our team will get back to you.',
           ph_name: 'Your name',
           ph_email: 'you@example.com',
           ph_message: 'How can we help?',
@@ -78,6 +81,9 @@
           badge_start: 'ابدأ التداول',
           eyebrow_faq: 'الأسئلة الشائعة',
           eyebrow_contact: 'تواصل معنا',
+          support_eyebrow: 'نحن هنا لمساعدتك',
+          support_heading: 'المساعدة والدعم',
+          support_subtitle: 'هل تحتاج إلى مساعدة بشأن سيال؟ راسلنا عبر <a class="text-[#26B84C] underline underline-offset-4" href="mailto:support@sayal.qa">support@sayal.qa</a> أو املأ النموذج أدناه. أرسل لنا بعض التفاصيل وسيرد عليك فريقنا.',
           ph_name: 'الاسم الكامل',
           ph_email: 'بريدك الإلكتروني',
           ph_message: 'كيف يمكننا مساعدتك؟',
@@ -148,6 +154,38 @@
   if (langBtn) {
     langBtn.addEventListener('click', function () {
       applyLang(currentLang === 'en' ? 'ar' : 'en');
+    });
+  }
+
+  var contactForm = document.getElementById('contact-form');
+  var formStatus = document.getElementById('form-status');
+  if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      var isArabic = document.documentElement.lang === 'ar';
+      formStatus.classList.remove('hidden');
+      formStatus.textContent = isArabic ? 'جارٍ إرسال رسالتك...' : 'Sending your message...';
+      try {
+        var response = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { Accept: 'application/json' }
+        });
+        if (response.ok) {
+          formStatus.textContent = isArabic
+            ? 'شكراً لك! تم استلام رسالتك بنجاح.'
+            : 'Thank you! Your message has been sent.';
+          contactForm.reset();
+        } else {
+          formStatus.textContent = isArabic
+            ? 'تعذر الإرسال حالياً، يرجى المحاولة لاحقاً.'
+            : 'Could not send right now. Please try again shortly.';
+        }
+      } catch (error) {
+        formStatus.textContent = isArabic
+          ? 'خطأ في الاتصال، يرجى المحاولة مرة أخرى.'
+          : 'Network error. Please try again.';
+      }
     });
   }
 
