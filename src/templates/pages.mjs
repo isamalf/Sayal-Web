@@ -2,6 +2,7 @@ import { SITE, UI } from '../data/site.mjs';
 import { HOME, PAGES } from '../data/home.mjs';
 import { STOCKS } from '../data/stocks.mjs';
 import { STOCK_INSIGHTS } from '../data/stock-insights.mjs';
+import { MARKET_HOURS_PAGE } from '../data/market-hours.mjs';
 import { esc, storePills, renderFaq, baseJsonLd, renderLayout } from './layout.mjs';
 
 function stockCardBadge(st, lang) {
@@ -155,7 +156,7 @@ export function renderHome(lang) {
               <span class="status-dot" data-dot aria-hidden="true"></span>
               <span data-label>${isAr ? 'السوق الأمريكي بتوقيت الدوحة' : 'US Market Hours (Doha AST)'}</span>
             </span>
-            <a href="${isAr ? '/ar/guides/us-market-hours-qatar/' : '/guides/us-market-hours-qatar/'}" class="obsidian-hours-link">${isAr ? 'أوقات الافتتاح في قطر والخليج ←' : 'Qatar &amp; GCC opening hours →'}</a>
+            <a href="${isAr ? '/ar/us-market-hours/' : '/us-market-hours/'}" class="obsidian-hours-link">${isAr ? 'أوقات الافتتاح في قطر والخليج ←' : 'Qatar &amp; GCC opening hours →'}</a>
           </div>
         </div>
         <a href="${marketsHref}" class="obsidian-link-shine">
@@ -477,7 +478,7 @@ export function renderMarkets(lang) {
           `).join('')}
         </div>
         <div class="hours-card-foot">
-          <a href="${isAr ? '/ar/guides/us-market-hours-qatar/' : '/guides/us-market-hours-qatar/'}" class="email-link">${esc(d.hoursGuideLabel)}</a>
+          <a href="${isAr ? '/ar/us-market-hours/' : '/us-market-hours/'}" class="email-link">${esc(d.hoursGuideLabel)}</a>
         </div>
       </section>
 
@@ -626,7 +627,7 @@ export function renderStockPage(stock, lang) {
           <h2 class="h3">${isAr ? `سياق المستثمر في قطر والخليج` : `Qatar &amp; GCC investor context`}</h2>
           <p>${esc(insightLang.gccContext)}</p>
           <p class="insight-links">
-            <a href="${guidesHref}us-market-hours-qatar/">${isAr ? 'جدول ساعات السوق الأمريكي بتوقيت قطر ←' : 'US market hours in Qatar &amp; GCC time →'}</a>
+            <a href="${isAr ? '/ar/us-market-hours/' : '/us-market-hours/'}">${isAr ? 'جدول ساعات السوق الأمريكي والعطلات بتوقيت قطر ←' : 'Live US market hours, holidays &amp; 24h schedule →'}</a>
             <a href="${guidesHref}aaoifi-halal-stocks/">${isAr ? 'كيف يعمل فحص معيار أيوفي 21 ←' : 'How AAOIFI Standard 21 screening works →'}</a>
           </p>
         </div>
@@ -721,6 +722,159 @@ export function renderStockPage(stock, lang) {
     title: info.metaTitle,
     description: info.metaDesc,
     activeNav: marketsHref,
+    jsonLd,
+    showStickyPill: true,
+    content
+  });
+}
+
+/* ============================================================================
+   5B. DEDICATED US MARKET HOURS PAGE (/us-market-hours/ & /ar/us-market-hours/)
+       NOT IN HEADER NAV · BUILT FOR GOOGLE & AI SEARCH DOMINANCE
+   ============================================================================ */
+export function renderMarketHoursPage(lang) {
+  const isAr = lang === 'ar';
+  const d = MARKET_HOURS_PAGE[lang];
+  const path = isAr ? '/ar/us-market-hours/' : '/us-market-hours/';
+  const homeHref = isAr ? '/ar/' : '/';
+  const marketsHref = isAr ? '/ar/markets/' : '/markets/';
+
+  const content = `
+  <section class="section-tight">
+    <div class="container-read">
+      <a href="${marketsHref}" class="back-link">${isAr ? '← جميع الأسواق' : '← All Markets'}</a>
+
+      <span class="kicker" style="display:block;margin-top:16px;">${esc(d.kicker)}</span>
+      <h1 class="h1-page" style="margin-top:8px;">${esc(d.h1)}</h1>
+      <p class="sub-page">${esc(d.sub)}</p>
+
+      <!-- 1. Live Institutional Status & Clocks Card (Obsidian) -->
+      <div class="mh-live-card" id="market-hours-live">
+        <div class="mh-live-top">
+          <div class="mh-status-row">
+            <span class="status-dot" data-mh-dot aria-hidden="true"></span>
+            <strong class="mh-status-title" data-mh-title>${isAr ? 'جارٍ التحقق من حالة السوق...' : 'Checking live NYSE & NASDAQ status...'}</strong>
+          </div>
+          <span class="mh-countdown-pill tabular" data-mh-countdown></span>
+        </div>
+        <p class="mh-status-sub" data-mh-sub>${isAr ? 'يحتسب عطلة نهاية الأسبوع، العطلات الأمريكية الرسمية، وجلسات التداول الممتدة تلقائياً.' : 'Automatically accounts for weekends, all 10 official US market holidays, early closes, and extended sessions.'}</p>
+
+        <div class="mh-clocks-grid">
+          <div class="mh-clock-box">
+            <span class="mh-clock-lbl">${esc(d.dohaClockLabel)}</span>
+            <strong class="mh-clock-val tabular" data-mh-doha>--:--</strong>
+          </div>
+          <div class="mh-clock-box">
+            <span class="mh-clock-lbl">${esc(d.nyClockLabel)}</span>
+            <strong class="mh-clock-val tabular" dir="ltr" data-mh-ny>--:--</strong>
+          </div>
+        </div>
+        <p class="mh-dst-note" data-mh-dst></p>
+      </div>
+
+      <!-- 2. All 4 US Trading Sessions (Pre-Market, Regular, After-Hours, Overnight 24h) -->
+      <div style="margin-top:44px;">
+        <h2 class="h2">${esc(d.sessionsTitle)}</h2>
+        <p class="sub-page" style="font-size:0.95rem;">${esc(d.sessionsSub)}</p>
+
+        <div class="mh-sessions-list">
+          ${d.sessions.map((s) => `
+            <article class="mh-session-card">
+              <div class="mh-session-head">
+                <h3 class="h3">${esc(s.name)}</h3>
+                <span class="type-tag">${esc(s.badge)}</span>
+              </div>
+              <div class="mh-session-times">
+                <div>
+                  <span class="mh-t-lbl">${isAr ? 'قطر، السعودية، الكويت، البحرين، الأردن (UTC+3)' : 'Qatar, KSA, Kuwait, Bahrain & Jordan (UTC+3)'}</span>
+                  <span class="mh-t-val tabular">${isAr ? 'صيفاً' : 'Summer'}: <strong>${esc(s.utc3Summer)}</strong> · ${isAr ? 'شتاءً' : 'Winter'}: <strong>${esc(s.utc3Winter)}</strong></span>
+                </div>
+                <div>
+                  <span class="mh-t-lbl">${isAr ? 'الإمارات وعُمان (UTC+4)' : 'UAE & Oman (UTC+4)'}</span>
+                  <span class="mh-t-val tabular">${isAr ? 'صيفاً' : 'Summer'}: <strong>${esc(s.utc4Summer)}</strong> · ${isAr ? 'شتاءً' : 'Winter'}: <strong>${esc(s.utc4Winter)}</strong></span>
+                </div>
+                <div>
+                  <span class="mh-t-lbl">${isAr ? 'نيويورك (ET)' : 'New York (ET)'}</span>
+                  <span class="mh-t-val tabular">${esc(s.ny)}</span>
+                </div>
+              </div>
+              <p class="mh-session-note">${esc(s.note)}</p>
+            </article>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- 3. Clear 24-Hour / Overnight US Trading Explainer -->
+      <article class="insight-card" style="margin-top:32px;">
+        <h2 class="h3">${esc(d.overnightTitle)}</h2>
+        <p style="margin:10px 0 0;font-size:0.95rem;line-height:1.72;color:var(--muted);">${esc(d.overnightBody)}</p>
+      </article>
+
+      <!-- 4. Official 2027 NYSE & NASDAQ Holiday Calendar -->
+      <div style="margin-top:44px;">
+        <h2 class="h2">${esc(d.holidaysTitle)}</h2>
+        <p class="sub-page" style="font-size:0.95rem;">${esc(d.holidaysSub)}</p>
+        <div class="mh-holidays-card">
+          ${d.holidays.map((h) => `
+            <div class="mh-holiday-row">
+              <span class="mh-hol-date tabular">${esc(h.date)}</span>
+              <span class="mh-hol-name">${esc(h.name)}</span>
+              <span class="mh-hol-status">${esc(h.status)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- 5. Quiet Obsidian Sayal App CTA -->
+      <div class="teaser-card" style="margin-top:36px;">
+        <h2 class="h2" style="color:#FFFFFF;font-size:clamp(1.25rem,2.4vw,1.625rem);">${esc(d.ctaTitle)}</h2>
+        <p>${esc(d.ctaSub)}</p>
+        <div style="margin-top:20px;">${storePills(lang, 'dark', false)}</div>
+      </div>
+
+      <!-- 6. 6 High-Intent Market Timing FAQs -->
+      <div style="margin-top:48px;">
+        <h2 class="h2">${isAr ? 'أسئلة شائعة حول أوقات السوق الأمريكي' : 'US Market Hours FAQ'}</h2>
+        ${renderFaq(d.faqs)}
+      </div>
+    </div>
+  </section>`;
+
+  const jsonLd = baseJsonLd(lang, [
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE.origin}${path}#webpage`,
+      url: `${SITE.origin}${path}`,
+      name: d.metaTitle,
+      description: d.metaDesc,
+      inLanguage: lang,
+      dateModified: SITE.lastMod
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${SITE.origin}${homeHref}` },
+        { '@type': 'ListItem', position: 2, name: isAr ? 'الأسواق' : 'Markets', item: `${SITE.origin}${marketsHref}` },
+        { '@type': 'ListItem', position: 3, name: d.h1, item: `${SITE.origin}${path}` }
+      ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: d.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }
+  ]);
+
+  return renderLayout({
+    lang,
+    path,
+    enPath: '/us-market-hours/',
+    arPath: '/ar/us-market-hours/',
+    title: d.metaTitle,
+    description: d.metaDesc,
     jsonLd,
     showStickyPill: true,
     content

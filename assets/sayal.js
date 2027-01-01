@@ -301,45 +301,250 @@
     }
   }
 
-  /* 8. Lightweight Live Doha NYSE/NASDAQ Market Status Clock + Next Bell Countdown */
+  /* 8. Institutional NYSE/NASDAQ Calendar, Holiday, Early-Close & 4-Session Engine */
   var statusPills = document.querySelectorAll('[data-doha-status]');
   var countdownEls = document.querySelectorAll('[data-doha-countdown]');
-  if (statusPills.length || countdownEls.length) {
-    var updateClock = function () {
-      var parts = {};
+  var mhRoot = document.getElementById('market-hours-live');
+  if (statusPills.length || countdownEls.length || mhRoot) {
+    var pad2 = function (n) { return n < 10 ? '0' + n : String(n); };
+    var ymd = function (y, m, d) { return y + '-' + pad2(m) + '-' + pad2(d); };
+    var utcDow = function (y, m, d) { return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); };
+    var nthDow = function (y, m, dow, n) {
+      var first = utcDow(y, m, 1);
+      var day = 1 + ((dow - first + 7) % 7) + (n - 1) * 7;
+      return ymd(y, m, day);
+    };
+    var lastDow = function (y, m, dow) {
+      var lastDate = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      var ld = utcDow(y, m, lastDate);
+      return ymd(y, m, lastDate - ((ld - dow + 7) % 7));
+    };
+    var observed = function (y, m, d) {
+      var dt = new Date(Date.UTC(y, m - 1, d));
+      var w = dt.getUTCDay();
+      if (w === 6) dt.setUTCDate(dt.getUTCDate() - 1);
+      else if (w === 0) dt.setUTCDate(dt.getUTCDate() + 1);
+      return ymd(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+    };
+    var goodFriday = function (y) {
+      var a = y % 19, b = Math.floor(y / 100), c = y % 100;
+      var d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+      var g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+      var i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+      var m = Math.floor((a + 11 * h + 22 * l) / 451);
+      var mo = Math.floor((h + l - 7 * m + 114) / 31);
+      var da = ((h + l - 7 * m + 114) % 31) + 1;
+      var dt = new Date(Date.UTC(y, mo - 1, da - 2));
+      return ymd(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+    };
+    var holidaysForYear = function (y) {
+      var map = {};
+      var add = function (k, en, ar) { map[k] = { en: en, ar: ar }; };
+      add(observed(y, 1, 1), "New Year's Day", 'عطلة رأس السنة');
+      add(observed(y + 1, 1, 1), "New Year's Day", 'عطلة رأس السنة');
+      add(nthDow(y, 1, 1, 3), 'Martin Luther King Jr. Day', 'عطلة مارتن لوثر كينغ');
+      add(nthDow(y, 2, 1, 3), "Presidents' Day", 'عطلة يوم الرؤساء');
+      add(goodFriday(y), 'Good Friday', 'عطلة الجمعة العظيمة');
+      add(lastDow(y, 5, 1), 'Memorial Day', 'عطلة يوم الذكرى');
+      add(observed(y, 6, 19), 'Juneteenth Holiday', 'عطلة Juneteenth');
+      add(observed(y, 7, 4), 'Independence Day', 'عطلة عيد الاستقلال الأمريكي');
+      add(nthDow(y, 9, 1, 1), 'Labor Day', 'عطلة عيد العمال الأمريكي');
+      add(nthDow(y, 11, 4, 4), 'Thanksgiving Day', 'عطلة عيد الشكر');
+      add(observed(y, 12, 25), 'Christmas Day', 'عطلة الكريسماس');
+      return map;
+    };
+    var earlyClosesForYear = function (y) {
+      var map = {};
+      var th = nthDow(y, 11, 4, 4).split('-').map(Number);
+      var bf = new Date(Date.UTC(th[0], th[1] - 1, th[2] + 1));
+      map[ymd(bf.getUTCFullYear(), bf.getUTCMonth() + 1, bf.getUTCDate())] = { en: 'Day After Thanksgiving (1:00 PM ET close)', ar: 'إغلاق مبكر (اليوم التالي لعيد الشكر)' };
+      var jul3Dow = utcDow(y, 7, 3);
+      if (jul3Dow >= 1 && jul3Dow <= 4) map[ymd(y, 7, 3)] = { en: 'Independence Day Eve (1:00 PM ET close)', ar: 'إغلاق مبكر (عشية عيد الاستقلال)' };
+      var dec24Dow = utcDow(y, 12, 24);
+      if (dec24Dow >= 1 && dec24Dow <= 4) map[ymd(y, 12, 24)] = { en: 'Christmas Eve (1:00 PM ET close)', ar: 'إغلاق مبكر (عشية الكريسماس)' };
+      return map;
+    };
+
+    var getNyParts = function (dateObj) {
+      var p = {};
       new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short'
-      }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
-      var mins = Number(parts.hour) * 60 + Number(parts.minute);
-      var isWknd = parts.weekday === 'Sat' || parts.weekday === 'Sun';
-      var open = !isWknd && mins >= 570 && mins < 960;
-      var isEdt = (parts.timeZoneName || '').indexOf('EDT') !== -1;
-      var hours = isEdt ? (IS_AR ? '4:30 م – 11:00 م الدوحة' : '4:30 PM – 11:00 PM Doha') : (IS_AR ? '5:30 م – 12:00 ص الدوحة' : '5:30 PM – 12:00 AM Doha');
-      var label = (open ? (IS_AR ? 'السوق الأمريكي مفتوح' : 'US Market Open') : (IS_AR ? 'السوق الأمريكي مغلق' : 'US Market Closed')) + ' · ' + hours;
+        timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+        weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short'
+      }).formatToParts(dateObj).forEach(function (x) { p[x.type] = x.value; });
+      return p;
+    };
+
+    var nextRegularOpen = function (now) {
+      // Search forward up to 8 days in NY calendar for the next non-holiday Mon–Fri 09:30 ET
+      var base = new Date(now.getTime());
+      for (var d = 0; d <= 8; d++) {
+        var probe = new Date(base.getTime() + d * 86400000);
+        var p = getNyParts(probe);
+        var y = Number(p.year), mo = Number(p.month), da = Number(p.day);
+        var key = ymd(y, mo, da);
+        var hols = holidaysForYear(y);
+        if (p.weekday === 'Sat' || p.weekday === 'Sun' || hols[key]) continue;
+        var minsNow = Number(p.hour) * 60 + Number(p.minute);
+        if (d === 0 && minsNow >= 570) continue;
+        var isEdt = (p.timeZoneName || '').indexOf('EDT') !== -1;
+        // Build exact UTC timestamp for 09:30 ET (EDT=UTC-4 -> 13:30 UTC; EST=UTC-5 -> 14:30 UTC)
+        var openUtc = Date.UTC(y, mo - 1, da, isEdt ? 13 : 14, 30, 0);
+        var diffMins = Math.max(1, Math.round((openUtc - now.getTime()) / 60000));
+        return { diffMins: diffMins, isEdt: isEdt, openDate: new Date(openUtc) };
+      }
+      return null;
+    };
+
+    var fmtDuration = function (totalMins) {
+      var days = Math.floor(totalMins / 1440);
+      var hrs = Math.floor((totalMins % 1440) / 60);
+      var mins = totalMins % 60;
+      if (IS_AR) {
+        if (days > 0) return days + ' ي ' + hrs + ' س ' + mins + ' د';
+        return hrs + ' س ' + mins + ' د';
+      }
+      if (days > 0) return days + 'd ' + hrs + 'h ' + mins + 'm';
+      return hrs + 'h ' + mins + 'm';
+    };
+
+    var evaluateMarket = function (now) {
+      var p = getNyParts(now);
+      var y = Number(p.year), mo = Number(p.month), da = Number(p.day);
+      var key = ymd(y, mo, da);
+      var mins = Number(p.hour) * 60 + Number(p.minute);
+      var isEdt = (p.timeZoneName || '').indexOf('EDT') !== -1;
+      var hols = holidaysForYear(y);
+      var earlies = earlyClosesForYear(y);
+      var hol = hols[key] || null;
+      var early = earlies[key] || null;
+      var closeMins = early ? 780 : 960;
+      var afterEnd = early ? 1020 : 1200;
+      var regHours = isEdt
+        ? (IS_AR ? '4:30 م – 11:00 م الدوحة' : '4:30 PM – 11:00 PM Doha')
+        : (IS_AR ? '5:30 م – 12:00 ص الدوحة' : '5:30 PM – 12:00 AM Doha');
+
+      // Check tomorrow holiday for overnight sun-thu gate
+      var tom = getNyParts(new Date(now.getTime() + 86400000));
+      var tomKey = ymd(Number(tom.year), Number(tom.month), Number(tom.day));
+      var tomHol = holidaysForYear(Number(tom.year))[tomKey];
+
+      var state = 'closed'; // 'open' | 'extended' | 'closed'
+      var title = '';
+      var sub = '';
+      var countdown = '';
+
+      if (hol) {
+        state = 'closed';
+        title = IS_AR ? ('السوق الأمريكي مغلق · ' + hol.ar) : ('US Market Closed · ' + hol.en);
+        var nxtH = nextRegularOpen(now);
+        sub = IS_AR ? 'بورصتا نيويورك وناسداك مغلقتان اليوم لعطلة رسمية أمريكية.' : 'NYSE & NASDAQ are closed today for an official US market holiday.';
+        countdown = nxtH ? (IS_AR ? 'يفتح خلال ' + fmtDuration(nxtH.diffMins) : 'Opens in ' + fmtDuration(nxtH.diffMins)) : '';
+      } else if (p.weekday === 'Sat' || (p.weekday === 'Sun' && mins < 1200)) {
+        state = 'closed';
+        title = IS_AR ? 'السوق الأمريكي مغلق · عطلة نهاية الأسبوع' : 'US Market Closed · Weekend';
+        var nxtW = nextRegularOpen(now);
+        sub = IS_AR ? ('الجلسة الرسمية: الاثنين – الجمعة، ' + regHours) : ('Regular session: Mon–Fri, ' + regHours);
+        countdown = nxtW ? (IS_AR ? 'يفتح خلال ' + fmtDuration(nxtW.diffMins) : 'Opens in ' + fmtDuration(nxtW.diffMins)) : '';
+      } else if (p.weekday === 'Sun' && mins >= 1200) {
+        if (tomHol) {
+          state = 'closed';
+          title = IS_AR ? ('السوق الأمريكي مغلق · ' + tomHol.ar) : ('US Market Closed · ' + tomHol.en);
+          var nxtSh = nextRegularOpen(now);
+          sub = IS_AR ? 'الجلسة الليلية متوقفة بسبب العطلة الرسمية.' : 'Overnight trading is paused for the US market holiday.';
+          countdown = nxtSh ? (IS_AR ? 'يفتح خلال ' + fmtDuration(nxtSh.diffMins) : 'Opens in ' + fmtDuration(nxtSh.diffMins)) : '';
+        } else {
+          state = 'extended';
+          title = IS_AR ? 'جلسة 24 ساعة الليلية نشطة · الجلسة الرسمية مغلقة' : 'Overnight 24h Session · Regular Closed';
+          var nxtS = nextRegularOpen(now);
+          sub = IS_AR ? 'تداول ليلي محدود عبر وسطاء 24 ساعة قبل افتتاح الاثنين.' : 'Select stocks trade overnight via 24h ATS brokers ahead of Monday open.';
+          countdown = nxtS ? (IS_AR ? 'الافتتاح الرسمي خلال ' + fmtDuration(nxtS.diffMins) : 'Regular bell in ' + fmtDuration(nxtS.diffMins)) : '';
+        }
+      } else if (mins < 240) {
+        state = 'extended';
+        title = IS_AR ? 'جلسة 24 ساعة الليلية · ما قبل السوق قريباً' : 'Overnight 24h Session · Regular Closed';
+        var waitO = 570 - mins;
+        sub = IS_AR ? ('تبدأ جلسة ما قبل السوق قريباً، والافتتاح الرسمي ' + regHours) : ('Pre-Market starts at 4:00 AM ET · Regular: ' + regHours);
+        countdown = IS_AR ? ('الافتتاح الرسمي خلال ' + fmtDuration(waitO)) : ('Regular bell in ' + fmtDuration(waitO));
+      } else if (mins < 570) {
+        state = 'extended';
+        title = IS_AR ? 'جلسة ما قبل السوق مفتوحة' : 'Pre-Market Open · Regular Soon';
+        var waitP = 570 - mins;
+        sub = IS_AR ? ('تداول ممتد قبل الجرس الرسمي (' + regHours + ')') : ('Extended Pre-Market active · Regular: ' + regHours);
+        countdown = IS_AR ? ('الجرس الرسمي خلال ' + fmtDuration(waitP)) : ('Regular open in ' + fmtDuration(waitP));
+      } else if (mins < closeMins) {
+        state = 'open';
+        title = IS_AR ? ('السوق الأمريكي مفتوح الآن' + (early ? ' · إغلاق مبكر' : '')) : ('US Market Open Now' + (early ? ' · Early Close' : ''));
+        var rem = closeMins - mins;
+        sub = early ? (IS_AR ? early.ar : early.en) : (IS_AR ? ('الجلسة الرسمية لنيويورك وناسداك · ' + regHours) : ('NYSE & NASDAQ regular session · ' + regHours));
+        countdown = IS_AR ? ('يغلق خلال ' + fmtDuration(rem)) : ('Closes in ' + fmtDuration(rem));
+      } else if (mins < afterEnd) {
+        state = 'extended';
+        title = IS_AR ? 'جلسة ما بعد الإغلاق مفتوحة · الرسمي مغلق' : 'After-Hours Open · Regular Closed';
+        var nxtA = nextRegularOpen(now);
+        sub = IS_AR ? 'التداول الممتد بعد إغلاق الجلسة الرسمية نشط الآن.' : 'Extended After-Hours trading is active following the regular bell.';
+        countdown = nxtA ? (IS_AR ? 'الافتتاح القادم خلال ' + fmtDuration(nxtA.diffMins) : 'Next open in ' + fmtDuration(nxtA.diffMins)) : '';
+      } else if (p.weekday === 'Fri' || tomHol) {
+        state = 'closed';
+        title = IS_AR ? 'السوق الأمريكي مغلق · عطلة نهاية الأسبوع' : 'US Market Closed · Weekend';
+        var nxtF = nextRegularOpen(now);
+        sub = IS_AR ? ('تعود الجلسة الرسمية ' + regHours) : ('Regular trading resumes Mon–Fri, ' + regHours);
+        countdown = nxtF ? (IS_AR ? 'يفتح خلال ' + fmtDuration(nxtF.diffMins) : 'Opens in ' + fmtDuration(nxtF.diffMins)) : '';
+      } else {
+        state = 'extended';
+        title = IS_AR ? 'جلسة 24 ساعة الليلية · الجلسة الرسمية مغلقة' : 'Overnight 24h Session · Regular Closed';
+        var nxtN = nextRegularOpen(now);
+        sub = IS_AR ? 'جلسة 24 ساعة متاحة لأسهم مختارة عبر وسطاء محددين.' : 'Overnight 24h trading active on select US stocks via participating brokers.';
+        countdown = nxtN ? (IS_AR ? 'الافتتاح الرسمي خلال ' + fmtDuration(nxtN.diffMins) : 'Regular open in ' + fmtDuration(nxtN.diffMins)) : '';
+      }
+
+      var dohaTime = new Intl.DateTimeFormat(IS_AR ? 'ar-QA' : 'en-US', {
+        timeZone: 'Asia/Qatar', hour: '2-digit', minute: '2-digit', hour12: true
+      }).format(now);
+      var nyTime = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: true, timeZoneName: 'short'
+      }).format(now);
+
+      return { state: state, title: title, sub: sub, countdown: countdown, isEdt: isEdt, dohaTime: dohaTime, nyTime: nyTime };
+    };
+
+    // Expose evaluator for automated QA verification
+    window.__sayalEvalMarket = evaluateMarket;
+
+    var updateClock = function () {
+      var st = evaluateMarket(new Date());
+      var dotCls = 'status-dot' + (st.state === 'open' ? '' : (st.state === 'extended' ? ' extended' : ' closed'));
       statusPills.forEach(function (pill) {
         var dot = pill.querySelector('[data-dot]');
         var lbl = pill.querySelector('[data-label]');
-        if (dot) dot.className = 'status-dot' + (open ? '' : ' closed');
-        if (lbl) lbl.textContent = label;
+        if (dot) dot.className = dotCls;
+        if (lbl) lbl.textContent = st.title;
       });
-      if (countdownEls.length) {
-        var cdText = '';
-        if (open) {
-          var rem = 960 - mins;
-          var h = Math.floor(rem / 60), m = rem % 60;
-          cdText = IS_AR ? ('يغلق خلال ' + h + ' س ' + m + ' د') : ('Closes in ' + h + 'h ' + m + 'm');
-        } else if (!isWknd && mins < 570) {
-          var wait = 570 - mins;
-          var wh = Math.floor(wait / 60), wm = wait % 60;
-          cdText = IS_AR ? ('يفتح اليوم خلال ' + wh + ' س ' + wm + ' د') : ('Opens today in ' + wh + 'h ' + wm + 'm');
-        } else {
-          cdText = IS_AR ? ('الجلسة القادمة: ' + hours) : ('Next session: ' + hours);
+      countdownEls.forEach(function (el) {
+        el.textContent = st.countdown;
+      });
+      if (mhRoot) {
+        var dotEl = mhRoot.querySelector('[data-mh-dot]');
+        var titleEl = mhRoot.querySelector('[data-mh-title]');
+        var subEl = mhRoot.querySelector('[data-mh-sub]');
+        var cdEl = mhRoot.querySelector('[data-mh-countdown]');
+        var dohaEl = mhRoot.querySelector('[data-mh-doha]');
+        var nyEl = mhRoot.querySelector('[data-mh-ny]');
+        var dstEl = mhRoot.querySelector('[data-mh-dst]');
+        if (dotEl) dotEl.className = dotCls;
+        if (titleEl) titleEl.textContent = st.title;
+        if (subEl) subEl.textContent = st.sub;
+        if (cdEl) cdEl.textContent = st.countdown;
+        if (dohaEl) dohaEl.textContent = st.dohaTime;
+        if (nyEl) nyEl.textContent = st.nyTime;
+        if (dstEl) {
+          dstEl.textContent = st.isEdt
+            ? (IS_AR ? 'التوقيت الصيفي الأمريكي (EDT · فرق 7 ساعات)' : 'US Daylight Time (EDT · Doha +7h)')
+            : (IS_AR ? 'التوقيت الشتوي الأمريكي (EST · فرق 8 ساعات)' : 'US Standard Time (EST · Doha +8h)');
         }
-        countdownEls.forEach(function (el) { el.textContent = cdText; });
       }
     };
     updateClock();
-    setInterval(updateClock, 60000);
+    setInterval(updateClock, 30000);
   }
 
   /* 9. Markets Directory Search & Filter */

@@ -18,6 +18,7 @@ import {
   renderDownload,
   renderInvite,
   renderMarkets,
+  renderMarketHoursPage,
   renderStockPage,
   renderGuidesHub,
   renderGuidePage,
@@ -63,11 +64,16 @@ registerIndexable('/ar/download/', { enPath: '/download/', arPath: '/ar/download
 writeRoute('/invite/', renderInvite('en'));
 writeRoute('/ar/invite/', renderInvite('ar'));
 
-// 4. Markets Directory (EN + AR)
+// 4. Markets Directory + Dedicated Live US Market Hours Page (EN + AR)
 writeRoute('/markets/', renderMarkets('en'));
 writeRoute('/ar/markets/', renderMarkets('ar'));
 registerIndexable('/markets/', { enPath: '/markets/', arPath: '/ar/markets/', priority: '0.9', changefreq: 'weekly' });
 registerIndexable('/ar/markets/', { enPath: '/markets/', arPath: '/ar/markets/', priority: '0.9', changefreq: 'weekly' });
+
+writeRoute('/us-market-hours/', renderMarketHoursPage('en'));
+writeRoute('/ar/us-market-hours/', renderMarketHoursPage('ar'));
+registerIndexable('/us-market-hours/', { enPath: '/us-market-hours/', arPath: '/ar/us-market-hours/', priority: '0.92', changefreq: 'weekly' });
+registerIndexable('/ar/us-market-hours/', { enPath: '/us-market-hours/', arPath: '/ar/us-market-hours/', priority: '0.92', changefreq: 'weekly' });
 
 // 5. 15 Flagship Bilingual Stock Pages (30 Pages)
 for (const stock of STOCKS) {
@@ -212,6 +218,7 @@ Support: ${SITE.email}
 - [Home (EN)](${SITE.origin}/) | [العربية](${SITE.origin}/ar/)
 - [Download (EN)](${SITE.origin}/download/) | [العربية](${SITE.origin}/ar/download/)
 - [US Markets Directory (EN)](${SITE.origin}/markets/) | [العربية](${SITE.origin}/ar/markets/)
+- [Live US Stock Market Hours, Holidays & 24h Schedule (EN)](${SITE.origin}/us-market-hours/) | [العربية](${SITE.origin}/ar/us-market-hours/)
 - [Investing Guides Hub (EN)](${SITE.origin}/guides/) | [العربية](${SITE.origin}/ar/guides/)
 - [Help & Support (EN)](${SITE.origin}/help-support/) | [العربية](${SITE.origin}/ar/help-support/)
 

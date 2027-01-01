@@ -20,6 +20,7 @@ Support: support@sayal.qa
 - [Home (EN)](https://sayal.qa/) | [العربية](https://sayal.qa/ar/)
 - [Download (EN)](https://sayal.qa/download/) | [العربية](https://sayal.qa/ar/download/)
 - [US Markets Directory (EN)](https://sayal.qa/markets/) | [العربية](https://sayal.qa/ar/markets/)
+- [Live US Stock Market Hours, Holidays & 24h Schedule (EN)](https://sayal.qa/us-market-hours/) | [العربية](https://sayal.qa/ar/us-market-hours/)
 - [Investing Guides Hub (EN)](https://sayal.qa/guides/) | [العربية](https://sayal.qa/ar/guides/)
 - [Help & Support (EN)](https://sayal.qa/help-support/) | [العربية](https://sayal.qa/ar/help-support/)
 
