@@ -19,10 +19,7 @@ import {
   renderInvite,
   renderMarkets,
   renderStockPage,
-  renderCalculatorPage,
-  renderMarketHoursPage,
-  renderBlogHub,
-  renderArticlePage,
+  renderGuidePage,
   renderSupportPage,
   renderLegalPage,
   renderDeleteAccountPage
@@ -49,63 +46,29 @@ function registerIndexable(urlPath, { enPath = null, arPath = null, priority = '
   sitemapEntries.push({ urlPath, enPath, arPath, priority, changefreq });
 }
 
-// 1. Core Bilingual Pages (EN + AR)
+// 1. Homepage (EN + AR)
 writeRoute('/', renderHome('en'));
 writeRoute('/ar/', renderHome('ar'));
 registerIndexable('/', { enPath: '/', arPath: '/ar/', priority: '1.0', changefreq: 'weekly' });
 registerIndexable('/ar/', { enPath: '/', arPath: '/ar/', priority: '1.0', changefreq: 'weekly' });
 
+// 2. Download (EN + AR)
 writeRoute('/download/', renderDownload('en'));
 writeRoute('/ar/download/', renderDownload('ar'));
 registerIndexable('/download/', { enPath: '/download/', arPath: '/ar/download/', priority: '0.9', changefreq: 'monthly' });
 registerIndexable('/ar/download/', { enPath: '/download/', arPath: '/ar/download/', priority: '0.9', changefreq: 'monthly' });
 
-// Invite pages (noindex, follow — excluded from sitemap)
+// 3. Invite (EN + AR — noindex, follow; excluded from sitemap.xml)
 writeRoute('/invite/', renderInvite('en'));
 writeRoute('/ar/invite/', renderInvite('ar'));
 
+// 4. Markets Directory (EN + AR)
 writeRoute('/markets/', renderMarkets('en'));
 writeRoute('/ar/markets/', renderMarkets('ar'));
 registerIndexable('/markets/', { enPath: '/markets/', arPath: '/ar/markets/', priority: '0.9', changefreq: 'weekly' });
 registerIndexable('/ar/markets/', { enPath: '/markets/', arPath: '/ar/markets/', priority: '0.9', changefreq: 'weekly' });
 
-writeRoute('/tools/qar-stock-calculator/', renderCalculatorPage('en'));
-writeRoute('/ar/tools/qar-stock-calculator/', renderCalculatorPage('ar'));
-registerIndexable('/tools/qar-stock-calculator/', { enPath: '/tools/qar-stock-calculator/', arPath: '/ar/tools/qar-stock-calculator/', priority: '0.9', changefreq: 'monthly' });
-registerIndexable('/ar/tools/qar-stock-calculator/', { enPath: '/tools/qar-stock-calculator/', arPath: '/ar/tools/qar-stock-calculator/', priority: '0.9', changefreq: 'monthly' });
-
-writeRoute('/tools/us-market-hours-qatar/', renderMarketHoursPage('en'));
-writeRoute('/ar/tools/us-market-hours-qatar/', renderMarketHoursPage('ar'));
-registerIndexable('/tools/us-market-hours-qatar/', { enPath: '/tools/us-market-hours-qatar/', arPath: '/ar/tools/us-market-hours-qatar/', priority: '0.9', changefreq: 'monthly' });
-registerIndexable('/ar/tools/us-market-hours-qatar/', { enPath: '/tools/us-market-hours-qatar/', arPath: '/ar/tools/us-market-hours-qatar/', priority: '0.9', changefreq: 'monthly' });
-
-writeRoute('/help-support/', renderSupportPage('en'));
-writeRoute('/ar/help-support/', renderSupportPage('ar'));
-registerIndexable('/help-support/', { enPath: '/help-support/', arPath: '/ar/help-support/', priority: '0.6', changefreq: 'monthly' });
-registerIndexable('/ar/help-support/', { enPath: '/help-support/', arPath: '/ar/help-support/', priority: '0.6', changefreq: 'monthly' });
-
-// 2. Bilingual SEO Blog Hub + 4 Articles (plus legacy /guides/ aliases pointing canonical to /blog/)
-writeRoute('/blog/', renderBlogHub('en'));
-writeRoute('/ar/blog/', renderBlogHub('ar'));
-registerIndexable('/blog/', { enPath: '/blog/', arPath: '/ar/blog/', priority: '0.9', changefreq: 'weekly' });
-registerIndexable('/ar/blog/', { enPath: '/blog/', arPath: '/ar/blog/', priority: '0.9', changefreq: 'weekly' });
-
-for (const guide of Object.values(GUIDES)) {
-  const enBlog = `/blog/${guide.slug}/`;
-  const arBlog = `/ar/blog/${guide.slug}/`;
-  writeRoute(enBlog, renderArticlePage(guide, 'en', 'blog'));
-  writeRoute(arBlog, renderArticlePage(guide, 'ar', 'blog'));
-  registerIndexable(enBlog, { enPath: enBlog, arPath: arBlog, priority: '0.85', changefreq: 'monthly' });
-  registerIndexable(arBlog, { enPath: enBlog, arPath: arBlog, priority: '0.85', changefreq: 'monthly' });
-
-  // Keep original /guides/ slugs alive (canonical -> /blog/<slug>/)
-  if (guide.slug === 'us-stocks-qatar' || guide.slug === 'aaoifi-halal-stocks') {
-    writeRoute(`/guides/${guide.slug}/`, renderArticlePage(guide, 'en', 'guides'));
-    writeRoute(`/ar/guides/${guide.slug}/`, renderArticlePage(guide, 'ar', 'guides'));
-  }
-}
-
-// 3. 15 Flagship Bilingual Stock & ETF Pages (30 Crawlable Pages)
+// 5. 15 Flagship Bilingual Stock Pages (30 Pages)
 for (const stock of STOCKS) {
   const enPath = `/stocks/${stock.slug}/`;
   const arPath = `/ar/stocks/${stock.slug}/`;
@@ -115,7 +78,23 @@ for (const stock of STOCKS) {
   registerIndexable(arPath, { enPath, arPath, priority: '0.85', changefreq: 'weekly' });
 }
 
-// 4. Verbatim Locked Legal Pages (EN)
+// 6. 2 Evergreen Guides (4 Pages)
+for (const guide of GUIDES) {
+  const enPath = `/guides/${guide.slug}/`;
+  const arPath = `/ar/guides/${guide.slug}/`;
+  writeRoute(enPath, renderGuidePage(guide, 'en', GUIDES));
+  writeRoute(arPath, renderGuidePage(guide, 'ar', GUIDES));
+  registerIndexable(enPath, { enPath, arPath, priority: '0.85', changefreq: 'monthly' });
+  registerIndexable(arPath, { enPath, arPath, priority: '0.85', changefreq: 'monthly' });
+}
+
+// 7. Support (EN + AR)
+writeRoute('/help-support/', renderSupportPage('en'));
+writeRoute('/ar/help-support/', renderSupportPage('ar'));
+registerIndexable('/help-support/', { enPath: '/help-support/', arPath: '/ar/help-support/', priority: '0.6', changefreq: 'monthly' });
+registerIndexable('/ar/help-support/', { enPath: '/help-support/', arPath: '/ar/help-support/', priority: '0.6', changefreq: 'monthly' });
+
+// 8. Verbatim Locked Legal Pages (EN)
 writeRoute('/privacy/', renderLegalPage({
   path: '/privacy/',
   title: 'Privacy Policy | Sayal',
@@ -150,7 +129,7 @@ writeRoute('/delete-account/', renderDeleteAccountPage({
 }));
 registerIndexable('/delete-account/', { priority: '0.3', changefreq: 'yearly' });
 
-// 5. robots.txt
+// 9. robots.txt (Allow major Search & AI Search bots)
 const robotsTxt = `User-agent: Googlebot
 Allow: /
 
@@ -182,7 +161,7 @@ Sitemap: ${SITE.origin}/sitemap.xml
 `;
 writeFileRel('robots.txt', robotsTxt);
 
-// 6. sitemap.xml
+// 10. sitemap.xml (Reciprocal hreflang EN + AR pairs, excluding /invite/)
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -204,49 +183,44 @@ ${sitemapEntries.map((entry) => {
 `;
 writeFileRel('sitemap.xml', sitemapXml);
 
-// 7. /llms.txt (<10 KB pure Markdown v2.1)
+// 11. /llms.txt (<8 KB Markdown index for ChatGPT, Perplexity, Claude, Gemini)
 const llmsTxt = `# Sayal (sayal.qa)
 
-> Bilingual (English and Arabic) financial software and educational market platform built in Qatar for tracking US stocks and ETFs natively in Qatari Riyals (QAR) and GCC currencies, practicing with 100,000 QAR virtual funds, reading Sayal AI educational briefs, and reviewing AAOIFI Standard 21 Shariah screening indicators.
+> Bilingual (English and Arabic) financial software built in Doha, Qatar. Track US stocks in QAR (official 3.64 QAR/USD peg), practice risk-free with 100,000 QAR in virtual funds, read Sayal AI briefs, check AAOIFI Standard 21 Halal status, and optionally link a separate regulated brokerage account.
 
+Slogan: Risk nothing. Learn everything. Then own it. (AR: لا تخاطر بشيء. تعلّم كل شيء. ثم امتلكه.)
 Last updated: ${SITE.lastMod}
 Official domain: ${SITE.origin}
 Languages: English (/) and Arabic (/ar/)
-Mobile apps: iOS (${SITE.appStoreUrl}) and Android (${SITE.googlePlayUrl})
+Apps: iOS (${SITE.appStoreUrl}) | Android (${SITE.googlePlayUrl})
 Support: ${SITE.email}
 
-## Regulatory Positioning
-Sayal is financial software and an educational market platform. Sayal is not a broker, bank, custodian, or investment adviser. Sayal does not custody client funds, execute trades on your behalf, or provide personalized investment or Shariah advice. Practice Mode uses 100,000 QAR in virtual funds with no cash value. Eligible users may optionally authorize an external brokerage link inside the app under that separate broker's own terms.
-
-## Free vs. Sayal Pro
-- Free tier: 100,000 QAR Practice Mode, native QAR (3.64 peg) and GCC currency display, wealth goal tracking, plus 3 free Sayal AI briefs and 3 free AAOIFI Standard 21 Halal checks every month.
-- Sayal Pro (optional App Store / Google Play subscription): Daily AI briefs, Halal checks, and portfolio insights.
+## Positioning & Limits
+- Software, not a broker: Sayal is financial software, not a broker, bank, custodian, or investment adviser. Sayal does not hold client funds or provide personalized investment or Shariah advice.
+- Practice Mode: Starts every account with 100,000 QAR in virtual practice funds with no cash value.
+- Free vs. Sayal Pro: Free users receive 3 free Sayal AI briefs and 3 free AAOIFI Halal checks every month; Sayal Pro unlocks daily access via App Store or Google Play subscription.
+- Optional brokerage linking: Eligible users may optionally connect a separate regulated external brokerage under that broker's own terms.
 
 ## Core Pages
-- [Home (EN)](${SITE.origin}/) | [Arabic (سيال)](${SITE.origin}/ar/): Overview, live US market tape, real iOS app screens, and FAQs.
-- [Download Hub (EN)](${SITE.origin}/download/) | [Arabic](${SITE.origin}/ar/download/): Official App Store & Google Play links.
-- [US Stocks & ETFs in QAR Directory (EN)](${SITE.origin}/markets/) | [Arabic](${SITE.origin}/ar/markets/): All 15 flagship US stocks and Islamic ETFs.
-- [Sayal Blog (EN)](${SITE.origin}/blog/) | [Arabic](${SITE.origin}/ar/blog/): Educational articles on US markets in QAR, AAOIFI Standard 21, and Shariah ETFs.
-- [Support Center (EN)](${SITE.origin}/help-support/) | [Arabic](${SITE.origin}/ar/help-support/): Instant support assistant & direct support team email.
+- [Home (EN)](${SITE.origin}/) | [العربية](${SITE.origin}/ar/)
+- [Download (EN)](${SITE.origin}/download/) | [العربية](${SITE.origin}/ar/download/)
+- [US Stocks in QAR Directory (EN)](${SITE.origin}/markets/) | [العربية](${SITE.origin}/ar/markets/)
+- [Help & Support (EN)](${SITE.origin}/help-support/) | [العربية](${SITE.origin}/ar/help-support/)
 
-## Interactive Tools
-- [US Market Hours in Qatar (EN)](${SITE.origin}/tools/us-market-hours-qatar/) | [Arabic](${SITE.origin}/ar/tools/us-market-hours-qatar/): Live Doha (AST) countdown in Days, Hours, Min, and Sec plus 2027 US market holidays.
-- [QAR Currency Reference (EN)](${SITE.origin}/tools/qar-stock-calculator/) | [Arabic](${SITE.origin}/ar/tools/qar-stock-calculator/): Reference QAR, KWD, JOD, OMR, and BHD currency converter.
+## Evergreen Guides
+${GUIDES.map((g) => `- [${g.en.h1}](${SITE.origin}/guides/${g.slug}/) | [العربية](${SITE.origin}/ar/guides/${g.slug}/): ${g.en.lead}`).join('\n')}
 
-## Blog Articles
-${Object.values(GUIDES).map((g) => `- [${g.en.h1}](${SITE.origin}/blog/${g.slug}/) | [Arabic](${SITE.origin}/ar/blog/${g.slug}/)`).join('\n')}
+## 15 Flagship US Stocks & ETFs in QAR (EN + AR)
+${STOCKS.map((s) => `- [${s.ticker} — ${s.en.shortName}](${SITE.origin}/stocks/${s.slug}/) | [العربية](${SITE.origin}/ar/stocks/${s.slug}/): ${s.exchange} · ${s.en.sector}`).join('\n')}
 
-## Flagship US Stocks & Islamic ETFs in QAR (EN + AR)
-${STOCKS.map((s) => `- [${s.ticker} (${s.en.shortName}) in QAR](${SITE.origin}/stocks/${s.slug}/) | [Arabic](${SITE.origin}/ar/stocks/${s.slug}/): ${s.exchange} · ${s.en.sector}`).join('\n')}
-
-## Legal & Account
+## Legal
 - [Privacy Policy](${SITE.origin}/privacy/)
 - [Terms of Service](${SITE.origin}/terms/)
 - [Delete Account](${SITE.origin}/delete-account/)
 `;
 writeFileRel('llms.txt', llmsTxt);
 
-// 8. .well-known & GitHub Pages .nojekyll
+// 12. .well-known Universal Links & App Links + Headers + .nojekyll
 const aasa = {
   applinks: {
     apps: [],
@@ -278,13 +252,7 @@ writeFileRel('_headers', `/.well-known/apple-app-site-association
 `);
 writeFileRel('.nojekyll', '');
 
-// Clean up unused legacy JS
-for (const obsolete of ['sayal.css', 'sayal-shared.js', 'assets/sayal-hero.js']) {
-  const full = path.join(ROOT, obsolete);
-  if (fs.existsSync(full)) fs.unlinkSync(full);
-}
-
-console.log(`Built Sayal static site cleanly:`);
+console.log(`Built sayal.qa cleanly:`);
 console.log(`- Indexable routes in sitemap.xml: ${sitemapEntries.length}`);
-console.log(`- Total HTML pages generated: ${sitemapEntries.length + 6} (incl. /invite/ & /guides/ aliases)`);
+console.log(`- Total HTML pages generated: ${sitemapEntries.length + 2} (incl. /invite/ & /ar/invite/)`);
 console.log(`- llms.txt size: ${Buffer.byteLength(llmsTxt, 'utf8')} bytes`);

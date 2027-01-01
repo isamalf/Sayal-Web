@@ -1,4 +1,4 @@
-import { SITE, UI, TICKER_TAPE_SYMBOLS } from '../data/site.mjs';
+import { SITE, UI } from '../data/site.mjs';
 
 export function esc(str) {
   return String(str)
@@ -8,47 +8,33 @@ export function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
-export function storeButtons(lang, variant = 'dark') {
+export function storePills(lang, theme = 'light', centered = false) {
   const t = UI[lang];
-  const cls = variant === 'light' ? 'store-btn store-btn-light' : 'store-btn';
-  return `<div class="btn-row">
-    <a href="${SITE.appStoreUrl}" target="_blank" rel="noopener noreferrer" class="${cls}" aria-label="${esc(t.storeAppleSmall + ' ' + t.storeAppleBig)}">
+  const appleCls = theme === 'dark' ? 'store-pill store-pill-on-dark' : 'store-pill store-pill-dark';
+  const googleCls = theme === 'dark' ? 'store-pill store-pill-on-dark-ghost' : 'store-pill store-pill-secondary';
+  return `<div class="btn-row${centered ? ' btn-row-center' : ''}">
+    <a href="${SITE.appStoreUrl}" target="_blank" rel="noopener noreferrer" class="${appleCls}" aria-label="${esc(t.appleLabel)}">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.41-.93-2.43-3.67zM14.8 5.09c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.95 2.79 1.02.08 2.05-.52 2.68-1.27z"/></svg>
-      <span class="store-btn-copy"><small>${esc(t.storeAppleSmall)}</small><strong>${esc(t.storeAppleBig)}</strong></span>
+      <span>${esc(t.appleLabel)}</span>
     </a>
-    <a href="${SITE.googlePlayUrl}" target="_blank" rel="noopener noreferrer" class="${cls}" aria-label="${esc(t.storeGoogleSmall + ' ' + t.storeGoogleBig)}">
+    <a href="${SITE.googlePlayUrl}" target="_blank" rel="noopener noreferrer" class="${googleCls}" aria-label="${esc(t.googleLabel)}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.5.7-.5 1.3v17.8c0 .6.2 1 .5 1.3l.1.1L13.6 12v-.2L3.7 1.7l-.1.1z" fill="#00A0FF"/><path d="M16.9 15.3l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1z" fill="#FFBC00"/><path d="M17 15.2l-3.4-3.2-10 10c.4.4 1 .5 1.7.1l11.7-6.9" fill="#FF3A44"/><path d="M17 8.8L5.3 1.9C4.6 1.5 4 1.6 3.6 2l10 10 3.4-3.2z" fill="#00D084"/></svg>
-      <span class="store-btn-copy"><small>${esc(t.storeGoogleSmall)}</small><strong>${esc(t.storeGoogleBig)}</strong></span>
+      <span>${esc(t.googleLabel)}</span>
     </a>
   </div>`;
 }
 
-export function renderFaqAccordion(faqs) {
+export function renderFaq(faqs) {
   return `<div class="faq-list">
-    ${faqs.map((item, idx) => `
-      <div class="faq-item" data-open="${idx === 0 ? 'true' : 'false'}">
-        <button type="button" class="faq-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}">
-          <span>${esc(item.q)}</span>
-          <span class="faq-icon" aria-hidden="true">+</span>
+    ${faqs.map((item) => `
+      <div class="faq-item" data-open="false">
+        <button type="button" class="faq-btn" aria-expanded="false">
+          <span class="faq-q">${esc(item.q)}</span>
+          <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         </button>
-        <div class="faq-panel">${esc(item.a)}</div>
+        <div class="faq-a">${esc(item.a)}</div>
       </div>
     `).join('')}
-  </div>`;
-}
-
-export function renderMarketStatusStrip(lang) {
-  const isAr = lang === 'ar';
-  const href = isAr ? '/ar/tools/us-market-hours-qatar/' : '/tools/us-market-hours-qatar/';
-  return `<div class="status-strip" data-market-status-strip>
-    <div class="status-indicator">
-      <span class="status-dot" data-status-dot></span>
-      <span data-status-label>${isAr ? 'حالة السوق الأمريكي المباشرة' : 'Live US Market Status'}</span>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
-      <span class="tabular" style="font-size:0.84rem;color:var(--muted-dark);" data-status-hours>${isAr ? 'بتوقيت الدوحة (AST)' : 'Doha Time (AST)'}</span>
-      <a href="${href}" class="btn btn-emerald-soft" style="padding:7px 14px;font-size:0.78rem;">${isAr ? 'العدّاد والأوقات ←' : 'Live Hours & Countdown →'}</a>
-    </div>
   </div>`;
 }
 
@@ -75,59 +61,29 @@ export function baseJsonLd(lang, extras = []) {
   return { '@context': 'https://schema.org', '@graph': [org, website, ...extras] };
 }
 
-export function renderTickerTape(lang) {
-  const isAr = lang === 'ar';
-  const basePrefix = isAr ? `${SITE.origin}/ar/stocks/` : `${SITE.origin}/stocks/`;
-  const symbolsAttr = TICKER_TAPE_SYMBOLS.join(',');
-  const fallbackLinks = [
-    { t: 'NVDA', s: 'nvda-qar' }, { t: 'AAPL', s: 'aapl-qar' }, { t: 'MSFT', s: 'msft-qar' },
-    { t: 'TSLA', s: 'tsla-qar' }, { t: 'AMZN', s: 'amzn-qar' }, { t: 'GOOGL', s: 'googl-qar' },
-    { t: 'META', s: 'meta-qar' }, { t: 'SPUS', s: 'spus-qar' }, { t: 'QQQ', s: 'qqq-qar' },
-    { t: 'VOO', s: 'voo-qar' }
-  ];
-  return `<div class="ticker-ribbon" aria-label="${isAr ? 'شريط أسعار السوق الأمريكي المباشر' : 'Live US market ticker tape'}">
-    <div class="ticker-ribbon-inner">
-      <div class="ticker-fallback">
-        ${fallbackLinks.map((x) => `<a href="${isAr ? '/ar/stocks/' : '/stocks/'}${x.s}/"><span class="dot"></span><span>${x.t}</span></a>`).join('')}
-      </div>
-      <tv-ticker-tape
-        data-tv-lazy
-        theme="dark"
-        symbols="${symbolsAttr}"
-        item-size="compact"
-        symbol-url="${basePrefix}{tvsymbol}-qar/"
-        ${isAr ? 'locale="ar_AE"' : ''}
-      ></tv-ticker-tape>
-    </div>
-  </div>`;
-}
-
 export function renderLayout({
   lang = 'en',
   path = '/',
-  canonicalOverride = null,
   enPath = null,
   arPath = null,
   title,
   description,
   noindex = false,
-  showTicker = false,
-  loadLwc = false,
-  extraScripts = [],
   jsonLd = null,
   activeNav = '',
+  showStickyPill = false,
   content
 }) {
   const t = UI[lang];
   const isAr = lang === 'ar';
-  const canonicalUrl = `${SITE.origin}${canonicalOverride || path}`;
+  const canonicalUrl = `${SITE.origin}${path}`;
   const ogImg = isAr ? SITE.ogAr : SITE.ogEn;
   const switchHref = isAr ? (enPath || '/') : (arPath || '/ar/');
   const homeHref = isAr ? '/ar/' : '/';
   const dlHref = isAr ? '/ar/download/' : '/download/';
   const fontsUrl = isAr
-    ? 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap'
-    : 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
+    ? 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap'
+    : 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
 
   const hreflangTags = (enPath && arPath)
     ? `<link rel="alternate" hreflang="en" href="${SITE.origin}${enPath}" />
@@ -147,7 +103,7 @@ export function renderLayout({
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <meta name="theme-color" content="${SITE.themeColor}" />
-  ${noindex ? '<meta name="robots" content="noindex, follow" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />'}
+  <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}" />
   <link rel="canonical" href="${canonicalUrl}" />
   ${hreflangTags}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -169,29 +125,22 @@ export function renderLayout({
   <meta name="twitter:image" content="${ogImg}" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', '${SITE.ga4}');
-  </script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE.ga4}');</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="${fontsUrl}" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/sayal.css?v=5" />
+  <link rel="stylesheet" href="/assets/sayal.css?v=6" />
   ${schemaScript}
 </head>
 <body>
-  <a href="#main-content" class="skip-link">${esc(t.skipToContent)}</a>
+  <a href="#main" class="skip-link">${esc(t.skipToContent)}</a>
 
-  <div class="site-nav-wrap">
-    <header class="site-nav">
-      <a href="${homeHref}" class="brand-link">
-        <span class="brand-mark">
-          <img src="/LogoSayal_256px_transparent.png" alt="${esc(t.brand)}" width="26" height="26" />
-        </span>
-        <span class="brand-name">${esc(t.brand)}</span>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="${homeHref}" class="brand">
+        <span class="brand-icon"><img src="/favicon.svg" alt="${esc(t.brand)}" width="28" height="28" /></span>
+        <span>${esc(t.brand)}</span>
       </a>
 
       <nav class="nav-links" aria-label="${isAr ? 'التنقل الرئيسي' : 'Primary navigation'}">
@@ -199,87 +148,50 @@ export function renderLayout({
       </nav>
 
       <div class="nav-actions">
-        <a href="${switchHref}" class="lang-switch" aria-label="${esc(t.switchAria)}">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>
-          <span>${t.switchLabel}</span>
-        </a>
-
+        <a href="${switchHref}" class="lang-link" aria-label="${esc(t.switchAria)}">${esc(t.switchLabel)}</a>
         <a href="${dlHref}" class="nav-cta">${esc(t.navCta)}</a>
-
-        <button type="button" id="mobile-menu-btn" class="menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="${esc(t.menuOpen)}">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <button type="button" id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="${esc(t.menuOpen)}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
         </button>
       </div>
-    </header>
-  </div>
+    </div>
+  </header>
 
-  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="${isAr ? 'القائمة' : 'Menu'}">
-    <div class="mobile-drawer-panel">
-      <div class="mobile-drawer-head">
-        <a href="${homeHref}" class="brand-link">
-          <span class="brand-mark"><img src="/LogoSayal_256px_transparent.png" alt="${esc(t.brand)}" width="24" height="24" /></span>
-          <span class="brand-name">${esc(t.brand)}</span>
-        </a>
-        <button type="button" class="mobile-drawer-close" aria-label="${esc(t.menuClose)}">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
-      <nav class="mobile-drawer-nav">
-        ${t.nav.map((item) => `<a href="${item.href}">${esc(item.label)}</a>`).join('')}
-        <a href="${dlHref}">${esc(t.navCta)}</a>
-      </nav>
-      <div class="mt-4">
-        <a href="${switchHref}" class="btn btn-ghost" style="width:100%;">${t.switchLabel}</a>
-      </div>
+  <div id="mobile-menu" class="mobile-menu" aria-label="${isAr ? 'القائمة' : 'Menu'}">
+    <nav class="mobile-menu-links">
+      ${t.nav.map((item) => `<a href="${item.href}">${esc(item.label)}</a>`).join('')}
+    </nav>
+    <div class="mobile-menu-cta">
+      <a href="${dlHref}" class="btn btn-dark" style="width:100%;">${esc(t.stickyCta)}</a>
     </div>
   </div>
 
-  <main id="main-content">
+  <main id="main">
     ${content}
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="${homeHref}" class="brand-link">
-            <span class="brand-mark"><img src="/LogoSayal_256px_transparent.png" alt="${esc(t.brand)}" width="24" height="24" /></span>
-            <span class="brand-name">${esc(t.brand)}</span>
-          </a>
-          <p class="mt-3 text-muted" style="font-size:0.88rem;max-width:34ch;line-height:1.65;">${esc(t.footerTagline)}</p>
-          <div class="mt-4">${storeButtons(lang, 'dark')}</div>
-        </div>
-        ${t.footerCols.map((col) => `
-          <div class="footer-col">
-            <h3>${esc(col.heading)}</h3>
-            <ul>
-              ${col.links.map((l) => `<li><a href="${l.href}">${esc(l.label)}</a></li>`).join('')}
-            </ul>
-          </div>
-        `).join('')}
+      <div class="footer-top">
+        <a href="${homeHref}" class="brand">
+          <span class="brand-icon"><img src="/favicon.svg" alt="${esc(t.brand)}" width="28" height="28" /></span>
+          <span>${esc(t.brand)}</span>
+        </a>
+        <nav class="footer-links" aria-label="${isAr ? 'روابط التذييل' : 'Footer navigation'}">
+          ${t.footerLinks.map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join('')}
+          <a href="mailto:${SITE.email}">${SITE.email}</a>
+        </nav>
       </div>
-
-      <div class="footer-legal-box">
-        <p style="margin:0;">${esc(t.footerDisclaimer)}</p>
+      <div class="footer-bottom">
+        <p class="footer-disclaimer">${esc(t.footerDisclaimer)}</p>
         <p class="footer-copy">${esc(t.footerCopyright)}</p>
       </div>
     </div>
   </footer>
 
-  <div class="sticky-dl" id="sticky-dl">
-    <div class="sticky-dl-left">
-      <span class="sticky-dl-icon"><img src="/LogoSayal_256px_transparent.png" alt="${esc(t.brand)}" width="26" height="26" /></span>
-      <div class="sticky-dl-meta">
-        <span class="sticky-dl-title">${esc(t.stickyTitle)}</span>
-        <span class="sticky-dl-sub">${esc(t.stickySub)}</span>
-      </div>
-    </div>
-    <a href="${dlHref}" class="sticky-dl-btn">${esc(t.stickyCta)}</a>
-  </div>
+  ${showStickyPill ? `<a href="${dlHref}" id="sticky-pill" class="sticky-pill"><span class="sticky-dot" aria-hidden="true"></span><span>${esc(t.stickyCta)}</span></a>` : ''}
 
-  ${loadLwc ? '<script src="https://unpkg.com/lightweight-charts@5/dist/lightweight-charts.standalone.production.js" defer></script>' : ''}
-  <script src="/assets/sayal-app.js?v=5" defer></script>
-  ${extraScripts.map((src) => `<script src="${src}?v=5" defer></script>`).join('\n  ')}
+  <script src="/assets/sayal.js?v=6" defer></script>
 </body>
 </html>`;
 }

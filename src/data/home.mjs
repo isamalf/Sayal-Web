@@ -1,190 +1,126 @@
 export const HOME = {
   en: {
-    metaTitle: 'Sayal | US Stocks in QAR, 100,000 QAR Practice Mode & Sayal AI',
-    metaDesc: 'Track US stocks and ETFs priced natively in Qatari Riyals. Start with 100,000 QAR virtual Practice Mode, Sayal AI briefs, and AAOIFI Standard 21 Halal checks.',
-    eyebrow: 'Built in Doha · Native QAR & GCC Markets',
-    h1: 'US stocks in QAR.<br><span class="h1-accent">Zero guesswork.</span>',
-    subtitle: 'Follow live US market pricing in Qatari Riyals, build conviction with 100,000 QAR in virtual Practice Mode, and unlock Sayal AI briefs with AAOIFI Standard 21 Halal checks.',
-    metrics: [
-      { val: '100,000 QAR', label: 'Virtual practice balance' },
-      { val: '3.64 QAR / USD', label: 'Native QAR pricing' },
-      { val: '3 Free / Mo', label: 'AI briefs & Halal checks' }
-    ],
-    screenTabs: [
-      { key: 'home', label: 'Portfolio' },
-      { key: 'markets', label: 'Markets' },
-      { key: 'stock', label: 'Stock Detail' }
-    ],
-    stageEyebrow: 'Product Architecture',
-    stageTitle: 'Wall Street clarity. Designed for Doha.',
-    stageSub: 'Every surface is engineered to strip away brokerage clutter and make US equities legible in your home currency.',
+    metaTitle: 'Sayal | US Stocks in QAR',
+    metaDesc: 'Track US stocks in QAR, practice risk-free with 100,000 QAR, get Sayal AI briefs, check AAOIFI Halal status, and optionally link your brokerage account.',
+    h1: 'US stocks in QAR.',
+    subtitle: 'Practice with 100,000 QAR, get Sayal AI briefs, and check AAOIFI Halal status.',
     features: [
       {
         icon: 'practice',
-        stat: '100,000 QAR Virtual',
-        title: 'Practice Mode',
-        desc: 'Simulate US stocks and ETFs against live market prices with 100,000 QAR in virtual funds. Zero financial risk, no cash value, and pure fluency before committing real capital.'
+        title: '100,000 QAR Practice',
+        desc: 'Learn US stocks in QAR with virtual funds before risking a single riyal.'
       },
       {
         icon: 'ai',
-        stat: '3 Free / Mo · Daily in Pro',
         title: 'Sayal AI Briefs',
-        desc: 'Read structured, calm company briefs in English or Arabic instead of 100 page filings. Every free user receives 3 AI briefs per month, with daily access in Sayal Pro.'
+        desc: 'Plain English and Arabic stock briefs. Three free every month.'
       },
       {
         icon: 'halal',
-        stat: 'AAOIFI Standard 21',
-        title: 'Halal Screening Tools',
-        desc: 'Review business activity exclusions and quarterly ratio benchmarks under 30% debt, under 30% interest deposits, and under 5% impure revenue. Includes 3 free checks monthly.'
-      },
-      {
-        icon: 'goals',
-        stat: 'QAR · KWD · JOD · OMR · BHD',
-        title: 'Wealth Goals & Optional Linking',
-        desc: 'Track personal savings targets in QAR, review portfolio concentration, and optionally connect a separate regulated brokerage account whenever you choose.'
+        title: 'AAOIFI Halal Checks',
+        desc: 'Built-in Shariah screening on every stock. Three free every month.'
       }
     ],
-    marketSectionEyebrow: 'Live Markets',
-    marketSectionTitle: 'Track flagship US stocks & Islamic ETFs.',
-    marketSectionSub: 'Tap any symbol below for live TradingView charts, crisp business context, and Doha trading session times.',
-    exploreAllLabel: 'View all 15 markets →',
-    faqEyebrow: 'Questions',
-    faqTitle: 'Straight answers.',
+    marketsTitle: 'Track top US stocks in QAR.',
+    marketsAll: 'All 15 markets →',
+    chartTitle: 'Practice Portfolio',
+    chartPrice: '104,180 QAR',
+    chartBadge: 'Illustrative preview · 1 USD = 3.64 QAR',
+    faqTitle: 'Questions',
     faqs: [
       {
-        q: 'How are US stock prices displayed in Qatari Riyals on Sayal?',
-        a: 'Sayal converts US dollar share prices and portfolio totals natively into Qatari Riyals using the official Qatar Central Bank peg of 3.64 QAR per 1 USD, alongside optional USD, KWD, JOD, OMR, and BHD views.'
+        q: 'How are US stocks priced in QAR on Sayal?',
+        a: 'Sayal displays US stock prices and portfolios in Qatari Riyals using the official Qatar Central Bank peg of 3.64 QAR per 1 USD, plus optional USD and GCC currency views.'
       },
       {
         q: 'How does the 100,000 QAR Practice Mode work?',
-        a: 'Every new account starts with 100,000 QAR in virtual practice funds at no cost. You can place simulated paper orders on US stocks and ETFs tracking live market prices with zero financial risk. Virtual funds have no cash value and cannot be withdrawn.'
+        a: 'Every new account includes 100,000 QAR in virtual practice funds tracking live US market prices with zero financial risk. Virtual funds have no cash value.'
       },
       {
-        q: 'How do Sayal AI Briefs and AAOIFI Halal checks work?',
-        a: 'Sayal AI writes clear educational company summaries and portfolio notes in English and Arabic. Our Halal screening tool checks business activities and financial ratio indicators against AAOIFI Standard 21 thresholds (under 30% interest bearing debt, under 30% interest deposits, and under 5% impure revenue) as an educational aid rather than a personal fatwa.'
+        q: 'What is free versus Sayal Pro?',
+        a: 'Downloading Sayal, tracking US stocks in QAR, using 100,000 QAR Practice Mode, and getting 3 free Sayal AI briefs and 3 free AAOIFI Halal checks each month are free. Sayal Pro unlocks daily access.'
       },
       {
-        q: 'What is included free compared to Sayal Pro?',
-        a: 'Downloading Sayal, using the 100,000 QAR Practice Mode, tracking QAR prices, and setting wealth goals are free, and every free user receives 3 free AI briefs and 3 free Halal checks every month. Sayal Pro unlocks daily AI briefs, daily Halal checks, and deeper portfolio insights via an optional App Store or Google Play subscription.'
+        q: 'Is Sayal a broker or bank?',
+        a: 'No. Sayal is financial software for QAR market tracking, virtual practice, Sayal AI briefs, and AAOIFI Halal screening. Sayal never holds client funds; eligible users may optionally link a separate regulated brokerage account.'
       },
       {
-        q: 'Which GCC and regional currencies does Sayal support?',
-        a: 'Sayal is built for Qatar first (QAR at the 3.64 peg) and also supports Kuwaiti Dinar (KWD), Jordanian Dinar (JOD), Omani Rial (OMR), Bahraini Dinar (BHD), and US Dollar (USD).'
+        q: 'How does AAOIFI Standard 21 screening work?',
+        a: 'Screening checks core business activities alongside quarterly balance sheet thresholds: under 30% interest-bearing debt, under 30% interest-bearing deposits, and under 5% non-permissible income.'
       },
       {
-        q: 'Is Sayal a licensed broker or bank?',
-        a: 'No. Sayal is financial software and an educational market platform. Sayal is not a broker, bank, custodian, or investment adviser, never holds client money, and does not provide personalized investment recommendations.'
-      },
-      {
-        q: 'Can I link an external brokerage account?',
-        a: 'Yes, optionally. Eligible users inside the app may authorize a secure OAuth connection to a separate regulated external brokerage under that broker’s own account opening, custody, and terms.'
-      },
-      {
-        q: 'Can I switch between English and Arabic?',
-        a: 'Yes. Both the Sayal app and sayal.qa are natively bilingual in English and Arabic. Switch languages anytime with one tap.'
+        q: 'Does Sayal support both English and Arabic?',
+        a: 'Yes. Both the Sayal mobile app and sayal.qa are fully bilingual in English and Arabic with one-tap switching.'
       }
     ],
-    contactEyebrow: 'Contact',
-    contactTitle: 'Write to our support team.',
-    contactSub: 'Need instant help? Open our <a href="/help-support/" style="color:var(--emerald-bright);text-decoration:underline;font-weight:700;">AI Support Center</a> or email support@sayal.qa.',
+    contactTitle: 'Contact us',
+    contactSub: 'Questions or feedback? Send a note below or email support@sayal.qa.',
     formName: 'Name',
     formNamePh: 'Your name',
     formEmail: 'Email',
     formEmailPh: 'you@example.com',
     formMsg: 'Message',
     formMsgPh: 'How can we help?',
-    formSend: 'Send Message'
+    formSend: 'Send message'
   },
   ar: {
-    metaTitle: 'سيال | الأسهم الأمريكية بالريال القطري، محفظة تدريب 100,000 ر.ق وسيال الذكي',
-    metaDesc: 'تابع أسعار الأسهم وصناديق المؤشرات الأمريكية بالريال القطري، وتدرّب مجاناً برصيد افتراضي 100,000 ر.ق مع ملخصات سيال الذكية وفحص معيار أيوفي 21.',
-    eyebrow: 'مصمّم في الدوحة · السوق الأمريكي بالريال',
-    h1: 'الأسهم الأمريكية بالريال.<br><span class="h1-accent">بكل وضوح.</span>',
-    subtitle: 'تابع أسعار السوق الأمريكي بالريال القطري، وابنِ خبرتك برصيد افتراضي 100,000 ر.ق في وضع التدريب، مع ملخصات سيال الذكية وفحص معيار أيوفي 21.',
-    metrics: [
-      { val: '100,000 ر.ق', label: 'رصيد تدريبي افتراضي' },
-      { val: '3.64 ر.ق / دولار', label: 'تسعير مباشر بالريال' },
-      { val: '3 مجاناً / شهر', label: 'ملخصات ذكية وفحص حلال' }
-    ],
-    screenTabs: [
-      { key: 'home', label: 'المحفظة' },
-      { key: 'markets', label: 'الأسواق' },
-      { key: 'stock', label: 'تفاصيل السهم' }
-    ],
-    stageEyebrow: 'بنية المنتج',
-    stageTitle: 'وضوح وول ستريت. بتجربة مصمّمة للخليج.',
-    stageSub: 'كل تفصيل في سيال صُمّم ليزيل التعقيد ويجعل متابعة الأسهم الأمريكية واضحة بعملتك المحلية.',
+    metaTitle: 'سيال | الأسهم الأمريكية بالريال القطري',
+    metaDesc: 'تابع الأسهم الأمريكية بالريال القطري، وتدرّب برصيد 100,000 ر.ق، مع ملخصات سيال الذكية وفحص أيوفي الحلال وخيار ربط حساب الوساطة.',
+    h1: 'الأسهم الأمريكية بالريال.',
+    subtitle: 'تدرّب برصيد 100,000 ر.ق مع ملخصات سيال الذكية وفحص أيوفي الحلال.',
     features: [
       {
         icon: 'practice',
-        stat: '100,000 ر.ق افتراضية',
-        title: 'وضع التدريب',
-        desc: 'جرّب الأسهم وصناديق المؤشرات الأمريكية بأسعار السوق الحية برصيد افتراضي 100,000 ر.ق. بدون مخاطرة مالية وبدون قيمة نقدية.'
+        title: 'تدريب بـ 100,000 ر.ق',
+        desc: 'تعلّم حركة السوق الأمريكي بالريال قبل المخاطرة بريال واحد.'
       },
       {
         icon: 'ai',
-        stat: '3 مجاناً شهرياً · يومياً في برو',
         title: 'ملخصات سيال الذكية',
-        desc: 'اقرأ ملخصات واضحة ومنظّمة للشركات بالعربية والإنجليزية بدلاً من تقارير مالية طويلة. 3 ملخصات مجانية كل شهر، ووصول يومي في سيال برو.'
+        desc: 'ملخصات واضحة للشركات بالعربية والإنجليزية. ثلاث مجانية شهرياً.'
       },
       {
         icon: 'halal',
-        stat: 'معيار أيوفي 21',
-        title: 'أدوات الفحص الشرعي',
-        desc: 'راجع فحص النشاط والنسب المالية الفصلية (ديون ربوية أقل من 30%، ودائع ربوية أقل من 30%، إيرادات غير متوافقة أقل من 5%) مع 3 فحوصات مجانية شهرياً.'
-      },
-      {
-        icon: 'goals',
-        stat: 'QAR · KWD · JOD · OMR · BHD',
-        title: 'أهداف الثروة والربط الاختياري',
-        desc: 'ضع أهدافك المالية بالريال القطري، وراقب تنويع محفظتك، واربط حساب وساطة خارجي مرخّص بشكل اختياري متى أردت.'
+        title: 'فحص أيوفي الحلال',
+        desc: 'فحص شرعي مدمج لكل سهم وفق معيار أيوفي. ثلاثة مجانية شهرياً.'
       }
     ],
-    marketSectionEyebrow: 'الأسواق المباشرة',
-    marketSectionTitle: 'تابع أبرز الأسهم الأمريكية والصناديق الإسلامية.',
-    marketSectionSub: 'اختر أي رمز أدناه لعرض الشارت الحي من TradingView وملخص الشركة وأوقات التداول بتوقيت الدوحة.',
-    exploreAllLabel: 'عرض جميع الأسواق (15) ←',
-    faqEyebrow: 'الأسئلة الشائعة',
-    faqTitle: 'إجابات مباشرة وواضحة.',
+    marketsTitle: 'تابع أبرز الأسهم الأمريكية بالريال.',
+    marketsAll: 'جميع الأسواق (15) ←',
+    chartTitle: 'محفظة التدريب',
+    chartPrice: '104,180 ر.ق',
+    chartBadge: 'معاينة توضيحية · 1 دولار = 3.64 ر.ق',
+    faqTitle: 'الأسئلة الشائعة',
     faqs: [
       {
-        q: 'كيف تُعرض أسعار الأسهم الأمريكية بالريال القطري في سيال؟',
-        a: 'يحوّل تطبيق سيال أسعار الأسهم الأمريكية وإجمالي المحفظة مباشرة إلى الريال القطري وفق سعر الربط الرسمي لمصرف قطر المركزي (3.64 ر.ق لكل دولار)، مع خيارات العرض بالدولار وعملات الخليج.'
+        q: 'كيف تُعرض الأسهم الأمريكية بالريال القطري في سيال؟',
+        a: 'يعرض تطبيق سيال أسعار الأسهم الأمريكية والمحفظة بالريال القطري وفق سعر الربط الرسمي لمصرف قطر المركزي 3.64 ر.ق لكل دولار، مع خيار العرض بالدولار وعملات الخليج.'
       },
       {
-        q: 'كيف يعمل وضع التدريب برصيد 100,000 ريال قطري؟',
-        a: 'يبدأ كل حساب جديد برصيد افتراضي مجاني بقيمة 100,000 ريال قطري لمحاكاة أوامر الأسهم وصناديق المؤشرات الأمريكية بأسعار السوق الحية بدون مخاطرة مالية. الرصيد الافتراضي لا يحمل قيمة نقدية ولا يمكن سحبه.'
+        q: 'كيف يعمل وضع التدريب برصيد 100,000 ر.ق؟',
+        a: 'يبدأ كل حساب جديد برصيد افتراضي 100,000 ريال قطري لتجربة السوق الأمريكي بأسعاره الحية دون مخاطرة مالية. الرصيد الافتراضي للتعلّم فقط ولا يحمل قيمة نقدية.'
       },
       {
-        q: 'كيف تعمل ملخصات سيال الذكية وفحص معيار أيوفي 21؟',
-        a: 'يكتب سيال الذكي ملخصات تعليمية واضحة للشركات بالعربية والإنجليزية. كما تفحص أداة الفحص الشرعي طبيعة النشاط والنسب المالية وفق معيار أيوفي 21 (ديون ربوية أقل من 30%، ودائع ربوية أقل من 30%، وإيرادات غير متوافقة أقل من 5%) كأداة مساعدة تعليمية وليست فتوى شخصية.'
+        q: 'ما الفرق بين النسخة المجانية وسيال برو؟',
+        a: 'التحميل ووضع التدريب 100,000 ر.ق ومتابعة الأسعار بالريال مجانية، مع 3 ملخصات ذكية و3 فحوصات حلال مجانية كل شهر. اشتراك سيال برو يفتح الوصول اليومي.'
       },
       {
-        q: 'ما الفرق بين النسخة المجانية واشتراك سيال برو؟',
-        a: 'تحميل التطبيق ووضع التدريب 100,000 ر.ق وعرض الأسعار بالريال وأهداف الثروة مجانية، ويحصل كل مستخدم مجاني على 3 ملخصات ذكية و3 فحوصات حلال كل شهر. يتيح سيال برو ملخصات وفحوصات يومية ورؤى أعمق للمحفظة عبر اشتراك اختياري في آب ستور أو جوجل بلاي.'
+        q: 'هل سيال وسيط مالي أو بنك؟',
+        a: 'لا. سيال تطبيق برمجي مالي لمتابعة السوق الأمريكي بالريال والتدريب الافتراضي والملخصات الذكية وفحص أيوفي، ولا يحتفظ بأموال العملاء. ويمكن للمستخدمين المؤهلين ربط حساب وساطة مستقل بشكل اختياري.'
       },
       {
-        q: 'ما العملات المدعومة في سيال؟',
-        a: 'يدعم سيال الريال القطري أساساً عند 3.64 ر.ق للدولار، إلى جانب الدينار الكويتي والأردني والريال العماني والدينار البحريني والدولار الأمريكي.'
+        q: 'كيف يعمل فحص معيار أيوفي 21؟',
+        a: 'يفحص المعيار طبيعة النشاط التجاري إضافة إلى النسب المالية الفصلية: ديون ربوية أقل من 30%، وودائع ربوية أقل من 30%، وإيرادات غير متوافقة أقل من 5%.'
       },
       {
-        q: 'هل سيال وسيط مالي مرخّص أو بنك؟',
-        a: 'لا. سيال هو تطبيق برمجي مالي ومنصة تعليمية لبيانات السوق، وليس وسيطاً مالياً أو بنكاً أو أمين حفظ أو مستشاراً استثمارياً، ولا يحتفظ بأموال المستخدمين.'
-      },
-      {
-        q: 'هل يمكنني ربط حساب وساطة خارجي؟',
-        a: 'نعم بشكل اختياري. يمكن للمستخدمين المؤهلين داخل التطبيق تفويض ربط آمن عبر OAuth بحساب وساطة خارجي مرخّص ومستقل وفق شروطه الخاصة.'
-      },
-      {
-        q: 'هل يدعم سيال العربية والإنجليزية؟',
-        a: 'نعم، يدعم التطبيق والموقع اللغتين العربية والإنجليزية بالكامل وبضغطة زر واحدة.'
+        q: 'هل يدعم سيال اللغتين العربية والإنجليزية؟',
+        a: 'نعم، يدعم التطبيق والموقع اللغتين العربية والإنجليزية بالكامل مع التبديل الفوري.'
       }
     ],
-    contactEyebrow: 'تواصل معنا',
-    contactTitle: 'راسل فريق الدعم.',
-    contactSub: 'تحتاج إجابة فورية؟ افتح <a href="/ar/help-support/" style="color:var(--emerald-bright);text-decoration:underline;font-weight:700;">مركز الدعم الذكي</a> أو راسل support@sayal.qa.',
-    formName: 'الاسم الكامل',
-    formNamePh: 'الاسم الكامل',
+    contactTitle: 'تواصل معنا',
+    contactSub: 'لديك سؤال أو ملاحظة؟ أرسل رسالتك أدناه أو راسل support@sayal.qa.',
+    formName: 'الاسم',
+    formNamePh: 'اسمك الكامل',
     formEmail: 'البريد الإلكتروني',
     formEmailPh: 'you@example.com',
     formMsg: 'الرسالة',
@@ -193,156 +129,118 @@ export const HOME = {
   }
 };
 
-export const EXTRA_PAGES = {
+export const PAGES = {
   download: {
     en: {
-      metaTitle: 'Get Sayal for iOS & Android | US Stocks in QAR',
-      metaDesc: 'Download Sayal free on iPhone and Android. Start with 100,000 QAR virtual Practice Mode, Sayal AI briefs, and AAOIFI Standard 21 Halal checks.',
-      eyebrow: 'iOS & Android · Free Download',
-      h1: 'Get Sayal.',
-      sub: 'US markets priced natively in QAR. Start with 100,000 QAR in virtual practice funds, 3 free AI briefs, and 3 free AAOIFI Halal checks every month.',
-      specs: [
-        { val: '100,000 QAR', label: 'Virtual Practice Mode on signup' },
-        { val: 'iOS & Android', label: 'Native dark mode performance' },
-        { val: 'EN & العربية', label: 'Instant bilingual interface' }
-      ]
+      metaTitle: 'Download Sayal | iOS & Android',
+      metaDesc: 'Download Sayal free on iPhone and Android. Track US stocks in QAR, practice with 100,000 QAR, get Sayal AI briefs, and check AAOIFI Halal status.',
+      h1: 'Download Sayal.',
+      sub: 'Track US stocks in QAR, practice with 100,000 QAR, and check AAOIFI Halal status.',
+      qrLabel: 'Scan with your phone to download Sayal'
     },
     ar: {
-      metaTitle: 'حمّل تطبيق سيال للآيفون والأندرويد | الأسهم الأمريكية بالريال',
-      metaDesc: 'حمّل تطبيق سيال مجاناً على الآيفون والأندرويد. ابدأ برصيد افتراضي 100,000 ر.ق مع ملخصات سيال الذكية وفحص معيار أيوفي 21.',
-      eyebrow: 'iOS وأندرويد · تحميل مجاني',
+      metaTitle: 'تحميل سيال | iOS وأندرويد',
+      metaDesc: 'حمّل تطبيق سيال مجاناً على الآيفون والأندرويد لمتابعة الأسهم الأمريكية بالريال والتدريب برصيد 100,000 ر.ق وفحص أيوفي الحلال.',
       h1: 'حمّل تطبيق سيال.',
-      sub: 'الأسهم الأمريكية بالريال القطري. ابدأ برصيد 100,000 ر.ق افتراضي مع 3 ملخصات ذكية و3 فحوصات حلال مجانية كل شهر.',
-      specs: [
-        { val: '100,000 ر.ق', label: 'محفظة تدريب فور التسجيل' },
-        { val: 'iOS وأندرويد', label: 'أداء أصلي سريع وواجهة داكنة' },
-        { val: 'عربي وإنجليزي', label: 'تبديل فوري بين اللغتين' }
-      ]
+      sub: 'تابع الأسهم الأمريكية بالريال وتدرّب برصيد 100,000 ر.ق مع فحص أيوفي الحلال.',
+      qrLabel: 'امسح الرمز بهاتفك لتحميل سيال'
     }
   },
   invite: {
     en: {
       metaTitle: "You've been invited to Sayal | 7 Days of Sayal Pro Free",
-      metaDesc: 'Start with 100,000 QAR in virtual practice funds. Verify your email and place your first practice trade to unlock 7 days of Sayal Pro free.',
-      eyebrow: 'Personal Invitation',
+      metaDesc: 'Verify your email and place your first practice trade to unlock 7 days of Sayal Pro free.',
       h1: "You've been invited to Sayal",
-      sub: 'Start with 100,000 QAR in virtual practice funds. Verify your email and place your first practice trade to unlock 7 days of Sayal Pro free for both you and your friend.',
-      slogan: 'Risk nothing. Learn everything. Then own it.',
+      sub: 'Verify your email and place your first practice trade to unlock 7 days of Sayal Pro free.',
       codeLabel: 'Invite code',
       copyBtn: 'Copy invite code',
-      copiedMsg: 'Invite code copied. You can also paste it inside Sayal under Settings → Invite Friends within 24 hours of signup.',
-      manualNote: 'You can also paste this code under Settings → Invite Friends within 24 hours of signing up.',
-      openBtn: 'Open in Sayal'
+      copied: 'Invite code copied.',
+      openBtn: 'Open in Sayal',
+      qrLabel: 'Scan on your phone to open this invite'
     },
     ar: {
-      metaTitle: 'تمت دعوتك لتجربة سيال | 7 أيام مجانية من سيال برو',
-      metaDesc: 'ابدأ برصيد افتراضي بقيمة 100,000 ر.ق في وضع التدريب. أكّد بريدك الإلكتروني ونفّذ أول صفقة تدريبية لتحصل وصديقك على 7 أيام مجانية من سيال برو.',
-      eyebrow: 'دعوة خاصة',
-      h1: 'تمت دعوتك لتجربة سيال',
-      sub: 'ابدأ برصيد افتراضي بقيمة 100,000 ر.ق في وضع التدريب. أكّد بريدك الإلكتروني ونفّذ أول صفقة تدريبية لتحصل أنت وصديقك على 7 أيام مجانية من سيال برو.',
-      slogan: 'لا تخاطر بشيء. تعلّم كل شيء. ثم امتلك قرارك.',
+      metaTitle: 'تمت دعوتك إلى سيال | 7 أيام مجانية من سيال برو',
+      metaDesc: 'أكّد بريدك الإلكتروني ونفّذ أول صفقة تدريبية لتحصل على 7 أيام مجانية من سيال برو.',
+      h1: 'تمت دعوتك إلى سيال',
+      sub: 'أكّد بريدك الإلكتروني ونفّذ أول صفقة تدريبية لتحصل على 7 أيام مجانية من سيال برو.',
       codeLabel: 'رمز الدعوة',
       copyBtn: 'نسخ رمز الدعوة',
-      copiedMsg: 'تم نسخ رمز الدعوة. يمكنك أيضاً لصقه داخل التطبيق من الإعدادات ← دعوة الأصدقاء خلال 24 ساعة من التسجيل.',
-      manualNote: 'يمكنك أيضاً لصق رمز الدعوة من الإعدادات ← دعوة الأصدقاء خلال 24 ساعة من التسجيل.',
-      openBtn: 'فتح في تطبيق سيال'
+      copied: 'تم نسخ رمز الدعوة.',
+      openBtn: 'فتح في سيال',
+      qrLabel: 'امسح الرمز بهاتفك لفتح الدعوة'
     }
   },
   markets: {
     en: {
-      metaTitle: 'US Stocks & Islamic ETFs in QAR | Sayal Markets',
-      metaDesc: 'Explore 15 flagship US stocks and Shariah ETFs tracked in Qatar and the GCC with live TradingView charts and clean company summaries.',
-      eyebrow: 'Markets',
-      h1: 'US Stocks & ETFs.',
-      sub: 'The 15 most followed US equities and Shariah ETFs across Qatar and the GCC. Open any ticker for a full live chart and clear business breakdown.',
-      searchPh: 'Search NVDA, Apple, SPUS, Halal, AI...',
+      metaTitle: 'US Stocks in QAR Directory | Sayal',
+      metaDesc: 'Browse 15 flagship US stocks and ETFs tracked in QAR with live charts and Doha NYSE/NASDAQ market status.',
+      h1: 'US Stocks in QAR',
+      sub: 'Fifteen flagship US stocks and ETFs with live charts and 3.64 QAR/USD pricing context.',
+      searchPh: 'Search NVDA, Apple, SPUS, ETF...',
       filterAll: 'All (15)',
-      filterStock: 'US Stocks (11)',
+      filterStock: 'Stocks (11)',
       filterEtf: 'ETFs (4)',
-      openPage: 'View live chart →',
-      overviewHeading: 'US Market Pulse'
+      openLabel: 'Open chart →'
     },
     ar: {
-      metaTitle: 'الأسهم الأمريكية والصناديق الإسلامية بالريال | أسواق سيال',
-      metaDesc: 'استكشف 15 من أبرز الأسهم الأمريكية والصناديق الشرعية مع شارت حي من TradingView وملخص واضح لكل شركة.',
-      eyebrow: 'الأسواق',
-      h1: 'الأسهم الأمريكية والصناديق.',
-      sub: 'أشهر 15 شركة وصندوق مؤشرات في قطر والخليج. افتح أي رمز لعرض الشارت الحي وملخص واضح لنموذج العمل.',
-      searchPh: 'ابحث عن NVDA أو آبل أو SPUS أو حلال...',
+      metaTitle: 'دليل الأسهم الأمريكية بالريال القطري | سيال',
+      metaDesc: 'تصفّح 15 من أبرز الأسهم الأمريكية وصناديق المؤشرات بالريال القطري مع حالة السوق بتوقيت الدوحة.',
+      h1: 'الأسهم الأمريكية بالريال',
+      sub: 'خمسة عشر سهماً وصندوق مؤشرات أمريكياً مع شارت حي وسعر الربط 3.64 ر.ق.',
+      searchPh: 'ابحث عن NVDA أو آبل أو SPUS...',
       filterAll: 'الكل (15)',
-      filterStock: 'أسهم أمريكية (11)',
-      filterEtf: 'صناديق ETF (4)',
-      openPage: 'عرض الشارت الحي ←',
-      overviewHeading: 'نبض السوق الأمريكي'
-    }
-  },
-  blog: {
-    en: {
-      metaTitle: 'Sayal Blog | US Markets in QAR & Halal Investing',
-      metaDesc: 'Short, direct articles from Sayal on tracking US stocks from Qatar, AAOIFI Standard 21 Halal screening, SPUS vs. HLAL, and Practice Mode.',
-      eyebrow: 'Sayal Blog',
-      h1: 'Notes on markets.',
-      sub: 'Short, clear reads on the 3.64 QAR peg, Doha market hours, AAOIFI Standard 21 screening, and disciplined investing habits.',
-      filterAll: 'All',
-      filterQatar: 'Qatar & GCC',
-      filterHalal: 'Halal',
-      filterBasics: 'Basics',
-      readArticle: 'Read →'
-    },
-    ar: {
-      metaTitle: 'مدونة سيال | الأسهم الأمريكية بالريال والاستثمار الحلال',
-      metaDesc: 'مقالات قصيرة وواضحة من سيال حول الأسهم الأمريكية بالريال القطري، ومعيار أيوفي 21، ومقارنة SPUS وHLAL، ووضع التدريب.',
-      eyebrow: 'مدونة سيال',
-      h1: 'مقالات قصيرة عن الأسواق.',
-      sub: 'شروحات مباشرة عن ربط الريال عند 3.64، وأوقات السوق الأمريكي، ومعيار أيوفي 21، وعادات التعلّم السليمة.',
-      filterAll: 'الكل',
-      filterQatar: 'قطر والخليج',
-      filterHalal: 'حلال',
-      filterBasics: 'الأساسيات',
-      readArticle: 'اقرأ ←'
+      filterStock: 'الأسهم (11)',
+      filterEtf: 'الصناديق (4)',
+      openLabel: 'عرض الشارت ←'
     }
   },
   support: {
     en: {
-      metaTitle: 'Support Center | Sayal',
-      metaDesc: 'Get instant answers from Sayal Support AI or email our support team at support@sayal.qa.',
-      eyebrow: 'Support Center',
-      h1: 'How can we help?',
-      sub: 'Chat with Sayal Support AI for instant answers on Practice Mode, Sayal Pro, AAOIFI checks, or account settings, or email our support team anytime.',
-      emailBtn: 'Email support team (support@sayal.qa)',
-      botName: 'Sayal Support AI',
-      botStatus: 'Online · Instant assistance',
-      welcome: 'Hi, I am Sayal Support AI. Ask me anything about 100,000 QAR Practice Mode, Sayal Pro billing, AAOIFI Standard 21 checks, referrals, or your account. Need a human? Email our support team anytime.',
-      inputPh: 'Ask anything about Sayal...',
-      sendBtn: 'Send',
-      topics: [
-        { key: 'practice', title: '100,000 QAR Practice Mode', q: 'How does 100,000 QAR Practice Mode work?' },
-        { key: 'pro', title: 'Sayal Pro & Billing', q: 'How do I cancel Sayal Pro?' },
-        { key: 'halal', title: 'AAOIFI Halal Screening', q: 'How does AAOIFI Standard 21 Halal screening work?' },
-        { key: 'referral', title: '7 Day Referral Reward', q: 'How do I unlock the 7 day Sayal Pro referral reward?' },
-        { key: 'account', title: 'Delete Account & Privacy', q: 'How do I delete my Sayal account?' },
-        { key: 'broker', title: 'External Broker Linking', q: 'Does Sayal hold my funds or link an external broker?' }
+      metaTitle: 'Help & Support | Sayal',
+      metaDesc: 'Contact Sayal support at support@sayal.qa or send a message directly. Answers on Practice Mode, Sayal Pro, and account deletion.',
+      h1: 'Help & Support',
+      sub: 'Email support@sayal.qa anytime or send us a message below.',
+      faqs: [
+        {
+          q: 'How do I cancel Sayal Pro?',
+          a: 'Sayal Pro subscriptions are managed directly by Apple App Store or Google Play. Cancel anytime in your device subscription settings at least 24 hours before renewal.'
+        },
+        {
+          q: 'How do I redeem a referral code?',
+          a: 'Open your friend’s invite link or paste the code under Settings → Invite Friends within 24 hours of signing up, then verify your email and place your first practice trade.'
+        },
+        {
+          q: 'How do I delete my account?',
+          a: 'Go to Settings → Account → Delete Account inside Sayal, or follow the email steps on our Delete Account page.'
+        },
+        {
+          q: 'Does Sayal hold my funds?',
+          a: 'No. Sayal is financial software, not a broker or bank. Practice Mode uses virtual QAR, and optional external brokerage linking operates through your separate broker.'
+        }
       ]
     },
     ar: {
-      metaTitle: 'مركز الدعم | سيال',
-      metaDesc: 'احصل على إجابات فورية من مساعد سيال الذكي أو راسل فريق الدعم عبر support@sayal.qa.',
-      eyebrow: 'مركز الدعم',
-      h1: 'كيف يمكننا مساعدتك؟',
-      sub: 'تحدث مع مساعد سيال الذكي للحصول على إجابات فورية حول وضع التدريب أو سيال برو أو فحص أيوفي أو حسابك، أو راسل فريق الدعم في أي وقت.',
-      emailBtn: 'راسل فريق الدعم (support@sayal.qa)',
-      botName: 'مساعد سيال الذكي',
-      botStatus: 'متصل الآن · مساعدة فورية',
-      welcome: 'أهلاً بك، أنا مساعد سيال الذكي. اسألني أي شيء عن وضع التدريب 100,000 ر.ق، أو اشتراك سيال برو، أو فحص معيار أيوفي 21، أو الدعوات، أو حسابك. ويمكنك مراسلة فريق الدعم في أي وقت.',
-      inputPh: 'اكتب سؤالك عن سيال...',
-      sendBtn: 'إرسال',
-      topics: [
-        { key: 'practice', title: 'وضع التدريب 100,000 ر.ق', q: 'كيف يعمل وضع التدريب 100,000 ر.ق؟' },
-        { key: 'pro', title: 'اشتراك سيال برو والفواتير', q: 'كيف ألغي اشتراك سيال برو؟' },
-        { key: 'halal', title: 'فحص معيار أيوفي 21', q: 'كيف يعمل فحص معيار أيوفي 21 الحلال؟' },
-        { key: 'referral', title: 'مكافأة الدعوة (7 أيام برو)', q: 'كيف أحصل على مكافأة دعوة صديق 7 أيام مجانية؟' },
-        { key: 'account', title: 'حذف الحساب والخصوصية', q: 'كيف أحذف حسابي في سيال؟' },
-        { key: 'broker', title: 'ربط الوسيط الخارجي', q: 'هل يحتفظ سيال بأموالي أم يربط بوسيط خارجي؟' }
+      metaTitle: 'الدعم والمساعدة | سيال',
+      metaDesc: 'تواصل مع فريق دعم سيال عبر support@sayal.qa أو أرسل رسالة مباشرة.',
+      h1: 'الدعم والمساعدة',
+      sub: 'راسلنا في أي وقت على support@sayal.qa أو أرسل رسالتك أدناه.',
+      faqs: [
+        {
+          q: 'كيف ألغي اشتراك سيال برو؟',
+          a: 'تُدار اشتراكات سيال برو عبر متجر Apple App Store أو Google Play. يمكنك الإلغاء في أي وقت من إعدادات الاشتراكات في جهازك قبل 24 ساعة على الأقل من التجديد.'
+        },
+        {
+          q: 'كيف أستخدم رمز الدعوة؟',
+          a: 'افتح رابط الدعوة أو الصق الرمز من الإعدادات ← دعوة الأصدقاء خلال 24 ساعة من التسجيل، ثم أكّد بريدك ونفّذ أول صفقة تدريبية.'
+        },
+        {
+          q: 'كيف أحذف حسابي؟',
+          a: 'من داخل التطبيق افتح الإعدادات ← الحساب ← حذف الحساب، أو اتبع الخطوات في صفحة حذف الحساب.'
+        },
+        {
+          q: 'هل يحتفظ سيال بأموالي؟',
+          a: 'لا. سيال تطبيق برمجي مالي وليس وسيطاً أو بنكاً. رصيد التدريب افتراضي، وأي ربط بحساب وساطة يتم عبر وسيط خارجي مستقل.'
+        }
       ]
     }
   }
