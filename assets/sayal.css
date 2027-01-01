@@ -1433,10 +1433,11 @@ html[dir="rtl"] .field-select {
 
 .footer-wordmark-wrap {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   text-align: center;
   padding-inline: var(--pad-x);
   margin-bottom: -44px;
+  mix-blend-mode: multiply;
 }
 @media (min-width: 768px) {
   .footer-wordmark-wrap { margin-bottom: -124px; }

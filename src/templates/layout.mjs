@@ -40,7 +40,7 @@ export function renderFaq(faqs) {
 
 function desertIllustrationHtml() {
   return `<div class="footer-art-wrap">
-    <img class="footer-desert-art" src="/assets/footer-desert.webp?v=3" alt="" width="1600" height="576" />
+    <img class="footer-desert-art" src="/assets/footer-desert.webp?v=4" alt="" width="2200" height="792" />
   </div>`;
 }
 
