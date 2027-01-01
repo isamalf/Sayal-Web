@@ -7,6 +7,7 @@ export const SITE = {
   formspree: 'https://formspree.io/f/xvgkpbvq',
   appStoreUrl: 'https://apps.apple.com/us/app/sayal/id6817152924',
   googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.sayal.app',
+  logoPath: '/LogoSayal_256px_transparent.png',
   logoUrl: 'https://sayal.qa/LogoSayal_256px_transparent.png',
   ogEn: 'https://sayal.qa/assets/og-en.png',
   ogAr: 'https://sayal.qa/assets/og-ar.png',
@@ -21,12 +22,13 @@ export const UI = {
     lang: 'en',
     dir: 'ltr',
     brand: 'Sayal',
+    wordmark: 'SAYAL',
     slogan: 'Risk nothing. Learn everything. Then own it.',
     switchLabel: 'العربية',
     switchAria: 'Switch to Arabic',
     nav: [
       { label: 'Markets', href: '/markets/' },
-      { label: 'Guides', href: '/guides/us-stocks-qatar/' },
+      { label: 'Guides', href: '/guides/' },
       { label: 'Support', href: '/help-support/' }
     ],
     navCta: 'Download',
@@ -38,26 +40,26 @@ export const UI = {
     footerLinks: [
       { label: 'Download', href: '/download/' },
       { label: 'Markets', href: '/markets/' },
-      { label: 'US Stocks in Qatar', href: '/guides/us-stocks-qatar/' },
-      { label: 'AAOIFI Halal Guide', href: '/guides/aaoifi-halal-stocks/' },
+      { label: 'Guides', href: '/guides/' },
       { label: 'Support', href: '/help-support/' },
       { label: 'Privacy', href: '/privacy/' },
       { label: 'Terms', href: '/terms/' },
       { label: 'Delete Account', href: '/delete-account/' }
     ],
-    footerDisclaimer: 'Sayal is financial software, not a broker, bank, or investment adviser. Practice funds are virtual; optional brokerage linking is via your separate broker.',
+    footerDisclaimer: 'Sayal is financial software, not a broker, bank, custodian, or investment adviser. Practice funds are virtual and carry no cash value; optional brokerage linking operates through your separate regulated broker.',
     footerCopyright: `© ${SITE.year} Sayal. Doha, Qatar.`
   },
   ar: {
     lang: 'ar',
     dir: 'rtl',
     brand: 'سيال',
+    wordmark: 'سيال',
     slogan: 'لا تخاطر بشيء. تعلّم كل شيء. ثم امتلكه.',
     switchLabel: 'English',
     switchAria: 'Switch to English',
     nav: [
       { label: 'الأسواق', href: '/ar/markets/' },
-      { label: 'الأدلة', href: '/ar/guides/us-stocks-qatar/' },
+      { label: 'الأدلة', href: '/ar/guides/' },
       { label: 'الدعم', href: '/ar/help-support/' }
     ],
     navCta: 'تحميل',
@@ -69,14 +71,13 @@ export const UI = {
     footerLinks: [
       { label: 'تحميل التطبيق', href: '/ar/download/' },
       { label: 'الأسواق', href: '/ar/markets/' },
-      { label: 'الأسهم الأمريكية من قطر', href: '/ar/guides/us-stocks-qatar/' },
-      { label: 'دليل أيوفي الحلال', href: '/ar/guides/aaoifi-halal-stocks/' },
+      { label: 'الأدلة', href: '/ar/guides/' },
       { label: 'الدعم', href: '/ar/help-support/' },
       { label: 'الخصوصية', href: '/privacy/' },
       { label: 'الشروط', href: '/terms/' },
       { label: 'حذف الحساب', href: '/delete-account/' }
     ],
-    footerDisclaimer: 'سيال تطبيق برمجي مالي وليس وسيطاً أو بنكاً أو مستشاراً استثمارياً. رصيد التدريب افتراضي، والربط بالوسيط الخارجي اختياري عبر وسيطك المستقل.',
+    footerDisclaimer: 'سيال تطبيق برمجي مالي وليس وسيطاً أو بنكاً أو أمين حفظ أو مستشاراً استثمارياً. رصيد التدريب افتراضي بلا قيمة نقدية، والربط بالوسيط الخارجي اختياري عبر وسيطك المرخّص المستقل.',
     footerCopyright: `© ${SITE.year} سيال. الدوحة، قطر.`
   }
 };

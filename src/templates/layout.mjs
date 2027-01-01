@@ -69,6 +69,8 @@ export function renderLayout({
   title,
   description,
   noindex = false,
+  robotsMeta = null,
+  referrerMeta = null,
   jsonLd = null,
   activeNav = '',
   showStickyPill = false,
@@ -83,7 +85,10 @@ export function renderLayout({
   const dlHref = isAr ? '/ar/download/' : '/download/';
   const fontsUrl = isAr
     ? 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap'
-    : 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
+    : 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
+
+  const robotsContent = robotsMeta || (noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large');
+  const referrerTag = referrerMeta ? `\n  <meta name="referrer" content="${esc(referrerMeta)}" />` : '';
 
   const hreflangTags = (enPath && arPath)
     ? `<link rel="alternate" hreflang="en" href="${SITE.origin}${enPath}" />
@@ -103,12 +108,12 @@ export function renderLayout({
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <meta name="theme-color" content="${SITE.themeColor}" />
-  <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}" />
+  <meta name="robots" content="${esc(robotsContent)}" />${referrerTag}
   <link rel="canonical" href="${canonicalUrl}" />
   ${hreflangTags}
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="256x256" href="/LogoSayal_256px_transparent.png" />
-  <link rel="apple-touch-icon" href="/LogoSayal_256px_transparent.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${canonicalUrl}" />
@@ -130,7 +135,7 @@ export function renderLayout({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="${fontsUrl}" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/sayal.css?v=6" />
+  <link rel="stylesheet" href="/assets/sayal.css?v=7" />
   ${schemaScript}
 </head>
 <body>
@@ -139,7 +144,7 @@ export function renderLayout({
   <header class="site-nav">
     <div class="container nav-inner">
       <a href="${homeHref}" class="brand">
-        <span class="brand-icon"><img src="/favicon.svg" alt="${esc(t.brand)}" width="28" height="28" /></span>
+        <span class="brand-icon"><img src="${SITE.logoPath}" alt="${esc(t.brand)}" width="32" height="32" /></span>
         <span>${esc(t.brand)}</span>
       </a>
 
@@ -174,7 +179,7 @@ export function renderLayout({
     <div class="container">
       <div class="footer-top">
         <a href="${homeHref}" class="brand">
-          <span class="brand-icon"><img src="/favicon.svg" alt="${esc(t.brand)}" width="28" height="28" /></span>
+          <span class="brand-icon"><img src="${SITE.logoPath}" alt="${esc(t.brand)}" width="32" height="32" /></span>
           <span>${esc(t.brand)}</span>
         </a>
         <nav class="footer-links" aria-label="${isAr ? 'روابط التذييل' : 'Footer navigation'}">
@@ -182,6 +187,11 @@ export function renderLayout({
           <a href="mailto:${SITE.email}">${SITE.email}</a>
         </nav>
       </div>
+
+      <div class="footer-wordmark-wrap" aria-hidden="true">
+        <span class="footer-wordmark">${esc(t.wordmark)}</span>
+      </div>
+
       <div class="footer-bottom">
         <p class="footer-disclaimer">${esc(t.footerDisclaimer)}</p>
         <p class="footer-copy">${esc(t.footerCopyright)}</p>
@@ -191,7 +201,7 @@ export function renderLayout({
 
   ${showStickyPill ? `<a href="${dlHref}" id="sticky-pill" class="sticky-pill"><span class="sticky-dot" aria-hidden="true"></span><span>${esc(t.stickyCta)}</span></a>` : ''}
 
-  <script src="/assets/sayal.js?v=6" defer></script>
+  <script src="/assets/sayal.js?v=7" defer></script>
 </body>
 </html>`;
 }

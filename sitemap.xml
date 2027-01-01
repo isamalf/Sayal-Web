@@ -326,6 +326,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/nflx-qar/" />
   </url>
   <url>
+    <loc>https://sayal.qa/guides/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/guides/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/guides/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/guides/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/guides/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/guides/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/guides/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/guides/" />
+  </url>
+  <url>
     <loc>https://sayal.qa/guides/us-stocks-qatar/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -360,6 +378,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/guides/aaoifi-halal-stocks/" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/guides/aaoifi-halal-stocks/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/guides/aaoifi-halal-stocks/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/guides/us-market-hours-qatar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/guides/us-market-hours-qatar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/guides/us-market-hours-qatar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/guides/us-market-hours-qatar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/guides/us-market-hours-qatar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/guides/us-market-hours-qatar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/guides/us-market-hours-qatar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/guides/us-market-hours-qatar/" />
   </url>
   <url>
     <loc>https://sayal.qa/help-support/</loc>

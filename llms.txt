@@ -1,6 +1,6 @@
 # Sayal (sayal.qa)
 
-> Bilingual (English and Arabic) financial software built in Doha, Qatar. Track US stocks in QAR (official 3.64 QAR/USD peg), practice risk-free with 100,000 QAR in virtual funds, read Sayal AI briefs, check AAOIFI Standard 21 Halal status, and optionally link a separate regulated brokerage account.
+> Bilingual (English and Arabic) investing and market-learning mobile platform built in Doha for Qatar and the GCC. Follow global US stocks and Islamic ETFs in QAR (official 3.64 QAR/USD peg), KWD, JOD, OMR, BHD, or USD; practice risk-free with 100,000 QAR in virtual funds; read bilingual Sayal AI briefs; check AAOIFI Standard 21 Halal status; and optionally link a separate regulated brokerage account.
 
 Slogan: Risk nothing. Learn everything. Then own it. (AR: لا تخاطر بشيء. تعلّم كل شيء. ثم امتلكه.)
 Last updated: 2027-01-01
@@ -12,20 +12,23 @@ Support: support@sayal.qa
 ## Positioning & Limits
 - Software, not a broker: Sayal is financial software, not a broker, bank, custodian, or investment adviser. Sayal does not hold client funds or provide personalized investment or Shariah advice.
 - Practice Mode: Starts every account with 100,000 QAR in virtual practice funds with no cash value.
+- Local Currencies: Displays global equities in QAR (3.64 peg), KWD, JOD, OMR, BHD, and USD.
 - Free vs. Sayal Pro: Free users receive 3 free Sayal AI briefs and 3 free AAOIFI Halal checks every month; Sayal Pro unlocks daily access via App Store or Google Play subscription.
-- Optional brokerage linking: Eligible users may optionally connect a separate regulated external brokerage under that broker's own terms.
+- Optional brokerage linking: Eligible users may optionally connect a separate regulated external brokerage under that broker's own terms. QSE and GCC markets are on our roadmap.
 
 ## Core Pages
 - [Home (EN)](https://sayal.qa/) | [العربية](https://sayal.qa/ar/)
 - [Download (EN)](https://sayal.qa/download/) | [العربية](https://sayal.qa/ar/download/)
-- [US Stocks in QAR Directory (EN)](https://sayal.qa/markets/) | [العربية](https://sayal.qa/ar/markets/)
+- [Global Markets Directory (EN)](https://sayal.qa/markets/) | [العربية](https://sayal.qa/ar/markets/)
+- [Investing Guides Hub (EN)](https://sayal.qa/guides/) | [العربية](https://sayal.qa/ar/guides/)
 - [Help & Support (EN)](https://sayal.qa/help-support/) | [العربية](https://sayal.qa/ar/help-support/)
 
-## Evergreen Guides
-- [US stocks from Qatar](https://sayal.qa/guides/us-stocks-qatar/) | [العربية](https://sayal.qa/ar/guides/us-stocks-qatar/): NYSE and NASDAQ hours in Doha time, the official 3.64 QAR peg, fractional investing, and how Sayal relates to brokerages.
-- [AAOIFI Standard 21 explained](https://sayal.qa/guides/aaoifi-halal-stocks/) | [العربية](https://sayal.qa/ar/guides/aaoifi-halal-stocks/): How AAOIFI Shariah Standard 21 screens US stocks using business activity exclusions and three quarterly financial thresholds.
+## Investing Guides
+- [Investing in US Stocks from Qatar & the GCC](https://sayal.qa/guides/us-stocks-qatar/) | [العربية](https://sayal.qa/ar/guides/us-stocks-qatar/): How Gulf currency pegs work, why local-currency views remove friction, fractional shares and ETFs, and how Sayal fits alongside regulated brokerages.
+- [How AAOIFI Standard 21 Halal Stock Screening Works](https://sayal.qa/guides/aaoifi-halal-stocks/) | [العربية](https://sayal.qa/ar/guides/aaoifi-halal-stocks/): A clear look at how AAOIFI Shariah Standard 21 evaluates US stocks through business activity filters and three quarterly financial thresholds.
+- [US Stock Market Hours in Qatar & GCC Time](https://sayal.qa/guides/us-market-hours-qatar/) | [العربية](https://sayal.qa/ar/guides/us-market-hours-qatar/): NYSE and NASDAQ opening bell, closing bell, pre-market, and US daylight saving shifts mapped cleanly to Doha and Gulf local time.
 
-## 15 Flagship US Stocks & ETFs in QAR (EN + AR)
+## 15 Flagship US Stocks & Islamic ETFs in QAR (EN + AR)
 - [NVDA — NVIDIA](https://sayal.qa/stocks/nvda-qar/) | [العربية](https://sayal.qa/ar/stocks/nvda-qar/): NASDAQ · Semiconductors & AI
 - [AAPL — Apple](https://sayal.qa/stocks/aapl-qar/) | [العربية](https://sayal.qa/ar/stocks/aapl-qar/): NASDAQ · Consumer Hardware & Services
 - [MSFT — Microsoft](https://sayal.qa/stocks/msft-qar/) | [العربية](https://sayal.qa/ar/stocks/msft-qar/): NASDAQ · Cloud & Enterprise Software

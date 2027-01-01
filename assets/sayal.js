@@ -1,4 +1,4 @@
-/* Sayal — Ultra-light 60fps Runtime (Zero heavy deps, IntersectionObserver lazy charts) */
+/* Sayal — Ultra-light 60fps Runtime (Zero heavy deps, GPU-safe 3D tilt, hardened invite) */
 (function () {
   'use strict';
 
@@ -29,7 +29,7 @@
     });
   }
 
-  /* 2. Sticky Mobile Bottom Pill (Only after scrolling past hero) */
+  /* 2. Sticky Mobile Bottom Pill (Appears only after scrolling past hero) */
   var stickyPill = document.getElementById('sticky-pill');
   if (stickyPill) {
     var hero = document.querySelector('.hero');
@@ -44,7 +44,54 @@
     onScroll();
   }
 
-  /* 3. Quiet Collapsed FAQ Accordion */
+  /* 3. Desktop-Only Smoothly Damped 3D Mouse Tilt on Titanium Phone Showcase */
+  var phoneTilt = document.querySelector('[data-phone-tilt]');
+  if (
+    phoneTilt &&
+    window.matchMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    var targetX = 0;
+    var targetY = 0;
+    var currentX = 0;
+    var currentY = 0;
+    var rafId = null;
+
+    var tick = function () {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+      phoneTilt.style.transform =
+        'rotateY(' + currentY.toFixed(3) + 'deg) rotateX(' + currentX.toFixed(3) + 'deg)';
+      if (Math.abs(targetX - currentX) > 0.02 || Math.abs(targetY - currentY) > 0.02) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    };
+
+    var scheduleTick = function () {
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    };
+
+    var heroEl = document.querySelector('.hero') || phoneTilt;
+    heroEl.addEventListener('mousemove', function (e) {
+      var rect = heroEl.getBoundingClientRect();
+      var nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      var ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      targetY = Math.max(-4.5, Math.min(4.5, nx * 4.5));
+      targetX = Math.max(-3.0, Math.min(3.0, -ny * 3.0));
+      scheduleTick();
+    }, { passive: true });
+
+    heroEl.addEventListener('mouseleave', function () {
+      targetX = 0;
+      targetY = 0;
+      scheduleTick();
+    });
+  }
+
+  /* 4. Quiet Collapsed FAQ Accordion */
   document.querySelectorAll('.faq-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var item = btn.closest('.faq-item');
@@ -55,10 +102,20 @@
     });
   });
 
-  /* 4. Formspree Contact Form (https://formspree.io/f/xvgkpbvq) */
+  /* 5. Formspree Contact Form (https://formspree.io/f/xvgkpbvq) */
   var form = document.getElementById('contact-form');
   var statusEl = document.getElementById('form-status');
   if (form && statusEl) {
+    var setErrorWithEmail = function (prefixText) {
+      statusEl.textContent = '';
+      statusEl.appendChild(document.createTextNode(prefixText + ' '));
+      var a = document.createElement('a');
+      a.href = 'mailto:support@sayal.qa';
+      a.className = 'email-link';
+      a.textContent = 'support@sayal.qa';
+      statusEl.appendChild(a);
+    };
+
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
@@ -73,15 +130,15 @@
           statusEl.textContent = IS_AR ? 'تم استلام رسالتك. سنرد عليك قريباً.' : 'Message sent. We will reply soon.';
           form.reset();
         } else {
-          statusEl.textContent = IS_AR ? 'تعذر الإرسال. راسلنا على support@sayal.qa.' : 'Could not send. Email support@sayal.qa.';
+          setErrorWithEmail(IS_AR ? 'تعذر الإرسال. راسلنا مباشرة على' : 'Could not send. Email us directly at');
         }
       } catch (err) {
-        statusEl.textContent = IS_AR ? 'خطأ في الاتصال. حاول مرة أخرى.' : 'Network error. Please try again.';
+        setErrorWithEmail(IS_AR ? 'خطأ في الاتصال. يمكنك مراسلتنا على' : 'Network error. You can email us directly at');
       }
     });
   }
 
-  /* 5. TradingView Click Interception -> Route 15 Flagship Tickers Internally */
+  /* 6. TradingView Click Interception -> Route 15 Flagship Tickers Internally */
   document.addEventListener('tv-link-open', function (event) {
     try {
       var ctx = event.detail && event.detail.context;
@@ -94,68 +151,6 @@
       }
     } catch (e) {}
   });
-
-  /* 6. Lazy-Load TradingView Lightweight Charts v5 (Homepage Obsidian Preview) */
-  var lwcEl = document.querySelector('[data-lwc-preview]');
-  if (lwcEl) {
-    var mountLwc = function () {
-      if (lwcEl.dataset.mounted) return;
-      lwcEl.dataset.mounted = '1';
-      var s = document.createElement('script');
-      s.src = 'https://unpkg.com/lightweight-charts@5/dist/lightweight-charts.standalone.production.js';
-      s.async = true;
-      s.onload = function () {
-        if (!window.LightweightCharts) return;
-        var chart = window.LightweightCharts.createChart(lwcEl, {
-          width: lwcEl.clientWidth,
-          height: 220,
-          layout: { background: { type: 'solid', color: '#0A0C0B' }, textColor: 'rgba(255,255,255,0.45)', attributionLogo: true },
-          grid: { vertLines: { visible: false }, horzLines: { visible: false } },
-          rightPriceScale: { visible: false },
-          timeScale: { visible: false },
-          handleScroll: false,
-          handleScale: false,
-          crosshair: {
-            vertLine: { color: 'rgba(255,255,255,0.16)', width: 1, labelVisible: false },
-            horzLine: { visible: false, labelVisible: false }
-          }
-        });
-        var series = chart.addSeries(window.LightweightCharts.AreaSeries, {
-          lineColor: '#22C55E',
-          lineWidth: 2,
-          topColor: 'rgba(34, 197, 94, 0.24)',
-          bottomColor: 'rgba(34, 197, 94, 0.0)',
-          priceLineVisible: false,
-          lastValueVisible: false
-        });
-        var pts = [
-          99820, 100110, 100040, 100420, 100350, 100790, 101120, 100960,
-          101480, 101720, 101590, 102050, 101920, 102340, 102710, 102560,
-          102980, 103190, 103050, 103480, 103620, 103540, 103910, 104180
-        ];
-        var base = new Date(2026, 11, 1);
-        series.setData(pts.map(function (v, i) {
-          var d = new Date(base.getTime() + i * 86400000);
-          return { time: d.toISOString().slice(0, 10), value: v };
-        }));
-        chart.timeScale().fitContent();
-        if ('ResizeObserver' in window) {
-          new ResizeObserver(function () {
-            chart.applyOptions({ width: lwcEl.clientWidth });
-          }).observe(lwcEl);
-        }
-      };
-      document.head.appendChild(s);
-    };
-    if ('IntersectionObserver' in window) {
-      var lwcIo = new IntersectionObserver(function (entries) {
-        if (entries[0] && entries[0].isIntersecting) { mountLwc(); lwcIo.disconnect(); }
-      }, { rootMargin: '200px 0px' });
-      lwcIo.observe(lwcEl);
-    } else {
-      mountLwc();
-    }
-  }
 
   /* 7. Lazy-Load TradingView Mini Chart Web Component on Stock Pages */
   var tvShells = document.querySelectorAll('[data-tv-lazy]');
@@ -189,9 +184,9 @@
     }
   }
 
-  /* 8. Lightweight 10-Line Live Doha NYSE/NASDAQ Market Status Clock (/markets/) */
-  var statusPill = document.querySelector('[data-doha-status]');
-  if (statusPill) {
+  /* 8. Lightweight Live Doha NYSE/NASDAQ Market Status Clock (/markets/ & /guides/us-market-hours-qatar/) */
+  var statusPills = document.querySelectorAll('[data-doha-status]');
+  if (statusPills.length) {
     var updateClock = function () {
       var parts = {};
       new Intl.DateTimeFormat('en-US', {
@@ -201,8 +196,13 @@
       var open = parts.weekday !== 'Sat' && parts.weekday !== 'Sun' && mins >= 570 && mins < 960;
       var isEdt = (parts.timeZoneName || '').indexOf('EDT') !== -1;
       var hours = isEdt ? (IS_AR ? '4:30 م – 11:00 م الدوحة' : '4:30 PM – 11:00 PM Doha') : (IS_AR ? '5:30 م – 12:00 ص الدوحة' : '5:30 PM – 12:00 AM Doha');
-      statusPill.querySelector('[data-dot]').className = 'status-dot' + (open ? '' : ' closed');
-      statusPill.querySelector('[data-label]').textContent = (open ? (IS_AR ? 'السوق الأمريكي مفتوح' : 'US Market Open') : (IS_AR ? 'السوق الأمريكي مغلق' : 'US Market Closed')) + ' · ' + hours;
+      var label = (open ? (IS_AR ? 'السوق الأمريكي مفتوح' : 'US Market Open') : (IS_AR ? 'السوق الأمريكي مغلق' : 'US Market Closed')) + ' · ' + hours;
+      statusPills.forEach(function (pill) {
+        var dot = pill.querySelector('[data-dot]');
+        var lbl = pill.querySelector('[data-label]');
+        if (dot) dot.className = 'status-dot' + (open ? '' : ' closed');
+        if (lbl) lbl.textContent = label;
+      });
     };
     updateClock();
     setInterval(updateClock, 60000);
@@ -232,12 +232,13 @@
     });
   }
 
-  /* 10. V6.6 Referral Invite Handler (?ref=CODE sanitized against ^[A-Z0-9-]{2,20}$) */
+  /* 10. Hardened Referral Invite Handler (?ref=CODE strictly /^[A-Z0-9-]{3,20}$/, textContent only) */
   var inviteRoot = document.getElementById('invite-app');
   if (inviteRoot) {
-    var raw = new URLSearchParams(window.location.search).get('ref') || '';
-    var code = raw.trim().toUpperCase();
-    if (/^[A-Z0-9-]{2,20}$/.test(code)) {
+    var params = new URLSearchParams(window.location.search);
+    var raw = params.get('ref');
+    var code = typeof raw === 'string' ? raw.trim().toUpperCase() : '';
+    if (/^[A-Z0-9-]{3,20}$/.test(code)) {
       var wrap = document.getElementById('invite-code-wrap');
       var codeEl = document.getElementById('invite-code');
       var openBtn = document.getElementById('open-sayal-invite');
@@ -245,7 +246,7 @@
       var copyStatus = document.getElementById('invite-copy-status');
       if (wrap) wrap.classList.remove('hidden');
       if (codeEl) codeEl.textContent = code;
-      if (openBtn) openBtn.href = 'sayal://invite?ref=' + encodeURIComponent(code);
+      if (openBtn) openBtn.setAttribute('href', 'sayal://invite?ref=' + encodeURIComponent(code));
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
           var done = function () {

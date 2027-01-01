@@ -19,6 +19,7 @@ import {
   renderInvite,
   renderMarkets,
   renderStockPage,
+  renderGuidesHub,
   renderGuidePage,
   renderSupportPage,
   renderLegalPage,
@@ -58,7 +59,7 @@ writeRoute('/ar/download/', renderDownload('ar'));
 registerIndexable('/download/', { enPath: '/download/', arPath: '/ar/download/', priority: '0.9', changefreq: 'monthly' });
 registerIndexable('/ar/download/', { enPath: '/download/', arPath: '/ar/download/', priority: '0.9', changefreq: 'monthly' });
 
-// 3. Invite (EN + AR — noindex, follow; excluded from sitemap.xml)
+// 3. Invite (EN + AR — noindex, nofollow; excluded from sitemap.xml)
 writeRoute('/invite/', renderInvite('en'));
 writeRoute('/ar/invite/', renderInvite('ar'));
 
@@ -78,7 +79,12 @@ for (const stock of STOCKS) {
   registerIndexable(arPath, { enPath, arPath, priority: '0.85', changefreq: 'weekly' });
 }
 
-// 6. 2 Evergreen Guides (4 Pages)
+// 6. Guides Hub (/guides/ & /ar/guides/) + 3 Evergreen Bilingual Guides (8 Pages)
+writeRoute('/guides/', renderGuidesHub('en', GUIDES));
+writeRoute('/ar/guides/', renderGuidesHub('ar', GUIDES));
+registerIndexable('/guides/', { enPath: '/guides/', arPath: '/ar/guides/', priority: '0.88', changefreq: 'monthly' });
+registerIndexable('/ar/guides/', { enPath: '/guides/', arPath: '/ar/guides/', priority: '0.88', changefreq: 'monthly' });
+
 for (const guide of GUIDES) {
   const enPath = `/guides/${guide.slug}/`;
   const arPath = `/ar/guides/${guide.slug}/`;
@@ -186,7 +192,7 @@ writeFileRel('sitemap.xml', sitemapXml);
 // 11. /llms.txt (<8 KB Markdown index for ChatGPT, Perplexity, Claude, Gemini)
 const llmsTxt = `# Sayal (sayal.qa)
 
-> Bilingual (English and Arabic) financial software built in Doha, Qatar. Track US stocks in QAR (official 3.64 QAR/USD peg), practice risk-free with 100,000 QAR in virtual funds, read Sayal AI briefs, check AAOIFI Standard 21 Halal status, and optionally link a separate regulated brokerage account.
+> Bilingual (English and Arabic) investing and market-learning mobile platform built in Doha for Qatar and the GCC. Follow global US stocks and Islamic ETFs in QAR (official 3.64 QAR/USD peg), KWD, JOD, OMR, BHD, or USD; practice risk-free with 100,000 QAR in virtual funds; read bilingual Sayal AI briefs; check AAOIFI Standard 21 Halal status; and optionally link a separate regulated brokerage account.
 
 Slogan: Risk nothing. Learn everything. Then own it. (AR: لا تخاطر بشيء. تعلّم كل شيء. ثم امتلكه.)
 Last updated: ${SITE.lastMod}
@@ -198,19 +204,21 @@ Support: ${SITE.email}
 ## Positioning & Limits
 - Software, not a broker: Sayal is financial software, not a broker, bank, custodian, or investment adviser. Sayal does not hold client funds or provide personalized investment or Shariah advice.
 - Practice Mode: Starts every account with 100,000 QAR in virtual practice funds with no cash value.
+- Local Currencies: Displays global equities in QAR (3.64 peg), KWD, JOD, OMR, BHD, and USD.
 - Free vs. Sayal Pro: Free users receive 3 free Sayal AI briefs and 3 free AAOIFI Halal checks every month; Sayal Pro unlocks daily access via App Store or Google Play subscription.
-- Optional brokerage linking: Eligible users may optionally connect a separate regulated external brokerage under that broker's own terms.
+- Optional brokerage linking: Eligible users may optionally connect a separate regulated external brokerage under that broker's own terms. QSE and GCC markets are on our roadmap.
 
 ## Core Pages
 - [Home (EN)](${SITE.origin}/) | [العربية](${SITE.origin}/ar/)
 - [Download (EN)](${SITE.origin}/download/) | [العربية](${SITE.origin}/ar/download/)
-- [US Stocks in QAR Directory (EN)](${SITE.origin}/markets/) | [العربية](${SITE.origin}/ar/markets/)
+- [Global Markets Directory (EN)](${SITE.origin}/markets/) | [العربية](${SITE.origin}/ar/markets/)
+- [Investing Guides Hub (EN)](${SITE.origin}/guides/) | [العربية](${SITE.origin}/ar/guides/)
 - [Help & Support (EN)](${SITE.origin}/help-support/) | [العربية](${SITE.origin}/ar/help-support/)
 
-## Evergreen Guides
+## Investing Guides
 ${GUIDES.map((g) => `- [${g.en.h1}](${SITE.origin}/guides/${g.slug}/) | [العربية](${SITE.origin}/ar/guides/${g.slug}/): ${g.en.lead}`).join('\n')}
 
-## 15 Flagship US Stocks & ETFs in QAR (EN + AR)
+## 15 Flagship US Stocks & Islamic ETFs in QAR (EN + AR)
 ${STOCKS.map((s) => `- [${s.ticker} — ${s.en.shortName}](${SITE.origin}/stocks/${s.slug}/) | [العربية](${SITE.origin}/ar/stocks/${s.slug}/): ${s.exchange} · ${s.en.sector}`).join('\n')}
 
 ## Legal
