@@ -12,16 +12,16 @@ export const SITE = {
   ogAr: 'https://sayal.qa/assets/og-ar.png',
   lastMod: '2027-01-01',
   year: '2027',
-  themeColor: '#F5F3EE',
+  themeColor: '#F6F4EE',
   qarPeg: 3.64
 };
 
 export const CURRENCIES = [
-  { code: 'QAR', rate: 3.64, pegged: true, decimals: 2, nameEn: 'Qatari Riyal', nameAr: 'ريال قطري', shortAr: 'ر.ق', noteEn: 'Official QCB peg: 3.64 QAR/USD', noteAr: 'السعر الرسمي الثابت: 3.64 ر.ق للدولار' },
-  { code: 'KWD', rate: 0.307, pegged: false, decimals: 3, nameEn: 'Kuwaiti Dinar', nameAr: 'دينار كويتي', shortAr: 'د.ك', noteEn: 'Live market rate (updated daily)', noteAr: 'سعر الصرف اليومي المحدّث' },
-  { code: 'JOD', rate: 0.709, pegged: true, decimals: 3, nameEn: 'Jordanian Dinar', nameAr: 'دينار أردني', shortAr: 'د.أ', noteEn: 'Official CBJ peg: 0.709 JOD/USD', noteAr: 'السعر الرسمي الثابت: 0.709 د.أ للدولار' },
-  { code: 'OMR', rate: 0.3845, pegged: true, decimals: 3, nameEn: 'Omani Rial', nameAr: 'ريال عماني', shortAr: 'ر.ع', noteEn: 'Official CBO peg: 0.3845 OMR/USD', noteAr: 'السعر الرسمي الثابت: 0.3845 ر.ع للدولار' },
-  { code: 'BHD', rate: 0.376, pegged: true, decimals: 3, nameEn: 'Bahraini Dinar', nameAr: 'دينار بحريني', shortAr: 'د.ب', noteEn: 'Official CBB peg: 0.376 BHD/USD', noteAr: 'السعر الرسمي الثابت: 0.376 د.ب للدولار' },
+  { code: 'QAR', rate: 3.64, pegged: true, decimals: 2, nameEn: 'Qatari Riyal', nameAr: 'ريال قطري', shortAr: 'ر.ق', noteEn: 'Official QCB peg: 3.64 QAR per USD', noteAr: 'السعر الرسمي الثابت: 3.64 ر.ق لكل دولار' },
+  { code: 'KWD', rate: 0.307, pegged: false, decimals: 3, nameEn: 'Kuwaiti Dinar', nameAr: 'دينار كويتي', shortAr: 'د.ك', noteEn: 'Daily updated market rate', noteAr: 'سعر الصرف اليومي المحدّث' },
+  { code: 'JOD', rate: 0.709, pegged: true, decimals: 3, nameEn: 'Jordanian Dinar', nameAr: 'دينار أردني', shortAr: 'د.أ', noteEn: 'Official CBJ peg: 0.709 JOD per USD', noteAr: 'السعر الرسمي الثابت: 0.709 د.أ لكل دولار' },
+  { code: 'OMR', rate: 0.3845, pegged: true, decimals: 3, nameEn: 'Omani Rial', nameAr: 'ريال عماني', shortAr: 'ر.ع', noteEn: 'Official CBO peg: 0.3845 OMR per USD', noteAr: 'السعر الرسمي الثابت: 0.3845 ر.ع لكل دولار' },
+  { code: 'BHD', rate: 0.376, pegged: true, decimals: 3, nameEn: 'Bahraini Dinar', nameAr: 'دينار بحريني', shortAr: 'د.ب', noteEn: 'Official CBB peg: 0.376 BHD per USD', noteAr: 'السعر الرسمي الثابت: 0.376 د.ب لكل دولار' },
   { code: 'USD', rate: 1.0, pegged: true, decimals: 2, nameEn: 'US Dollar', nameAr: 'دولار أمريكي', shortAr: 'دولار', noteEn: 'Base US market currency', noteAr: 'عملة السوق الأمريكي الأساسية' }
 ];
 
@@ -47,7 +47,6 @@ export const UI = {
     switchAria: 'Switch to Arabic',
     nav: [
       { label: 'Markets', href: '/markets/' },
-      { label: 'Calculator', href: '/tools/qar-stock-calculator/' },
       { label: 'Market Hours', href: '/tools/us-market-hours-qatar/' },
       { label: 'Blog', href: '/blog/' },
       { label: 'Support', href: '/help-support/' }
@@ -56,38 +55,37 @@ export const UI = {
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
     skipToContent: 'Skip to main content',
-    stickyText: '100,000 QAR Practice Mode — Free on iOS & Android',
-    stickyCta: 'Download',
+    stickyTitle: 'Sayal',
+    stickySub: 'Free on iOS & Android',
+    stickyCta: 'Get',
     storeAppleSmall: 'Download on the',
     storeAppleBig: 'App Store',
     storeGoogleSmall: 'Get it on',
     storeGoogleBig: 'Google Play',
-    footerTagline: 'US stocks in QAR. Practice Mode, Sayal AI briefs, AAOIFI Standard 21 screening tools, and wealth goals — built in Doha for Qatar & the GCC.',
+    footerTagline: 'US equities priced in QAR. Practice with 100,000 QAR virtual funds, Sayal AI briefs, and AAOIFI Standard 21 Halal screening tools.',
     footerCols: [
       {
-        heading: 'Explore',
+        heading: 'Product',
         links: [
           { label: 'Home', href: '/' },
-          { label: 'Download App', href: '/download/' },
-          { label: 'US Stocks in QAR', href: '/markets/' },
-          { label: 'QAR Stock Calculator', href: '/tools/qar-stock-calculator/' },
-          { label: 'US Market Hours (Doha)', href: '/tools/us-market-hours-qatar/' }
+          { label: 'Get the App', href: '/download/' },
+          { label: 'Markets', href: '/markets/' },
+          { label: 'US Market Hours', href: '/tools/us-market-hours-qatar/' }
         ]
       },
       {
-        heading: 'Blog & Stocks',
+        heading: 'Editorial',
         links: [
-          { label: 'Sayal Blog', href: '/blog/' },
-          { label: 'US Stocks from Qatar Guide', href: '/blog/us-stocks-qatar/' },
-          { label: 'AAOIFI Halal Screening', href: '/blog/aaoifi-halal-stocks/' },
-          { label: 'SPUS vs. HLAL in QAR', href: '/blog/spus-vs-hlal-qatar/' },
-          { label: 'NVIDIA (NVDA) in QAR', href: '/stocks/nvda-qar/' }
+          { label: 'Blog', href: '/blog/' },
+          { label: 'US Stocks from Qatar', href: '/blog/us-stocks-qatar/' },
+          { label: 'AAOIFI Standard 21', href: '/blog/aaoifi-halal-stocks/' },
+          { label: 'SPUS vs. HLAL', href: '/blog/spus-vs-hlal-qatar/' }
         ]
       },
       {
-        heading: 'Company & Legal',
+        heading: 'Company',
         links: [
-          { label: 'AI Support Concierge', href: '/help-support/' },
+          { label: 'Support Center', href: '/help-support/' },
           { label: 'Privacy Policy', href: '/privacy/' },
           { label: 'Terms of Service', href: '/terms/' },
           { label: 'Delete Account', href: '/delete-account/' },
@@ -95,7 +93,7 @@ export const UI = {
         ]
       }
     ],
-    footerDisclaimer: 'Sayal is financial software and an educational market platform—not a broker-dealer, bank, custodian, or investment adviser. Sayal does not hold or custody client funds, execute trades on your behalf, or provide personalized investment, tax, or Shariah advice. Practice Mode uses 100,000 QAR in virtual funds with no cash value. Optional self-directed external brokerage linking is provided solely by your separately authorized third-party broker under its own terms. Market data and charts are for informational purposes; investing involves risk, including possible loss of principal.',
+    footerDisclaimer: 'Sayal is financial software and an educational market platform. Sayal is not a broker, bank, custodian, or investment adviser, does not hold client funds, and does not provide personalized investment, tax, or Shariah advice. Practice Mode uses 100,000 QAR in virtual funds with no cash value. Optional external brokerage linking is provided solely by your separately authorized regulated broker under its own terms. Market data is for informational purposes only, and investing involves risk including possible loss of principal.',
     footerCopyright: `© ${SITE.year} Sayal. All rights reserved. Doha, Qatar.`
   },
   ar: {
@@ -106,7 +104,6 @@ export const UI = {
     switchAria: 'Switch to English',
     nav: [
       { label: 'الأسواق', href: '/ar/markets/' },
-      { label: 'الحاسبة', href: '/ar/tools/qar-stock-calculator/' },
       { label: 'أوقات السوق', href: '/ar/tools/us-market-hours-qatar/' },
       { label: 'المدونة', href: '/ar/blog/' },
       { label: 'الدعم', href: '/ar/help-support/' }
@@ -115,38 +112,37 @@ export const UI = {
     menuOpen: 'فتح القائمة',
     menuClose: 'إغلاق القائمة',
     skipToContent: 'الانتقال إلى المحتوى الرئيسي',
-    stickyText: 'محفظة تدريب بقيمة 100,000 ر.ق — مجاناً',
+    stickyTitle: 'سيال',
+    stickySub: 'مجاني على iOS وأندرويد',
     stickyCta: 'تحميل',
     storeAppleSmall: 'حمّل من',
     storeAppleBig: 'App Store',
     storeGoogleSmall: 'احصل عليه من',
     storeGoogleBig: 'Google Play',
-    footerTagline: 'الأسهم الأمريكية بالريال القطري. وضع التدريب، ملخصات سيال الذكية، أدوات فحص معيار أيوفي 21، وأهداف الثروة — مصمّم في الدوحة لقطر والخليج.',
+    footerTagline: 'الأسهم الأمريكية بالريال القطري. تدرّب برصيد 100,000 ر.ق افتراضي، مع ملخصات سيال الذكية وأداة فحص معيار أيوفي 21.',
     footerCols: [
       {
-        heading: 'استكشف',
+        heading: 'المنتج',
         links: [
           { label: 'الرئيسية', href: '/ar/' },
           { label: 'تحميل التطبيق', href: '/ar/download/' },
-          { label: 'الأسهم الأمريكية بالريال', href: '/ar/markets/' },
-          { label: 'حاسبة الأسهم بالريال', href: '/ar/tools/qar-stock-calculator/' },
-          { label: 'أوقات السوق الأمريكي بالدوحة', href: '/ar/tools/us-market-hours-qatar/' }
+          { label: 'الأسواق', href: '/ar/markets/' },
+          { label: 'أوقات السوق الأمريكي', href: '/ar/tools/us-market-hours-qatar/' }
         ]
       },
       {
-        heading: 'المدونة والأسهم',
+        heading: 'المدونة',
         links: [
-          { label: 'مدونة سيال', href: '/ar/blog/' },
-          { label: 'دليل الأسهم الأمريكية من قطر', href: '/ar/blog/us-stocks-qatar/' },
-          { label: 'فحص معيار أيوفي 21', href: '/ar/blog/aaoifi-halal-stocks/' },
-          { label: 'مقارنة SPUS وHLAL بالريال', href: '/ar/blog/spus-vs-hlal-qatar/' },
-          { label: 'سهم إنفيديا (NVDA) بالريال', href: '/ar/stocks/nvda-qar/' }
+          { label: 'جميع المقالات', href: '/ar/blog/' },
+          { label: 'الأسهم الأمريكية من قطر', href: '/ar/blog/us-stocks-qatar/' },
+          { label: 'معيار أيوفي 21', href: '/ar/blog/aaoifi-halal-stocks/' },
+          { label: 'مقارنة SPUS وHLAL', href: '/ar/blog/spus-vs-hlal-qatar/' }
         ]
       },
       {
-        heading: 'الشركة والوثائق القانونية',
+        heading: 'الشركة',
         links: [
-          { label: 'مساعد الدعم الذكي', href: '/ar/help-support/' },
+          { label: 'مركز الدعم', href: '/ar/help-support/' },
           { label: 'سياسة الخصوصية (EN)', href: '/privacy/' },
           { label: 'شروط الاستخدام (EN)', href: '/terms/' },
           { label: 'حذف الحساب (EN)', href: '/delete-account/' },
@@ -154,7 +150,7 @@ export const UI = {
         ]
       }
     ],
-    footerDisclaimer: 'سيال هو تطبيق برمجي مالي ومنصة تعليمية لبيانات السوق، وليس وسيطاً مالياً أو بنكاً أو أمين حفظ أو مستشاراً استثمارياً. لا يحتفظ سيال بأموال المستخدمين، ولا ينفذ أوامر بالنيابة عنهم، ولا يقدم توصيات استثمارية أو فتاوى شرعية شخصية. يستخدم وضع التدريب رصيداً افتراضياً بقيمة 100,000 ريال قطري بدون قيمة نقدية. الربط الاختياري بحساب وساطة خارجي يتم بشكل مستقل عبر الوسيط المرخّص وفق شروطه الخاصة. بيانات السوق والرسوم البيانية للأغراض المعلوماتية فقط، وينطوي الاستثمار على مخاطر تشمل احتمال خسارة رأس المال.',
+    footerDisclaimer: 'سيال هو تطبيق برمجي مالي ومنصة تعليمية لبيانات السوق، وليس وسيطاً مالياً أو بنكاً أو أمين حفظ أو مستشاراً استثمارياً. لا يحتفظ سيال بأموال المستخدمين، ولا يقدم توصيات استثمارية أو فتاوى شرعية شخصية. يستخدم وضع التدريب رصيداً افتراضياً بقيمة 100,000 ريال قطري بدون قيمة نقدية. الربط الاختياري بحساب وساطة خارجي يتم عبر الوسيط المرخّص وفق شروطه الخاصة. بيانات السوق للأغراض المعلوماتية فقط، وينطوي الاستثمار على مخاطر تشمل احتمال خسارة رأس المال.',
     footerCopyright: `© ${SITE.year} سيال. جميع الحقوق محفوظة. الدوحة، قطر.`
   }
 };

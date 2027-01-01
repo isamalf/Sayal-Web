@@ -151,8 +151,8 @@
       if (label) label.textContent = labels[st.status];
       if (hours) {
         hours.textContent = IS_AR
-          ? 'الجلسة الرسمية بتوقيت الدوحة: ' + st.dohaOpen + ' – ' + st.dohaClose
-          : 'Regular session (Doha AST): ' + st.dohaOpen + ' – ' + st.dohaClose;
+          ? 'الجلسة الرسمية بتوقيت الدوحة: ' + st.dohaOpen + ' إلى ' + st.dohaClose
+          : 'Regular session (Doha AST): ' + st.dohaOpen + ' to ' + st.dohaClose;
       }
     });
   }
@@ -256,18 +256,20 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer(); });
     }
 
-    // Sticky mobile download bar
+    // Smooth navbar elevation + iOS floating Get dock on scroll
     var stickyBar = document.getElementById('sticky-dl');
-    if (stickyBar) {
-      var onScroll = function () {
-        var past = window.scrollY > Math.min(520, window.innerHeight * 0.6);
+    var onScroll = function () {
+      var y = window.scrollY;
+      document.body.classList.toggle('scrolled', y > 36);
+      if (stickyBar) {
+        var past = y > Math.min(480, window.innerHeight * 0.55);
         var footer = document.querySelector('.site-footer');
         var atFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight - 20 : false;
         stickyBar.classList.toggle('show', past && !atFooter);
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    }
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     // FAQ accordions
     document.querySelectorAll('.faq-trigger').forEach(function (btn) {

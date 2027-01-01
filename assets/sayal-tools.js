@@ -96,8 +96,8 @@
         var usd = amt / cfg.rate;
 
         if (usdOut) usdOut.textContent = '$' + fmt(usd, 2);
-        if (sharesOut) sharesOut.textContent = shareUsd > 0 ? (usd / shareUsd).toFixed(4) : '—';
-        if (shareLocalOut) shareLocalOut.textContent = shareUsd > 0 ? fmt(shareUsd * cfg.rate, cfg.dec) + ' ' + cfg.label : '—';
+        if (sharesOut) sharesOut.textContent = shareUsd > 0 ? (usd / shareUsd).toFixed(4) : '0.0000';
+        if (shareLocalOut) shareLocalOut.textContent = shareUsd > 0 ? fmt(shareUsd * cfg.rate, cfg.dec) + ' ' + cfg.label : '0.00 ' + cfg.label;
         if (rateNote) {
           rateNote.textContent = cfg.note + (ccy === 'KWD' ? ' (1 USD ≈ ' + cfg.rate.toFixed(4) + ' KWD)' : '');
         }
@@ -316,8 +316,8 @@
       if (nyClockEl) nyClockEl.textContent = formatClock(now, 'America/New_York');
       if (dstBadgeEl) {
         dstBadgeEl.textContent = st.ny.isDst
-          ? (IS_AR ? 'التوقيت الصيفي الأمريكي نشط (EDT) — الافتتاح 4:30 مساءً بالدوحة' : 'US Daylight Saving Active (EDT) — Regular Open 4:30 PM Doha')
-          : (IS_AR ? 'التوقيت الشتوي الأمريكي نشط (EST) — الافتتاح 5:30 مساءً بالدوحة' : 'US Standard Time Active (EST) — Regular Open 5:30 PM Doha');
+          ? (IS_AR ? 'التوقيت الصيفي الأمريكي نشط (EDT) · الافتتاح 4:30 مساءً بالدوحة' : 'US Daylight Saving Active (EDT) · Regular Open 4:30 PM Doha')
+          : (IS_AR ? 'التوقيت الشتوي الأمريكي نشط (EST) · الافتتاح 5:30 مساءً بالدوحة' : 'US Standard Time Active (EST) · Regular Open 5:30 PM Doha');
       }
     }
 
@@ -380,7 +380,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     6. V6.6 Invite Page (?ref=CODE Parser, Copy & Deep Link — Zero QR)
+     6. V6.6 Invite Page (?ref=CODE Parser, Copy & Deep Link)
      -------------------------------------------------------------------------- */
   function initInvitePage() {
     var root = document.getElementById('invite-app');

@@ -207,7 +207,7 @@ writeFileRel('sitemap.xml', sitemapXml);
 // 7. /llms.txt (<10 KB pure Markdown v2.1)
 const llmsTxt = `# Sayal (sayal.qa)
 
-> Bilingual (English & Arabic) financial software and educational market platform built in Doha, Qatar for tracking US stocks and ETFs natively in Qatari Riyals (QAR) and GCC currencies, practicing risk-free with 100,000 QAR virtual funds, reading Sayal AI educational briefs, and reviewing AAOIFI Standard 21 Shariah screening indicators.
+> Bilingual (English and Arabic) financial software and educational market platform built in Qatar for tracking US stocks and ETFs natively in Qatari Riyals (QAR) and GCC currencies, practicing with 100,000 QAR virtual funds, reading Sayal AI educational briefs, and reviewing AAOIFI Standard 21 Shariah screening indicators.
 
 Last updated: ${SITE.lastMod}
 Official domain: ${SITE.origin}
@@ -216,7 +216,7 @@ Mobile apps: iOS (${SITE.appStoreUrl}) and Android (${SITE.googlePlayUrl})
 Support: ${SITE.email}
 
 ## Regulatory Positioning
-Sayal is financial software and an educational investing platform—not a broker-dealer, bank, custodian, or investment adviser. Sayal does not custody client funds, execute trades on users' behalf, or provide personalized investment or Shariah advice. Practice Mode uses 100,000 QAR in virtual funds with no cash value. Eligible users may optionally authorize a self-directed external brokerage link inside the app under that separate broker's own terms.
+Sayal is financial software and an educational market platform. Sayal is not a broker, bank, custodian, or investment adviser. Sayal does not custody client funds, execute trades on your behalf, or provide personalized investment or Shariah advice. Practice Mode uses 100,000 QAR in virtual funds with no cash value. Eligible users may optionally authorize an external brokerage link inside the app under that separate broker's own terms.
 
 ## Free vs. Sayal Pro
 - Free tier: 100,000 QAR Practice Mode, native QAR (3.64 peg) and GCC currency display, wealth goal tracking, plus 3 free Sayal AI briefs and 3 free AAOIFI Standard 21 Halal checks every month.
@@ -227,17 +227,17 @@ Sayal is financial software and an educational investing platform—not a broker
 - [Download Hub (EN)](${SITE.origin}/download/) | [Arabic](${SITE.origin}/ar/download/): Official App Store & Google Play links.
 - [US Stocks & ETFs in QAR Directory (EN)](${SITE.origin}/markets/) | [Arabic](${SITE.origin}/ar/markets/): All 15 flagship US stocks and Islamic ETFs.
 - [Sayal Blog (EN)](${SITE.origin}/blog/) | [Arabic](${SITE.origin}/ar/blog/): Educational articles on US markets in QAR, AAOIFI Standard 21, and Shariah ETFs.
-- [AI Support Concierge (EN)](${SITE.origin}/help-support/) | [Arabic](${SITE.origin}/ar/help-support/): Instant support assistant & direct Doha support email.
+- [Support Center (EN)](${SITE.origin}/help-support/) | [Arabic](${SITE.origin}/ar/help-support/): Instant support assistant & direct support team email.
 
 ## Interactive Tools
-- [QAR & GCC Stock Calculator (EN)](${SITE.origin}/tools/qar-stock-calculator/) | [Arabic](${SITE.origin}/ar/tools/qar-stock-calculator/): Synced live TradingView quote chart, QAR/KWD/JOD/OMR/BHD share calculator, and Payday What-If simulator.
-- [US Market Hours in Qatar (EN)](${SITE.origin}/tools/us-market-hours-qatar/) | [Arabic](${SITE.origin}/ar/tools/us-market-hours-qatar/): Live DST-aware Doha (AST) countdown in Days/Hours/Min/Sec and 2027 US holidays.
+- [US Market Hours in Qatar (EN)](${SITE.origin}/tools/us-market-hours-qatar/) | [Arabic](${SITE.origin}/ar/tools/us-market-hours-qatar/): Live Doha (AST) countdown in Days, Hours, Min, and Sec plus 2027 US market holidays.
+- [QAR Currency Reference (EN)](${SITE.origin}/tools/qar-stock-calculator/) | [Arabic](${SITE.origin}/ar/tools/qar-stock-calculator/): Reference QAR, KWD, JOD, OMR, and BHD currency converter.
 
 ## Blog Articles
 ${Object.values(GUIDES).map((g) => `- [${g.en.h1}](${SITE.origin}/blog/${g.slug}/) | [Arabic](${SITE.origin}/ar/blog/${g.slug}/)`).join('\n')}
 
 ## Flagship US Stocks & Islamic ETFs in QAR (EN + AR)
-${STOCKS.map((s) => `- [${s.ticker} — ${s.en.shortName} in QAR](${SITE.origin}/stocks/${s.slug}/) | [Arabic](${SITE.origin}/ar/stocks/${s.slug}/): ${s.exchange} · ${s.en.sector}`).join('\n')}
+${STOCKS.map((s) => `- [${s.ticker} (${s.en.shortName}) in QAR](${SITE.origin}/stocks/${s.slug}/) | [Arabic](${SITE.origin}/ar/stocks/${s.slug}/): ${s.exchange} · ${s.en.sector}`).join('\n')}
 
 ## Legal & Account
 - [Privacy Policy](${SITE.origin}/privacy/)

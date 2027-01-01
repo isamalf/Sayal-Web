@@ -179,7 +179,7 @@ export function renderLayout({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="${fontsUrl}" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/sayal.css?v=4" />
+  <link rel="stylesheet" href="/assets/sayal.css?v=5" />
   ${schemaScript}
 </head>
 <body>
@@ -267,13 +267,19 @@ export function renderLayout({
   </footer>
 
   <div class="sticky-dl" id="sticky-dl">
-    <span class="sticky-dl-text">${esc(t.stickyText)}</span>
+    <div class="sticky-dl-left">
+      <span class="sticky-dl-icon"><img src="/LogoSayal_256px_transparent.png" alt="${esc(t.brand)}" width="26" height="26" /></span>
+      <div class="sticky-dl-meta">
+        <span class="sticky-dl-title">${esc(t.stickyTitle)}</span>
+        <span class="sticky-dl-sub">${esc(t.stickySub)}</span>
+      </div>
+    </div>
     <a href="${dlHref}" class="sticky-dl-btn">${esc(t.stickyCta)}</a>
   </div>
 
   ${loadLwc ? '<script src="https://unpkg.com/lightweight-charts@5/dist/lightweight-charts.standalone.production.js" defer></script>' : ''}
-  <script src="/assets/sayal-app.js?v=4" defer></script>
-  ${extraScripts.map((src) => `<script src="${src}?v=4" defer></script>`).join('\n  ')}
+  <script src="/assets/sayal-app.js?v=5" defer></script>
+  ${extraScripts.map((src) => `<script src="${src}?v=5" defer></script>`).join('\n  ')}
 </body>
 </html>`;
 }
