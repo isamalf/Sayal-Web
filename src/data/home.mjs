@@ -2,75 +2,69 @@ export const HOME = {
   en: {
     metaTitle: 'Sayal — US Stocks in QAR, 100,000 QAR Practice Mode & AI Briefs',
     metaDesc: 'Track US stocks and ETFs priced natively in Qatari Riyals (QAR). Practice risk-free with 100,000 QAR virtual funds, Sayal AI briefs, and AAOIFI Standard 21 Halal checks.',
-    eyebrow: '100,000 QAR Virtual Practice Mode · Built for Qatar & the GCC',
+    eyebrow: 'Built in Doha · 100,000 QAR Virtual Practice Mode',
     h1: 'US stocks in QAR.<br>Zero guesswork.',
-    subtitle: 'Track live US market data in Qatari Riyals, build confidence with 100,000 QAR risk-free Practice Mode, and unlock Sayal AI briefs plus AAOIFI Standard 21 Halal checks.',
-    qrPill: 'Scan QR on desktop',
-    trustChips: [
-      { strong: '100,000 QAR', text: 'Risk-free practice portfolio' },
-      { strong: '3.64 QAR / USD', text: 'Native GCC currency display' },
-      { strong: '3 Free / Month', text: 'AI briefs & AAOIFI checks' }
+    subtitle: 'Track Wall Street in Qatari Riyals, test ideas risk-free with 100,000 QAR Practice Mode, and get Sayal AI briefs plus AAOIFI Standard 21 Halal checks.',
+    metrics: [
+      { val: '100,000 QAR', label: 'Risk-free practice portfolio' },
+      { val: '3.64 QAR/USD', label: 'Native QAR & GCC pricing' },
+      { val: '3 Free / Mo', label: 'AI briefs & AAOIFI checks' }
     ],
-    phoneTabs: {
-      portfolio: 'Practice (100K)',
-      ai: 'Sayal AI Brief',
-      halal: 'AAOIFI Halal'
-    },
-    phoneCaption: 'Illustrative preview · Interactive chart powered by TradingView Lightweight Charts™',
-    bentoEyebrow: 'Built for clarity',
-    bentoTitle: 'Four precision tools in one calm app.',
-    bentoSub: 'Everything you need to learn US markets in your home currency before making a single financial decision.',
-    bentoCards: [
+    screenTabs: [
+      { key: 'home', label: 'Portfolio' },
+      { key: 'markets', label: 'Markets' },
+      { key: 'stock', label: 'Stock View' }
+    ],
+    stageEyebrow: 'Engineered for clarity',
+    stageTitle: 'Everything you need to learn US markets. Nothing in your way.',
+    stageSub: 'One calm, native iOS & Android app designed around Qatari Riyals, plain-language AI research, and Shariah transparency.',
+    features: [
       {
-        dark: false,
-        tag: 'Practice Mode',
-        title: '100,000 QAR virtual portfolio',
-        desc: 'Simulate US equity & ETF positions against live market movement with 100,000 QAR in virtual practice funds—zero real-money risk, no cash value, pure skill building.',
-        visual: 'practice'
+        icon: 'practice',
+        stat: '100,000 QAR Virtual',
+        title: 'Risk-Free Practice Mode',
+        desc: 'Simulate US stocks and ETFs against live market pricing with 100,000 QAR in virtual funds—zero financial risk, no cash value, pure real-market fluency.'
       },
       {
-        dark: true,
-        tag: 'Sayal AI 2.0',
-        title: 'Plain-language AI Stock Briefs',
-        desc: 'Cut through Wall Street filings and earnings noise with structured company briefs in English or Arabic. Every user gets 3 free AI briefs per month, with daily access in Sayal Pro.',
-        visual: 'ai'
+        icon: 'ai',
+        stat: '3 Free / Mo · Daily in Pro',
+        title: 'Sayal AI 2.0 Stock Briefs',
+        desc: 'Turn dense earnings filings into calm, structured briefs in English or Arabic. Every free account gets 3 AI briefs per month, with daily access in Sayal Pro.'
       },
       {
-        dark: true,
-        tag: 'AAOIFI Standard 21',
-        title: 'Automated Halal screening checks',
-        desc: 'Review business-activity screens and financial-ratio indicators modeled on AAOIFI Standard 21 benchmarks. Includes 3 free Halal checks monthly and daily checks in Sayal Pro.',
-        visual: 'halal'
+        icon: 'halal',
+        stat: 'AAOIFI Standard 21',
+        title: 'Halal Screening Indicators',
+        desc: 'Review business-activity screens and financial-ratio benchmarks (<30% debt, <30% interest deposits, <5% non-permissible revenue) with 3 free checks monthly.'
       },
       {
-        dark: false,
-        tag: 'Goals & Health',
-        title: 'Wealth goals & portfolio health in QAR',
-        desc: 'Map personal savings targets in Qatari Riyals, review diversification concentration, and optionally connect an external self-directed brokerage account whenever you choose.',
-        visual: 'goals'
+        icon: 'goals',
+        stat: 'QAR · KWD · JOD · OMR · BHD',
+        title: 'Goals & Optional Broker Linking',
+        desc: 'Set personal wealth targets in QAR, inspect portfolio health, and optionally link an external self-directed brokerage account whenever you choose.'
       }
     ],
     marketSectionEyebrow: 'Live QAR market hub',
     marketSectionTitle: 'Explore top US stocks & Islamic ETFs in QAR.',
-    marketSectionSub: 'Click any symbol below—or in the live tape above—for interactive TradingView charts, QAR/GCC buying power calculators, and Doha market hours.',
+    marketSectionSub: 'Tap any symbol below—or in the live tape above—for interactive TradingView charts, instant QAR/GCC share calculators, and Doha market hours.',
     exploreAllLabel: 'Explore all 15 stocks & ETFs →',
     toolCards: [
       {
         tag: 'Interactive Tool',
         title: 'QAR & GCC Stock Calculator',
-        desc: 'Convert QAR, KWD, JOD, OMR, or BHD into exact USD buying power, calculate fractional shares, and simulate monthly payday plans.',
+        desc: 'Pick any flagship US stock or ETF, see live TradingView pricing right beside it, and calculate exact share cost in QAR, KWD, JOD, OMR, or BHD.',
         cta: 'Open Calculator →',
         href: '/tools/qar-stock-calculator/'
       },
       {
         tag: 'Live Doha Clock',
         title: 'US Market Hours in Qatar (AST)',
-        desc: 'Real-time NYSE & NASDAQ countdown adjusted automatically for US Daylight Saving Time, pre-market, regular session, and after-hours.',
+        desc: 'Real-time NYSE & NASDAQ countdown in clear Days, Hours, Minutes, and Seconds—auto-adjusted for US Daylight Saving Time and 2027 holidays.',
         cta: 'Check Market Hours →',
         href: '/tools/us-market-hours-qatar/'
       }
     ],
-    faqEyebrow: 'Frequently Asked Questions',
+    faqEyebrow: 'Questions',
     faqTitle: 'Clear, direct answers.',
     faqs: [
       {
@@ -108,7 +102,7 @@ export const HOME = {
     ],
     contactEyebrow: 'Contact Sayal',
     contactTitle: 'Questions? Write to our team.',
-    contactSub: 'We respond directly from Doha. You can also email support@sayal.qa anytime.',
+    contactSub: 'We respond directly from Doha. Need instant help? Try our <a href="/help-support/" style="color:var(--emerald-bright);text-decoration:underline;font-weight:700;">AI Support Concierge</a> or email support@sayal.qa.',
     formName: 'Name',
     formNamePh: 'Your name',
     formEmail: 'Email',
@@ -120,52 +114,46 @@ export const HOME = {
   ar: {
     metaTitle: 'سيال — الأسهم الأمريكية بالريال القطري، محفظة تدريب 100,000 ر.ق وملخصات ذكية',
     metaDesc: 'تابع أسعار الأسهم وصناديق المؤشرات الأمريكية بالريال القطري، وتدرّب مجاناً بمحفظة افتراضية بقيمة 100,000 ر.ق مع ملخصات سيال الذكية وفحص معيار أيوفي 21 للأسهم الحلال.',
-    eyebrow: 'محفظة تدريب افتراضية 100,000 ر.ق · مصمّم لقطر والخليج',
+    eyebrow: 'مصمّم في الدوحة · محفظة تدريب 100,000 ر.ق',
     h1: 'الأسهم الأمريكية بالريال.<br>بكل وضوح.',
-    subtitle: 'تابع بيانات السوق الأمريكي بالريال القطري، وابنِ خبرتك عبر وضع التدريب المجاني بقيمة 100,000 ر.ق، مع ملخصات سيال الذكية وفحص معيار أيوفي 21.',
-    qrPill: 'امسح رمز QR',
-    trustChips: [
-      { strong: '100,000 ر.ق', text: 'محفظة تدريبية بلا مخاطرة' },
-      { strong: '3.64 ر.ق / دولار', text: 'عرض بعملات الخليج' },
-      { strong: '3 فحوصات مجانية شهرياً', text: 'ملخصات ذكية وفحص حلال' }
+    subtitle: 'تابع وول ستريت بالريال القطري، واختبر أفكارك بلا مخاطرة عبر وضع التدريب بقيمة 100,000 ر.ق، مع ملخصات سيال الذكية وفحص معيار أيوفي 21.',
+    metrics: [
+      { val: '100,000 ر.ق', label: 'محفظة تدريب بلا مخاطرة' },
+      { val: '3.64 ر.ق/دولار', label: 'عرض بالريال وعملات الخليج' },
+      { val: '3 مجاناً/شهر', label: 'ملخصات ذكية وفحص حلال' }
     ],
-    phoneTabs: {
-      portfolio: 'التدريب (100 ألف)',
-      ai: 'ملخص سيال الذكي',
-      halal: 'فحص أيوفي الحلال'
-    },
-    phoneCaption: 'معاينة توضيحية · رسم بياني تفاعلي مدعوم من TradingView Lightweight Charts™',
-    bentoEyebrow: 'مصمّم للوضوح',
-    bentoTitle: 'أربع أدوات دقيقة في تطبيق واحد هادئ.',
-    bentoSub: 'كل ما تحتاجه لفهم السوق الأمريكي بعملتك المحلية قبل اتخاذ أي قرار مالي.',
-    bentoCards: [
+    screenTabs: [
+      { key: 'home', label: 'المحفظة' },
+      { key: 'markets', label: 'الأسواق' },
+      { key: 'stock', label: 'تفاصيل السهم' }
+    ],
+    stageEyebrow: 'مُصمّم للوضوح',
+    stageTitle: 'كل ما تحتاجه لفهم السوق الأمريكي. بدون تعقيد.',
+    stageSub: 'تطبيق واحد هادئ على iOS وأندرويد بُني حول الريال القطري وملخصات الذكاء الاصطناعي وشفافية المعايير الشرعية.',
+    features: [
       {
-        dark: false,
-        tag: 'وضع التدريب',
-        title: 'محفظة افتراضية بقيمة 100,000 ر.ق',
-        desc: 'جرّب بناء محفظة من الأسهم وصناديق المؤشرات الأمريكية بأسعار السوق الحية عبر رصيد افتراضي بقيمة 100,000 ريال قطري — دون أي مخاطرة مالية أو قيمة نقدية.',
-        visual: 'practice'
+        icon: 'practice',
+        stat: '100,000 ر.ق افتراضية',
+        title: 'وضع التدريب بلا مخاطرة',
+        desc: 'جرّب الأسهم وصناديق المؤشرات الأمريكية بأسعار السوق الحية برصيد افتراضي 100,000 ر.ق — دون مخاطرة مالية أو قيمة نقدية.'
       },
       {
-        dark: true,
-        tag: 'سيال الذكي 2.0',
-        title: 'ملخصات ذكية للأسهم بلغة واضحة',
-        desc: 'تجاوز تعقيد التقارير المالية بملخصات تعليمية منظّمة بالعربية والإنجليزية. يحصل كل مستخدم على 3 ملخصات ذكية مجانية شهرياً، مع وصول يومي في سيال برو.',
-        visual: 'ai'
+        icon: 'ai',
+        stat: '3 مجاناً شهرياً · يومياً في برو',
+        title: 'ملخصات سيال الذكية 2.0',
+        desc: 'حوّل تقارير الأرباح المعقّدة إلى ملخصات واضحة بالعربية والإنجليزية. يشمل كل حساب مجاني 3 ملخصات شهرياً، مع وصول يومي في سيال برو.'
       },
       {
-        dark: true,
-        tag: 'معيار أيوفي 21',
-        title: 'أداة فحص توافق الأسهم الشرعي',
-        desc: 'اطّلع على مؤشرات نشاط الشركة والنسب المالية استناداً إلى ضوابط معيار أيوفي 21. يشمل 3 فحوصات حلال مجانية كل شهر وفحوصات يومية في سيال برو.',
-        visual: 'halal'
+        icon: 'halal',
+        stat: 'معيار أيوفي 21',
+        title: 'مؤشرات الفحص الشرعي للأسهم',
+        desc: 'اطّلع على فحص النشاط والنسب المالية (<30% ديون ربوية، <30% ودائع ربوية، <5% إيرادات غير متوافقة) مع 3 فحوصات مجانية شهرياً.'
       },
       {
-        dark: false,
-        tag: 'الأهداف وصحة المحفظة',
-        title: 'أهداف الثروة وتوزيع المحفظة بالريال',
-        desc: 'حدّد أهدافك الادخارية بالريال القطري، وراقب تنويع محفظتك، واربط حساب وساطة خارجي ذاتي التوجيه اختيارياً متى أردت ذلك.',
-        visual: 'goals'
+        icon: 'goals',
+        stat: 'QAR · KWD · JOD · OMR · BHD',
+        title: 'أهداف الثروة وربط الوسيط اختيارياً',
+        desc: 'ضع أهدافك المالية بالريال القطري، وراقب تنويع محفظتك، واربط حساب وساطة خارجي ذاتي التوجيه اختيارياً متى أردت.'
       }
     ],
     marketSectionEyebrow: 'بوابة السوق الأمريكي بالريال',
@@ -176,14 +164,14 @@ export const HOME = {
       {
         tag: 'أداة تفاعلية',
         title: 'حاسبة الأسهم بالريال وعملات الخليج',
-        desc: 'حوّل الريال القطري أو الدينار الكويتي أو الأردني أو الريال العماني أو الدينار البحريني إلى القوة الشرائية بالدولار مع محاكي الادخار الشهري.',
+        desc: 'اختر أي سهم أو صندوق أمريكي، وشاهد سعره الحي من TradingView بجانبه، واحسب قيمته بالريال القطري أو الكويتي أو الأردني أو العماني أو البحريني.',
         cta: 'افتح الحاسبة ←',
         href: '/ar/tools/qar-stock-calculator/'
       },
       {
         tag: 'توقيت الدوحة المباشر',
         title: 'أوقات السوق الأمريكي بتوقيت قطر',
-        desc: 'عدّاد تنازلي حي لافتتاح وإغلاق بورصتي ناسداك ونيويورك يتكيّف تلقائياً مع التوقيت الصيفي الأمريكي وجلسات ما قبل وبعد السوق.',
+        desc: 'عدّاد تنازلي واضح بالأيام والساعات والدقائق والثواني لافتتاح وإغلاق بورصتي ناسداك ونيويورك متكيّف تلقائياً مع التوقيت الصيفي وعطلات 2027.',
         cta: 'تابع أوقات السوق ←',
         href: '/ar/tools/us-market-hours-qatar/'
       }
@@ -226,7 +214,7 @@ export const HOME = {
     ],
     contactEyebrow: 'تواصل مع سيال',
     contactTitle: 'لديك استفسار؟ راسل فريقنا.',
-    contactSub: 'نرد مباشرة من الدوحة، ويمكنك أيضاً مراسلتنا في أي وقت عبر support@sayal.qa.',
+    contactSub: 'نرد مباشرة من الدوحة. لإجابات فورية جرّب <a href="/ar/help-support/" style="color:var(--emerald-bright);text-decoration:underline;font-weight:700;">مساعد الدعم الذكي</a> أو راسل support@sayal.qa.',
     formName: 'الاسم الكامل',
     formNamePh: 'الاسم الكامل',
     formEmail: 'البريد الإلكتروني',
@@ -245,8 +233,6 @@ export const EXTRA_PAGES = {
       eyebrow: 'Free on iPhone & Android',
       h1: 'Download Sayal.',
       sub: 'Start with 100,000 QAR in virtual practice funds, follow US stocks priced natively in QAR, and get 3 free AI briefs & 3 free Halal checks every month.',
-      qrTitle: 'Scan with your phone',
-      qrSub: 'Point your iPhone or Android camera at the code to open the download page instantly.',
       highlights: [
         { title: '100,000 QAR Practice Mode', desc: 'Learn US equities and ETFs against live market prices with zero financial risk.' },
         { title: '3 Free AI & Halal Checks Monthly', desc: 'Try Sayal AI educational briefs and AAOIFI Standard 21 screens free every month, or upgrade to Sayal Pro for daily access.' },
@@ -259,8 +245,6 @@ export const EXTRA_PAGES = {
       eyebrow: 'مجاني على الآيفون والأندرويد',
       h1: 'حمّل تطبيق سيال.',
       sub: 'ابدأ برصيد افتراضي 100,000 ر.ق في وضع التدريب، وتابع الأسهم الأمريكية بالريال القطري مع 3 ملخصات ذكية و3 فحوصات حلال مجانية كل شهر.',
-      qrTitle: 'امسح الرمز بجوالك',
-      qrSub: 'وجّه كاميرا الآيفون أو الأندرويد نحو الرمز لفتح صفحة التحميل مباشرة.',
       highlights: [
         { title: 'وضع التدريب 100,000 ر.ق', desc: 'تعلّم حركة الأسهم وصناديق المؤشرات الأمريكية بأسعار السوق الحية بدون أي مخاطرة.' },
         { title: '3 ملخصات ذكية و3 فحوصات حلال شهرياً', desc: 'استفد من ملخصات سيال الذكية وفحص معيار أيوفي 21 مجاناً كل شهر، مع وصول يومي عبر سيال برو.' },
@@ -280,8 +264,7 @@ export const EXTRA_PAGES = {
       copyBtn: 'Copy invite code',
       copiedMsg: 'Invite code copied! You can also paste it in Sayal under Settings → Invite Friends within 24 hours of signup.',
       manualNote: 'You can also paste this invite code under Settings → Invite Friends within 24 hours of signing up.',
-      openBtn: 'Open in Sayal',
-      qrNote: 'On desktop? Scan this QR code with your phone to carry your invite link directly.'
+      openBtn: 'Open in Sayal'
     },
     ar: {
       metaTitle: 'تمت دعوتك لتجربة سيال — 7 أيام مجانية من سيال برو',
@@ -294,8 +277,7 @@ export const EXTRA_PAGES = {
       copyBtn: 'نسخ رمز الدعوة',
       copiedMsg: 'تم نسخ رمز الدعوة! يمكنك أيضاً لصقه داخل التطبيق من الإعدادات ← دعوة الأصدقاء خلال 24 ساعة من التسجيل.',
       manualNote: 'يمكنك أيضاً لصق رمز الدعوة داخل التطبيق من الإعدادات ← دعوة الأصدقاء خلال 24 ساعة من إنشاء الحساب.',
-      openBtn: 'فتح في تطبيق سيال',
-      qrNote: 'تتصفح من الكمبيوتر؟ امسح رمز QR بجوالك لفتح رابط الدعوة مباشرة.'
+      openBtn: 'فتح في تطبيق سيال'
     }
   },
   markets: {
@@ -304,12 +286,12 @@ export const EXTRA_PAGES = {
       metaDesc: 'Explore 15 flagship US stocks and Islamic ETFs priced for Qatar & GCC investors—including NVDA, AAPL, MSFT, TSLA, SPUS, HLAL, VOO, and QQQ—with live charts and QAR calculators.',
       eyebrow: 'Flagship US Equities & ETFs',
       h1: 'US Stocks & ETFs in QAR',
-      sub: 'Explore the 15 most-followed US companies and Shariah/index ETFs across Qatar and the GCC. Open any ticker for live TradingView charts, QAR/KWD/JOD buying-power calculators, and educational AAOIFI context.',
+      sub: 'Explore the 15 most-followed US companies and Shariah/index ETFs across Qatar and the GCC. Open any ticker for live TradingView charts, QAR/KWD/JOD share calculators, and educational AAOIFI context.',
       searchPh: 'Search ticker, company, or sector (e.g. NVDA, Halal, AI)...',
       filterAll: 'All (15)',
       filterStock: 'US Stocks (11)',
       filterEtf: 'ETFs & Islamic ETFs (4)',
-      openPage: 'View QAR Chart & Calculator →',
+      openPage: 'View Live Chart & QAR Calculator →',
       overviewHeading: 'Live US Market Overview'
     },
     ar: {
@@ -322,26 +304,76 @@ export const EXTRA_PAGES = {
       filterAll: 'الكل (15)',
       filterStock: 'أسهم أمريكية (11)',
       filterEtf: 'صناديق مؤشرات وإسلامية (4)',
-      openPage: 'عرض الرسم والحاسبة بالريال ←',
+      openPage: 'عرض الشارت والحاسبة بالريال ←',
       overviewHeading: 'نظرة مباشرة على السوق الأمريكي'
+    }
+  },
+  blog: {
+    en: {
+      metaTitle: 'Sayal Blog — US Markets in QAR, Halal Screening & GCC Investing Guides',
+      metaDesc: 'Read clear, non-advisory articles from Sayal on US stocks in Qatari Riyals, AAOIFI Standard 21 Halal screening, SPUS vs. HLAL ETFs, and 100,000 QAR Practice Mode.',
+      eyebrow: 'Sayal Editorial · Doha',
+      h1: 'Insights for GCC market learners.',
+      sub: 'Deep, plain-language explainers on the 3.64 QAR peg, NYSE/NASDAQ Doha hours, AAOIFI Standard 21 Halal criteria, and disciplined practice portfolios.',
+      filterAll: 'All Articles',
+      filterQatar: 'Qatar & GCC',
+      filterHalal: 'Halal Investing',
+      filterBasics: 'Practice & Basics',
+      readArticle: 'Read article →'
+    },
+    ar: {
+      metaTitle: 'مدونة سيال — الأسهم الأمريكية بالريال، الفحص الشرعي وأدلة قطر والخليج',
+      metaDesc: 'اقرأ مقالات واضحة من سيال حول الأسهم الأمريكية بالريال القطري، ومعيار أيوفي 21 للأسهم الحلال، ومقارنة SPUS وHLAL، ووضع التدريب 100,000 ر.ق.',
+      eyebrow: 'مدونة سيال · الدوحة',
+      h1: 'مقالات وأدلة واضحة لمتابعي السوق الأمريكي.',
+      sub: 'شروحات عملية بلغة مبسّطة حول ربط الريال عند 3.64، وأوقات السوق الأمريكي بالدوحة، ومعيار أيوفي 21، وبناء الخبرة عبر وضع التدريب.',
+      filterAll: 'جميع المقالات',
+      filterQatar: 'قطر والخليج',
+      filterHalal: 'الاستثمار الحلال',
+      filterBasics: 'التدريب والأساسيات',
+      readArticle: 'اقرأ المقال ←'
     }
   },
   support: {
     en: {
-      metaTitle: 'Help & Support | Sayal',
-      metaDesc: 'Get help with the Sayal app. Contact support@sayal.qa or send our team in Doha a message using the support form.',
-      eyebrow: 'Support Desk · Doha, Qatar',
-      h1: 'Help & Support',
-      sub: 'Have a question about Practice Mode, Sayal Pro, AAOIFI screening tools, or your account? Email <a href="mailto:support@sayal.qa" style="color:var(--emerald);text-decoration:underline;font-weight:700;">support@sayal.qa</a> or send us a message below.',
-      formHeading: 'Send us a message'
+      metaTitle: 'Help & Support — Sayal AI Concierge | Sayal',
+      metaDesc: 'Chat instantly with the Sayal AI Support Concierge for answers on Practice Mode, Sayal Pro, AAOIFI checks, referrals, and account settings—or email support@sayal.qa directly.',
+      eyebrow: 'Instant Answers · Doha Support Desk',
+      h1: 'How can we help?',
+      sub: 'Ask our Sayal AI Support Concierge anything about the app, subscriptions, AAOIFI screening, or your account. Need a human? Email our team in one click.',
+      emailBtn: 'Email Support (support@sayal.qa)',
+      botName: 'Sayal Support AI',
+      botStatus: 'Online · Instant knowledge base',
+      welcome: "Hi — I'm Sayal Support AI. Ask me anything about 100,000 QAR Practice Mode, Sayal Pro billing, AAOIFI Standard 21 checks, QAR/GCC currencies, referrals, or account deletion. If I can't resolve it, you can email our Doha team in one tap.",
+      inputPh: 'Ask a question (e.g. How do I cancel Sayal Pro?)...',
+      sendBtn: 'Send',
+      chips: [
+        'How does 100,000 QAR Practice Mode work?',
+        'How do I cancel Sayal Pro?',
+        'How does AAOIFI Halal screening work?',
+        'How do I delete my account?',
+        'Referral 7-day Pro reward not showing'
+      ]
     },
     ar: {
-      metaTitle: 'المساعدة والدعم | سيال',
-      metaDesc: 'تواصل مع فريق دعم سيال. راسلنا على support@sayal.qa أو أرسل رسالة مباشرة عبر نموذج الدعم.',
-      eyebrow: 'فريق الدعم · الدوحة، قطر',
-      h1: 'المساعدة والدعم',
-      sub: 'هل لديك استفسار حول وضع التدريب، أو اشتراك سيال برو، أو أداة فحص أيوفي، أو حسابك؟ راسلنا عبر <a href="mailto:support@sayal.qa" style="color:var(--emerald);text-decoration:underline;font-weight:700;">support@sayal.qa</a> أو أرسل لنا رسالة أدناه.',
-      formHeading: 'أرسل لنا رسالة'
+      metaTitle: 'المساعدة والدعم — مساعد سيال الذكي | سيال',
+      metaDesc: 'تحدث فوراً مع مساعد سيال الذكي للدعم حول وضع التدريب، واشتراك سيال برو، وفحص أيوفي 21، والدعوات، أو راسل support@sayal.qa مباشرة.',
+      eyebrow: 'إجابات فورية · فريق الدعم بالدوحة',
+      h1: 'كيف يمكننا مساعدتك؟',
+      sub: 'اسأل مساعد سيال الذكي أي سؤال حول التطبيق أو الاشتراكات أو فحص أيوفي أو حسابك، أو تواصل مباشرة مع فريقنا عبر البريد الإلكتروني.',
+      emailBtn: 'راسل الدعم (support@sayal.qa)',
+      botName: 'مساعد سيال الذكي',
+      botStatus: 'متصل الآن · إجابات فورية',
+      welcome: 'أهلاً بك — أنا مساعد سيال الذكي للدعم. اسألني عن وضع التدريب بقيمة 100,000 ر.ق، أو اشتراك سيال برو، أو فحص معيار أيوفي 21، أو الدعوات، أو حذف الحساب. وإذا احتجت إلى فريقنا البشري يمكنك مراسلة الدوحة بضغطة واحدة.',
+      inputPh: 'اكتب سؤالك هنا (مثال: كيف ألغي اشتراك سيال برو؟)...',
+      sendBtn: 'إرسال',
+      chips: [
+        'كيف يعمل وضع التدريب 100,000 ر.ق؟',
+        'كيف ألغي اشتراك سيال برو؟',
+        'كيف يعمل فحص أيوفي 21 الحلال؟',
+        'كيف أحذف حسابي نهائياً؟',
+        'مكافأة دعوة صديق (7 أيام برو)'
+      ]
     }
   }
 };

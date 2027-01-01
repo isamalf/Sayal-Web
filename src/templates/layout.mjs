@@ -52,15 +52,6 @@ export function renderMarketStatusStrip(lang) {
   </div>`;
 }
 
-export function renderBreadcrumbs(items) {
-  return `<nav class="breadcrumbs" aria-label="Breadcrumb">
-    ${items.map((it, i) => i === items.length - 1
-      ? `<span aria-current="page" style="color:var(--ink);">${esc(it.name)}</span>`
-      : `<a href="${it.href}">${esc(it.name)}</a><span class="sep" aria-hidden="true">/</span>`
-    ).join('')}
-  </nav>`;
-}
-
 export function baseJsonLd(lang, extras = []) {
   const isAr = lang === 'ar';
   const org = {
@@ -70,15 +61,8 @@ export function baseJsonLd(lang, extras = []) {
     url: `${SITE.origin}/`,
     logo: SITE.logoUrl,
     email: SITE.email,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Doha',
-      addressCountry: 'QA'
-    },
-    sameAs: [
-      SITE.appStoreUrl,
-      SITE.googlePlayUrl
-    ]
+    address: { '@type': 'PostalAddress', addressLocality: 'Doha', addressCountry: 'QA' },
+    sameAs: [SITE.appStoreUrl, SITE.googlePlayUrl]
   };
   const website = {
     '@type': 'WebSite',
@@ -88,10 +72,7 @@ export function baseJsonLd(lang, extras = []) {
     inLanguage: ['en', 'ar'],
     publisher: { '@id': `${SITE.origin}/#organization` }
   };
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [org, website, ...extras]
-  };
+  return { '@context': 'https://schema.org', '@graph': [org, website, ...extras] };
 }
 
 export function renderTickerTape(lang) {
@@ -124,6 +105,7 @@ export function renderTickerTape(lang) {
 export function renderLayout({
   lang = 'en',
   path = '/',
+  canonicalOverride = null,
   enPath = null,
   arPath = null,
   title,
@@ -138,7 +120,7 @@ export function renderLayout({
 }) {
   const t = UI[lang];
   const isAr = lang === 'ar';
-  const canonicalUrl = `${SITE.origin}${path}`;
+  const canonicalUrl = `${SITE.origin}${canonicalOverride || path}`;
   const ogImg = isAr ? SITE.ogAr : SITE.ogEn;
   const switchHref = isAr ? (enPath || '/') : (arPath || '/ar/');
   const homeHref = isAr ? '/ar/' : '/';
@@ -197,7 +179,7 @@ export function renderLayout({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="${fontsUrl}" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/sayal.css?v=2027" />
+  <link rel="stylesheet" href="/assets/sayal.css?v=3" />
   ${schemaScript}
 </head>
 <body>
@@ -208,7 +190,7 @@ export function renderLayout({
     <header class="container site-nav">
       <a href="${homeHref}" class="brand-link">
         <span class="brand-mark">
-          <img src="/LogoSayal_256px_transparent.png" alt="${esc(t.brand)}" width="28" height="28" />
+          <img src="/LogoSayal_256px_transparent.png" alt="${esc(t.brand)}" width="26" height="26" />
         </span>
         <span class="brand-name">${esc(t.brand)}</span>
       </a>
@@ -218,11 +200,6 @@ export function renderLayout({
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="nav-qr-btn" data-open-qr aria-label="${esc(t.navQr)}">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3"/></svg>
-          <span>${esc(t.navQr)}</span>
-        </button>
-
         <a href="${switchHref}" class="lang-switch" aria-label="${esc(t.switchAria)}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>
           <span>${t.switchLabel}</span>
@@ -231,7 +208,7 @@ export function renderLayout({
         <a href="${dlHref}" class="nav-cta">${esc(t.navCta)}</a>
 
         <button type="button" id="mobile-menu-btn" class="menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="${esc(t.menuOpen)}">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </header>
@@ -241,7 +218,7 @@ export function renderLayout({
     <div class="mobile-drawer-panel">
       <div class="mobile-drawer-head">
         <a href="${homeHref}" class="brand-link">
-          <span class="brand-mark"><img src="/LogoSayal_256px_transparent.png" alt="${esc(t.brand)}" width="26" height="26" /></span>
+          <span class="brand-mark"><img src="/LogoSayal_256px_transparent.png" alt="${esc(t.brand)}" width="24" height="24" /></span>
           <span class="brand-name">${esc(t.brand)}</span>
         </a>
         <button type="button" class="mobile-drawer-close" aria-label="${esc(t.menuClose)}">
@@ -267,13 +244,11 @@ export function renderLayout({
       <div class="footer-grid">
         <div>
           <a href="${homeHref}" class="brand-link">
-            <span class="brand-mark"><img src="/LogoSayal_256px_transparent.png" alt="${esc(t.brand)}" width="26" height="26" /></span>
+            <span class="brand-mark"><img src="/LogoSayal_256px_transparent.png" alt="${esc(t.brand)}" width="24" height="24" /></span>
             <span class="brand-name">${esc(t.brand)}</span>
           </a>
           <p class="mt-3 text-muted" style="font-size:0.88rem;max-width:34ch;line-height:1.65;">${esc(t.footerTagline)}</p>
-          <div class="mt-4">
-            ${storeButtons(lang, 'dark')}
-          </div>
+          <div class="mt-4">${storeButtons(lang, 'dark')}</div>
         </div>
         ${t.footerCols.map((col) => `
           <div class="footer-col">
@@ -297,25 +272,9 @@ export function renderLayout({
     <a href="${dlHref}" class="sticky-dl-btn">${esc(t.stickyCta)}</a>
   </div>
 
-  <div class="modal-backdrop" id="qr-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qr-modal-title">
-    <div class="modal-card">
-      <h2 id="qr-modal-title" class="h3">${esc(t.qrModalTitle)}</h2>
-      <p class="mt-2 text-muted" style="font-size:0.88rem;">${esc(t.qrModalSub)}</p>
-      <div class="mt-4" style="display:flex;justify-content:center;">
-        <div class="qr-card">
-          <div id="qr-modal-canvas" class="qr-canvas"></div>
-          <span style="font-size:0.75rem;font-weight:700;color:var(--emerald);">sayal.qa</span>
-        </div>
-      </div>
-      <div class="mt-4">
-        <button type="button" id="qr-modal-close" class="btn btn-dark" style="width:100%;">${esc(t.qrModalClose)}</button>
-      </div>
-    </div>
-  </div>
-
   ${loadLwc ? '<script src="https://unpkg.com/lightweight-charts@5/dist/lightweight-charts.standalone.production.js" defer></script>' : ''}
-  <script src="/assets/sayal-app.js?v=2027" defer></script>
-  ${extraScripts.map((src) => `<script src="${src}?v=2027" defer></script>`).join('\n  ')}
+  <script src="/assets/sayal-app.js?v=3" defer></script>
+  ${extraScripts.map((src) => `<script src="${src}?v=3" defer></script>`).join('\n  ')}
 </body>
 </html>`;
 }

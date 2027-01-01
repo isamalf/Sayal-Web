@@ -1,23 +1,37 @@
 import { SITE, CURRENCIES, UI } from '../data/site.mjs';
 import { HOME, EXTRA_PAGES } from '../data/home.mjs';
 import { STOCKS } from '../data/stocks.mjs';
+import { GUIDES } from '../data/guides.mjs';
 import {
   esc,
   storeButtons,
   renderFaqAccordion,
   renderMarketStatusStrip,
-  renderBreadcrumbs,
   baseJsonLd,
   renderLayout
 } from './layout.mjs';
 
+function featureIconSvg(kind) {
+  if (kind === 'practice') {
+    return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>';
+  }
+  if (kind === 'ai') {
+    return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>';
+  }
+  if (kind === 'halal') {
+    return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11.5V5l-8-3-8 3v5.5C4 17.5 12 22 12 22Z"/><path d="m9 12 2 2 4-4"/></svg>';
+  }
+  return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg>';
+}
+
 /* ============================================================================
-   REUSABLE CALCULATOR COMPONENT (Embedded on Stock Pages + Standalone Tool)
+   REUSABLE CALCULATOR COMPONENT (Pre-populated with Reference Price + Live Sync)
    ============================================================================ */
-export function renderCalculatorWidget(lang, tickerContext = null) {
+export function renderCalculatorWidget(lang, tickerContext = null, showTickerPicker = false) {
   const isAr = lang === 'ar';
-  const defaultPrice = tickerContext ? '' : '150';
-  const tickerLabel = tickerContext ? tickerContext.ticker : (isAr ? 'السهم' : 'Stock');
+  const activeStock = tickerContext || STOCKS[0];
+  const defaultPrice = activeStock.refPriceUsd.toFixed(2);
+  const tickerLabel = activeStock.ticker;
 
   return `<div class="calc-card" data-qar-calculator>
     <div class="calc-tabs" role="tablist">
@@ -35,9 +49,19 @@ export function renderCalculatorWidget(lang, tickerContext = null) {
 
     <!-- Panel 1: Instant Conversion & Fractional Shares -->
     <div data-calc-panel="instant">
+      ${showTickerPicker ? `
+      <div class="calc-field">
+        <label class="calc-label" for="calc-ticker-select">
+          <span>${isAr ? 'اختر السهم أو الصندوق (يتحدّث الشارت تلقائياً)' : 'Select US Stock or ETF (syncs live chart)'}</span>
+        </label>
+        <select id="calc-ticker-select" class="calc-select" data-calc-ticker>
+          ${STOCKS.map((s) => `<option value="${s.ticker}" data-ref-price="${s.refPriceUsd.toFixed(2)}" data-tv-symbol="${s.tvSymbol}">${s.ticker} · ${esc(s[lang].shortName)}</option>`).join('')}
+        </select>
+      </div>` : ''}
+
       <div class="calc-field">
         <label class="calc-label" for="calc-amt-${tickerLabel}">
-          <span>${isAr ? 'المبلغ بعملتك المختارة' : 'Amount in selected currency'}</span>
+          <span>${isAr ? 'المبلغ بعملتك المختارة' : 'Budget in selected currency'}</span>
         </label>
         <input id="calc-amt-${tickerLabel}" type="number" min="0" step="any" value="1000" class="calc-input tabular" data-calc-amount />
         <div class="quick-chips">
@@ -47,9 +71,9 @@ export function renderCalculatorWidget(lang, tickerContext = null) {
 
       <div class="calc-field">
         <label class="calc-label" for="calc-price-${tickerLabel}">
-          <span>${isAr ? `سعر سهم ${tickerLabel} بالدولار (من الشارت أعلاه)` : `Optional: ${tickerLabel} USD share price from chart`}</span>
+          <span>${isAr ? 'سعر السهم بالدولار (مرجعي — عدّله ليطابق الشارت الحي)' : 'USD share price (reference — match live chart)'}</span>
         </label>
-        <input id="calc-price-${tickerLabel}" type="number" min="0" step="any" value="${defaultPrice}" placeholder="${isAr ? 'مثال: 135.50' : 'e.g. 135.50'}" class="calc-input tabular" data-calc-price />
+        <input id="calc-price-${tickerLabel}" type="number" min="0" step="any" value="${defaultPrice}" class="calc-input tabular" data-calc-price />
       </div>
 
       <div class="calc-result-box">
@@ -59,12 +83,12 @@ export function renderCalculatorWidget(lang, tickerContext = null) {
             <div class="calc-result-val emerald tabular" data-calc-usd>$274.73</div>
           </div>
           <div>
-            <div class="calc-result-label">${isAr ? 'الأسهم الجزئية التقديرية' : 'Estimated fractional shares'}</div>
+            <div class="calc-result-label">${isAr ? 'الأسهم الجزئية التقديرية' : 'Estimated shares'}</div>
             <div class="calc-result-val tabular" data-calc-shares>—</div>
           </div>
         </div>
-        <div style="margin-top:12px;display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted-dark);">
-          <span>${isAr ? 'سعر السهم الواحد بعملتك:' : '1 full share in selected currency:'}</span>
+        <div style="margin-top:12px;display:flex;justify-content:space-between;font-size:0.8rem;color:var(--muted-dark);">
+          <span>${isAr ? 'تكلفة سهم واحد بعملتك:' : '1 full share in selected currency:'}</span>
           <strong class="tabular" style="color:#FFFFFF;" data-calc-share-local>—</strong>
         </div>
         <div class="calc-rate-note" data-calc-rate-note></div>
@@ -119,65 +143,15 @@ export function renderCalculatorWidget(lang, tickerContext = null) {
 }
 
 /* ============================================================================
-   1. HOMEPAGE (EN + AR)
+   1. HOMEPAGE (Real iPhone 16 Pro Screenshots + Unified Obsidian Stage + Zero QR)
    ============================================================================ */
 export function renderHome(lang) {
   const isAr = lang === 'ar';
   const d = HOME[lang];
   const stocksBase = isAr ? '/ar/stocks/' : '/stocks/';
   const marketsHref = isAr ? '/ar/markets/' : '/markets/';
+  const blogHref = isAr ? '/ar/blog/' : '/blog/';
   const featuredTickers = ['NVDA', 'AAPL', 'MSFT', 'TSLA', 'SPUS', 'HLAL', 'VOO', 'QQQ'];
-
-  const renderBentoVisual = (kind) => {
-    if (kind === 'practice') {
-      return `<div class="bento-visual">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="practice-pill">${isAr ? 'وضع التدريب' : 'Practice Mode'}</span>
-          <span style="font-size:0.72rem;color:var(--emerald-bright);font-weight:700;">${isAr ? 'صفر مخاطرة' : 'Zero risk'}</span>
-        </div>
-        <div class="tabular" style="font-size:1.75rem;font-weight:800;margin-top:14px;">100,000 <span style="font-size:0.85rem;color:var(--muted-dark);">${isAr ? 'ر.ق' : 'QAR'}</span></div>
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line-dark);display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted-dark);">
-          <span>${isAr ? 'أسعار السوق الأمريكي الحية' : 'Live US market pricing'}</span>
-          <span>${isAr ? 'رصيد افتراضي' : 'Virtual funds'}</span>
-        </div>
-      </div>`;
-    }
-    if (kind === 'ai') {
-      return `<div class="bento-visual">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;">
-          <strong style="color:var(--emerald-bright);">NVDA · ${isAr ? 'ملخص سيال الذكي' : 'Sayal AI Brief'}</strong>
-          <span style="color:var(--muted-dark);">${isAr ? '3 مجاناً/شهر' : '3 free/mo'}</span>
-        </div>
-        <p style="margin:10px 0 0;font-size:0.82rem;color:#D1D5DB;line-height:1.55;">
-          ${isAr ? '«يقود قطاع مراكز البيانات ومنظومة CUDA نمو الإيرادات، بينما تبقى تقلبات الأرباح الفصلية عاملاً أساسياً للمتابعة.»' : '"Data-center compute and CUDA software retention drive revenue growth; monitor quarterly capex cycles and valuation swings."'}
-        </p>
-      </div>`;
-    }
-    if (kind === 'halal') {
-      return `<div class="bento-visual">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;">
-          <strong>${isAr ? 'ضوابط معيار أيوفي 21' : 'AAOIFI Standard 21 Rules'}</strong>
-          <span class="status-chip-pass">${isAr ? 'أداة تعليمية' : 'Educational'}</span>
-        </div>
-        <div class="metric-bar-row">
-          <div class="metric-bar-meta"><span>${isAr ? 'الديون الربوية / القيمة السوقية' : 'Interest-bearing debt / Mkt Cap'}</span><span class="tabular">&lt; 30%</span></div>
-          <div class="metric-bar-track"><div class="metric-bar-fill" style="width:72%;"></div></div>
-        </div>
-        <div class="metric-bar-row">
-          <div class="metric-bar-meta"><span>${isAr ? 'الإيرادات غير المتوافقة' : 'Non-permissible revenue'}</span><span class="tabular">&lt; 5%</span></div>
-          <div class="metric-bar-track"><div class="metric-bar-fill" style="width:88%;"></div></div>
-        </div>
-      </div>`;
-    }
-    return `<div class="bento-visual">
-      <div style="display:flex;justify-content:space-between;font-size:0.78rem;">
-        <span style="color:var(--muted-dark);">${isAr ? 'هدف ادخاري' : 'Wealth Goal'}</span>
-        <strong class="tabular" style="color:var(--emerald-bright);">74%</strong>
-      </div>
-      <div class="tabular" style="font-size:1.35rem;font-weight:800;margin-top:6px;">50,000 <span style="font-size:0.8rem;color:var(--muted-dark);">${isAr ? 'ر.ق' : 'QAR'}</span></div>
-      <div class="metric-bar-track" style="margin-top:10px;height:8px;"><div class="metric-bar-fill" style="width:74%;"></div></div>
-    </div>`;
-  };
 
   const content = `
   <!-- HERO -->
@@ -186,192 +160,77 @@ export function renderHome(lang) {
       <div>
         <span class="eyebrow"><span class="pulse-dot"></span>${esc(d.eyebrow)}</span>
         <h1 class="h1 mt-3">${d.h1}</h1>
-        <p class="lead mt-3" style="max-width:52ch;">${esc(d.subtitle)}</p>
+        <p class="lead mt-3" style="max-width:48ch;">${esc(d.subtitle)}</p>
 
-        <div class="mt-4">
-          ${storeButtons(lang, 'dark')}
-        </div>
+        <div class="mt-4">${storeButtons(lang, 'dark')}</div>
 
-        <div class="mt-3" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-          <button type="button" class="btn btn-ghost desktop-only" data-open-qr style="padding:8px 16px;font-size:0.82rem;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3"/></svg>
-            <span>${esc(d.qrPill)}</span>
-          </button>
-          <a href="${marketsHref}" class="btn btn-ghost" style="padding:8px 16px;font-size:0.82rem;">${esc(d.exploreAllLabel)}</a>
-        </div>
-
-        <div class="hero-trust-row">
-          ${d.trustChips.map((c) => `<span class="trust-chip"><strong>${esc(c.strong)}</strong> ${esc(c.text)}</span>`).join('')}
+        <div class="hero-metrics">
+          ${d.metrics.map((m) => `
+            <div>
+              <div class="hero-metric-val tabular">${esc(m.val)}</div>
+              <div class="hero-metric-label">${esc(m.label)}</div>
+            </div>
+          `).join('')}
         </div>
       </div>
 
-      <!-- INTERACTIVE IPHONE 16 PRO SHOWCASE (LIGHTWEIGHT CHARTS v5) -->
-      <div class="phone-showcase">
-        <div class="phone-mode-tabs" role="tablist" aria-label="${isAr ? 'شاشات تطبيق سيال' : 'Sayal app preview screens'}">
-          <button type="button" class="phone-mode-tab active" data-phone-mode="portfolio" role="tab" aria-selected="true">${esc(d.phoneTabs.portfolio)}</button>
-          <button type="button" class="phone-mode-tab" data-phone-mode="ai" role="tab" aria-selected="false">${esc(d.phoneTabs.ai)}</button>
-          <button type="button" class="phone-mode-tab" data-phone-mode="halal" role="tab" aria-selected="false">${esc(d.phoneTabs.halal)}</button>
-        </div>
-
-        <div class="iphone-frame">
-          <div class="iphone-screen">
-            <div>
-              <div class="iphone-statusbar">
-                <span>9:41</span>
-                <div class="iphone-island" aria-hidden="true"></div>
-                <span>5G</span>
-              </div>
-
-              <!-- Pane 1: 100,000 QAR Practice Portfolio + Lightweight Charts v5 -->
-              <div class="phone-pane active" data-phone-pane="portfolio">
-                <div class="phone-top-row">
-                  <span class="practice-pill">${isAr ? 'وضع التدريب' : 'Practice Mode'}</span>
-                  <div class="ccy-pills" role="group" aria-label="${isAr ? 'تبديل العملة' : 'Switch currency'}">
-                    <button type="button" class="ccy-pill active" data-hero-ccy="QAR">QAR</button>
-                    <button type="button" class="ccy-pill" data-hero-ccy="USD">USD</button>
-                    <button type="button" class="ccy-pill" data-hero-ccy="KWD">KWD</button>
-                    <button type="button" class="ccy-pill" data-hero-ccy="JOD">JOD</button>
-                  </div>
-                </div>
-
-                <div class="phone-balance-block">
-                  <div class="phone-balance-label">${isAr ? 'إجمالي محفظة التدريب (توضيحي)' : 'Practice portfolio (illustrative)'}</div>
-                  <div class="phone-balance-value tabular">
-                    <span id="hero-balance-val">103,680.00</span><span id="hero-balance-ccy" class="phone-balance-ccy">${isAr ? 'ر.ق' : 'QAR'}</span>
-                  </div>
-                  <div class="phone-delta-badge tabular">
-                    <span id="hero-delta-val">+3,680.00 (+3.68%)</span>
-                    <span id="hero-delta-date" class="phone-delta-date">${isAr ? 'الشهر' : '1M'}</span>
-                  </div>
-                </div>
-
-                <div id="hero-lwc-chart" class="hero-chart-box" aria-label="${isAr ? 'رسم بياني تفاعلي للمحفظة' : 'Interactive practice portfolio chart'}"></div>
-
-                <div class="tf-row">
-                  <button type="button" class="tf-btn" data-hero-tf="1D">1D</button>
-                  <button type="button" class="tf-btn" data-hero-tf="1W">1W</button>
-                  <button type="button" class="tf-btn active" data-hero-tf="1M">1M</button>
-                  <button type="button" class="tf-btn" data-hero-tf="1Y">1Y</button>
-                </div>
-
-                <div class="phone-holdings-mini">
-                  <div class="holding-row">
-                    <div class="holding-left"><span class="holding-badge">NVDA</span><div><strong>NVDA</strong><div style="font-size:0.68rem;color:var(--muted-dark);">NVIDIA</div></div></div>
-                    <strong class="tabular" data-holding-qar="38420">38,420.00 ${isAr ? 'ر.ق' : 'QAR'}</strong>
-                  </div>
-                  <div class="holding-row">
-                    <div class="holding-left"><span class="holding-badge">SPUS</span><div><strong>SPUS</strong><div style="font-size:0.68rem;color:var(--muted-dark);">${isAr ? 'صندوق شرعي' : 'Shariah ETF'}</div></div></div>
-                    <strong class="tabular" data-holding-qar="29160">29,160.00 ${isAr ? 'ر.ق' : 'QAR'}</strong>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Pane 2: Sayal AI Brief Preview -->
-              <div class="phone-pane" data-phone-pane="ai">
-                <div class="phone-top-row">
-                  <span class="practice-pill">${isAr ? 'ملخص سيال الذكي' : 'Sayal AI Brief'}</span>
-                  <span style="font-size:0.7rem;color:var(--muted-dark);">${isAr ? 'معاينة توضيحية' : 'Illustrative preview'}</span>
-                </div>
-                <div class="phone-subcard">
-                  <div class="phone-subcard-head">
-                    <div>
-                      <strong style="font-size:1.05rem;">AAPL · Apple Inc.</strong>
-                      <div style="font-size:0.72rem;color:var(--muted-dark);">${isAr ? 'ملخص تعليمي بالعربية والإنجليزية' : 'Plain-language educational brief'}</div>
-                    </div>
-                    <span class="status-chip-pass">${isAr ? 'محدّث' : 'Brief'}</span>
-                  </div>
-                  <p style="margin:0;font-size:0.8rem;color:#D1D5DB;line-height:1.6;">
-                    ${isAr ? 'تواصل خدمات آبل عالية الهامش (iCloud وApp Store وApple Pay) موازنة دورات ترقية أجهزة آيفون، مع تدفق نقدي حر قوي.' : 'High-margin recurring Services (iCloud, App Store, Apple Pay) cushion seasonal hardware cycles while supporting durable cash flow.'}
-                  </p>
-                </div>
-                <div class="phone-subcard">
-                  <strong style="font-size:0.82rem;color:var(--emerald-bright);">${isAr ? 'نقاط للمتابعة' : 'Key factors to watch'}</strong>
-                  <ul style="margin:8px 0 0;padding-inline-start:16px;font-size:0.76rem;color:#D1D5DB;line-height:1.6;">
-                    <li>${isAr ? 'نمو إيرادات الخدمات الفصلية' : 'Quarterly Services gross margin trend'}</li>
-                    <li>${isAr ? 'دورة ترقية الأجهزة المدعومة بالذكاء الاصطناعي' : 'Global device upgrade demand'}</li>
-                    <li>${isAr ? 'سعر السهم بالريال القطري (3.64)' : 'Native QAR pricing clarity (3.64 peg)'}</li>
-                  </ul>
-                </div>
-                <p style="margin:12px 0 0;font-size:0.72rem;color:var(--muted-dark);text-align:center;">
-                  ${isAr ? '3 ملخصات ذكية مجانية شهرياً · وصول يومي في سيال برو' : '3 free AI briefs/month · Daily access in Sayal Pro'}
-                </p>
-              </div>
-
-              <!-- Pane 3: AAOIFI Halal Card Preview -->
-              <div class="phone-pane" data-phone-pane="halal">
-                <div class="phone-top-row">
-                  <span class="practice-pill">${isAr ? 'معيار أيوفي 21' : 'AAOIFI Standard 21'}</span>
-                  <span style="font-size:0.7rem;color:var(--muted-dark);">${isAr ? 'معاينة توضيحية' : 'Illustrative preview'}</span>
-                </div>
-                <div class="phone-subcard">
-                  <div class="phone-subcard-head">
-                    <strong>${isAr ? 'فحص توافق الأسهم' : 'Shariah Screening Criteria'}</strong>
-                    <span class="status-chip-pass">${isAr ? '3 مجاناً/شهر' : '3 free/mo'}</span>
-                  </div>
-                  <div class="metric-bar-row">
-                    <div class="metric-bar-meta"><span>${isAr ? 'فحص النشاط التجاري' : 'Core Business Activity'}</span><span style="color:var(--emerald-bright);">${isAr ? 'مباح' : 'Screened'}</span></div>
-                    <div class="metric-bar-track"><div class="metric-bar-fill" style="width:100%;"></div></div>
-                  </div>
-                  <div class="metric-bar-row">
-                    <div class="metric-bar-meta"><span>${isAr ? 'الديون الربوية' : 'Interest-Bearing Debt'}</span><span class="tabular">&lt; 30%</span></div>
-                    <div class="metric-bar-track"><div class="metric-bar-fill" style="width:76%;"></div></div>
-                  </div>
-                  <div class="metric-bar-row">
-                    <div class="metric-bar-meta"><span>${isAr ? 'الودائع الربوية' : 'Interest-Bearing Deposits'}</span><span class="tabular">&lt; 30%</span></div>
-                    <div class="metric-bar-track"><div class="metric-bar-fill" style="width:82%;"></div></div>
-                  </div>
-                  <div class="metric-bar-row">
-                    <div class="metric-bar-meta"><span>${isAr ? 'الإيرادات غير المتوافقة' : 'Non-Permissible Income'}</span><span class="tabular">&lt; 5%</span></div>
-                    <div class="metric-bar-track"><div class="metric-bar-fill" style="width:94%;"></div></div>
-                  </div>
-                </div>
-                <p style="margin:12px 0 0;font-size:0.72rem;color:var(--muted-dark);text-align:center;">
-                  ${isAr ? 'مؤشرات تعليمية داخل التطبيق — افتح الفحوصات الحية في سيال' : 'Educational screening indicators — unlock live checks inside Sayal'}
-                </p>
-              </div>
-            </div>
-
-            <div class="tv-credit-inline">
-              Charts by <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts™</a>
-            </div>
+      <!-- REAL SAYAL IOS APP INSIDE TITANIUM IPHONE 16 PRO HARDWARE -->
+      <div class="device-stage">
+        <div class="device-glow" aria-hidden="true"></div>
+        <div class="iphone-hardware">
+          <div class="iphone-display">
+            <img src="/assets/screen-home.webp" alt="${isAr ? 'شاشة محفظة تطبيق سيال على الآيفون' : 'Sayal iOS app home portfolio screen priced in QAR'}" width="740" height="1604" fetchpriority="high" class="iphone-screen-img active" data-screen-img="home" />
+            <img src="/assets/screen-markets.webp" alt="${isAr ? 'شاشة البحث عن الأسهم الأمريكية بالريال في تطبيق سيال' : 'Sayal iOS app US stocks search screen priced in QAR'}" width="740" height="1604" loading="lazy" class="iphone-screen-img" data-screen-img="markets" />
+            <img src="/assets/screen-stock.webp" alt="${isAr ? 'شاشة تفاصيل السهم بالريال القطري في تطبيق سيال' : 'Sayal iOS app individual stock view priced in QAR'}" width="740" height="1604" loading="lazy" class="iphone-screen-img" data-screen-img="stock" />
           </div>
         </div>
-        <div class="phone-caption">${esc(d.phoneCaption)}</div>
+
+        <div class="screen-switcher" role="tablist" aria-label="${isAr ? 'استعراض شاشات التطبيق' : 'Preview Sayal app screens'}">
+          ${d.screenTabs.map((t, i) => `
+            <button type="button" class="screen-tab${i === 0 ? ' active' : ''}" data-screen-tab="${t.key}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}">${esc(t.label)}</button>
+          `).join('')}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- BENTO GRID (BEIGE ↔ OBSIDIAN RHYTHM) -->
-  <section id="features" class="section">
+  <!-- UNIFIED OBSIDIAN FEATURE STAGE (Zero Checkerboard) -->
+  <section id="features" class="section-tight" data-reveal>
     <div class="container">
-      <span class="eyebrow">${esc(d.bentoEyebrow)}</span>
-      <h2 class="h2 mt-2">${esc(d.bentoTitle)}</h2>
-      <p class="lead mt-2" style="max-width:56ch;">${esc(d.bentoSub)}</p>
+      <div class="obsidian-panel feature-stage">
+        <div class="feature-stage-head">
+          <span class="eyebrow eyebrow-dark">${esc(d.stageEyebrow)}</span>
+          <h2 class="h2 mt-3" style="color:#FFFFFF;">${esc(d.stageTitle)}</h2>
+          <p class="mt-3 text-muted-dark" style="font-size:1.02rem;line-height:1.7;">${esc(d.stageSub)}</p>
+        </div>
 
-      <div class="bento-grid">
-        ${d.bentoCards.map((c) => `
-          <article class="bento-card${c.dark ? ' bento-card-dark' : ''}">
-            ${renderBentoVisual(c.visual)}
-            <div>
-              <span class="bento-tag">${esc(c.tag)}</span>
-              <h3 class="h3">${esc(c.title)}</h3>
-              <p class="bento-desc">${esc(c.desc)}</p>
-            </div>
-          </article>
-        `).join('')}
+        <div class="feature-grid">
+          ${d.features.map((f) => `
+            <article class="feature-tile">
+              <div class="feature-tile-top">
+                <span class="feature-icon" aria-hidden="true">${featureIconSvg(f.icon)}</span>
+                <span class="feature-stat tabular">${esc(f.stat)}</span>
+              </div>
+              <div>
+                <h3>${esc(f.title)}</h3>
+                <p>${esc(f.desc)}</p>
+              </div>
+            </article>
+          `).join('')}
+        </div>
       </div>
     </div>
   </section>
 
   <!-- LIVE MARKET & TOOLS STRIP -->
-  <section class="section-tight">
+  <section class="section" data-reveal>
     <div class="container">
       ${renderMarketStatusStrip(lang)}
 
-      <div class="mt-5">
+      <div class="mt-6">
         <span class="eyebrow">${esc(d.marketSectionEyebrow)}</span>
         <h2 class="h2 mt-2">${esc(d.marketSectionTitle)}</h2>
-        <p class="lead mt-2" style="max-width:60ch;">${esc(d.marketSectionSub)}</p>
+        <p class="lead mt-2" style="max-width:58ch;">${esc(d.marketSectionSub)}</p>
 
         <div class="stock-pills-wrap">
           ${featuredTickers.map((tk) => {
@@ -386,22 +245,26 @@ export function renderHome(lang) {
 
         <div class="market-strip-grid">
           ${d.toolCards.map((tc) => `
-            <a href="${tc.href}" class="card card-interactive p-6" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <a href="${tc.href}" class="card card-interactive p-8" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
               <div>
                 <span class="type-badge">${esc(tc.tag)}</span>
                 <h3 class="h3 mt-2">${esc(tc.title)}</h3>
-                <p class="mt-2 text-muted" style="font-size:0.92rem;margin-bottom:0;">${esc(tc.desc)}</p>
+                <p class="mt-2 text-muted" style="font-size:0.93rem;margin-bottom:0;">${esc(tc.desc)}</p>
               </div>
               <span style="font-weight:800;font-size:0.88rem;color:var(--emerald);">${esc(tc.cta)}</span>
             </a>
           `).join('')}
+        </div>
+
+        <div class="mt-4" style="display:flex;justify-content:flex-end;">
+          <a href="${blogHref}" class="btn btn-ghost" style="font-size:0.84rem;">${isAr ? 'اقرأ مقالات وأدلة مدونة سيال ←' : 'Read Sayal Blog & Guides →'}</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- VISIBLE FAQ ACCORDION -->
-  <section id="faq" class="section">
+  <section id="faq" class="section-tight" data-reveal>
     <div class="container-narrow">
       <div class="text-center">
         <span class="eyebrow">${esc(d.faqEyebrow)}</span>
@@ -411,14 +274,14 @@ export function renderHome(lang) {
     </div>
   </section>
 
-  <!-- OBSIDIAN CONTACT CARD (FORMSPREE PRESERVED) -->
-  <section id="contact" class="section-tight">
+  <!-- OBSIDIAN CONTACT CARD (Original Formspree xwleypvo Preserved) -->
+  <section id="contact" class="section" data-reveal>
     <div class="container-narrow">
       <div class="obsidian-panel p-8">
         <div class="text-center" style="position:relative;z-index:2;">
           <span class="eyebrow eyebrow-dark">${esc(d.contactEyebrow)}</span>
           <h2 class="h2 mt-2" style="color:#FFFFFF;">${esc(d.contactTitle)}</h2>
-          <p class="mt-2 text-muted-dark" style="font-size:0.94rem;">${esc(d.contactSub)}</p>
+          <p class="mt-2 text-muted-dark" style="font-size:0.94rem;">${d.contactSub}</p>
         </div>
 
         <form id="contact-form" action="${SITE.formspree}" method="POST" class="form-stack mt-4" novalidate>
@@ -455,22 +318,11 @@ export function renderHome(lang) {
       url: `${SITE.origin}${isAr ? '/ar/' : '/'}`,
       downloadUrl: [SITE.appStoreUrl, SITE.googlePlayUrl],
       description: d.metaDesc,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'QAR',
-        description: isAr
-          ? 'مجاني للتحميل مع وضع التدريب 100,000 ر.ق و3 فحوصات شهرية؛ اشتراك سيال برو الاختياري للميزات اليومية.'
-          : 'Free to download with 100,000 QAR Practice Mode and 3 monthly AI/Halal checks; optional Sayal Pro subscription for daily access.'
-      }
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'QAR' }
     },
     {
       '@type': 'FAQPage',
-      mainEntity: d.faqs.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a }
-      }))
+      mainEntity: d.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
     }
   ]);
 
@@ -482,15 +334,13 @@ export function renderHome(lang) {
     title: d.metaTitle,
     description: d.metaDesc,
     showTicker: true,
-    loadLwc: true,
-    extraScripts: ['/assets/sayal-hero.js'],
     jsonLd,
     content
   });
 }
 
 /* ============================================================================
-   2. DOWNLOAD HUB (EN + AR)
+   2. DOWNLOAD HUB (Zero QR Clutter + Real iPhone Hardware Preview)
    ============================================================================ */
 export function renderDownload(lang) {
   const isAr = lang === 'ar';
@@ -499,23 +349,19 @@ export function renderDownload(lang) {
   const content = `
   <section class="section">
     <div class="container">
-      ${renderBreadcrumbs([
-        { name: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/ar/' : '/' },
-        { name: isAr ? 'تحميل التطبيق' : 'Download', href: path }
-      ])}
       <div class="obsidian-panel p-8">
-        <div class="teaser-grid">
+        <div class="hero-grid" style="position:relative;z-index:2;">
           <div>
             <span class="eyebrow eyebrow-dark"><span class="pulse-dot"></span>${esc(d.eyebrow)}</span>
             <h1 class="h1 mt-3" style="color:#FFFFFF;">${esc(d.h1)}</h1>
-            <p class="mt-3 text-muted-dark" style="font-size:1.05rem;max-width:48ch;">${esc(d.sub)}</p>
+            <p class="mt-3 text-muted-dark" style="font-size:1.06rem;max-width:46ch;">${esc(d.sub)}</p>
             <div class="mt-4">${storeButtons(lang, 'light')}</div>
           </div>
           <div style="display:flex;justify-content:center;">
-            <div class="qr-card">
-              <div class="qr-canvas" data-qr-url="${SITE.origin}${path}"></div>
-              <strong style="font-size:0.86rem;">${esc(d.qrTitle)}</strong>
-              <span style="font-size:0.74rem;color:var(--muted);max-width:24ch;text-align:center;">${esc(d.qrSub)}</span>
+            <div class="iphone-hardware" style="width:min(268px,76vw);">
+              <div class="iphone-display">
+                <img src="/assets/screen-home.webp" alt="${isAr ? 'تطبيق سيال' : 'Sayal App'}" width="740" height="1604" class="iphone-screen-img active" />
+              </div>
             </div>
           </div>
         </div>
@@ -540,24 +386,14 @@ export function renderDownload(lang) {
       applicationCategory: 'FinanceApplication',
       downloadUrl: [SITE.appStoreUrl, SITE.googlePlayUrl],
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'QAR' }
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${SITE.origin}${isAr ? '/ar/' : '/'}` },
-        { '@type': 'ListItem', position: 2, name: isAr ? 'تحميل التطبيق' : 'Download', item: `${SITE.origin}${path}` }
-      ]
     }
   ]);
 
-  return renderLayout({
-    lang, path, enPath: '/download/', arPath: '/ar/download/',
-    title: d.metaTitle, description: d.metaDesc, jsonLd, content
-  });
+  return renderLayout({ lang, path, enPath: '/download/', arPath: '/ar/download/', title: d.metaTitle, description: d.metaDesc, jsonLd, content });
 }
 
 /* ============================================================================
-   3. V6.6 REFERRAL INVITE LANDING PAGE (/invite/ + /ar/invite/)
+   3. V6.6 REFERRAL INVITE PAGE (Clean Obsidian Card, Zero QR Clutter)
    ============================================================================ */
 export function renderInvite(lang) {
   const isAr = lang === 'ar';
@@ -569,13 +405,13 @@ export function renderInvite(lang) {
     <div class="container">
       <div class="obsidian-panel invite-card">
         <div style="position:relative;z-index:2;">
-          <div style="width:56px;height:56px;border-radius:18px;background:#FAF8F5;border:1px solid rgba(38,184,76,0.35);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;padding:10px;box-shadow:0 12px 30px -10px rgba(38,184,76,0.35);">
+          <div style="width:58px;height:58px;border-radius:18px;background:#FAF9F6;border:1px solid rgba(38,184,76,0.35);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;padding:10px;box-shadow:0 12px 30px -10px rgba(38,184,76,0.35);">
             <img src="/LogoSayal_256px_transparent.png" alt="${esc(UI[lang].brand)}" width="36" height="36" />
           </div>
           <span class="eyebrow eyebrow-dark">${esc(d.eyebrow)}</span>
-          <h1 class="h1 mt-3" style="color:#FFFFFF;font-size:clamp(2rem,4.4vw,3.1rem);">${esc(d.h1)}</h1>
-          <p class="mt-3 text-muted-dark" style="max-width:52ch;margin-inline:auto;font-size:1rem;line-height:1.7;">${esc(d.sub)}</p>
-          <p class="mt-3" style="font-size:1.08rem;font-weight:700;color:var(--emerald-bright);">${esc(d.slogan)}</p>
+          <h1 class="h1 mt-3" style="color:#FFFFFF;font-size:clamp(2rem,4.4vw,3.15rem);">${esc(d.h1)}</h1>
+          <p class="mt-3 text-muted-dark" style="max-width:50ch;margin-inline:auto;font-size:1rem;line-height:1.72;">${esc(d.sub)}</p>
+          <p class="mt-3" style="font-size:1.1rem;font-weight:700;color:var(--emerald-bright);">${esc(d.slogan)}</p>
 
           <div id="invite-code-wrap" class="hidden">
             <div class="invite-code-box">
@@ -584,21 +420,14 @@ export function renderInvite(lang) {
               <button type="button" id="copy-invite-btn" class="btn btn-primary" style="padding:8px 16px;font-size:0.8rem;" data-copied-msg="${esc(d.copiedMsg)}">${esc(d.copyBtn)}</button>
             </div>
             <p id="invite-copy-status" class="mt-2" style="font-size:0.82rem;color:var(--emerald-bright);min-height:20px;" role="status" aria-live="polite"></p>
-            <p style="font-size:0.78rem;color:var(--muted-dark);max-width:48ch;margin:4px auto 0;">${esc(d.manualNote)}</p>
+            <p style="font-size:0.78rem;color:var(--muted-dark);max-width:46ch;margin:4px auto 0;">${esc(d.manualNote)}</p>
           </div>
 
-          <div class="mt-4" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
-            <a id="open-sayal-invite" href="sayal://invite" class="btn btn-primary" style="min-width:240px;padding:14px 26px;font-size:0.98rem;">
+          <div class="mt-5" style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+            <a id="open-sayal-invite" href="sayal://invite" class="btn btn-primary" style="min-width:250px;padding:15px 28px;font-size:0.98rem;">
               ${esc(d.openBtn)}
             </a>
             ${storeButtons(lang, 'light')}
-          </div>
-
-          <div class="mt-5" style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-            <div class="qr-card" style="padding:12px;">
-              <div id="invite-qr-canvas" class="qr-canvas" style="width:136px;height:136px;"></div>
-            </div>
-            <p style="font-size:0.78rem;color:var(--muted-dark);max-width:42ch;margin:0;">${esc(d.qrNote)}</p>
           </div>
         </div>
       </div>
@@ -614,7 +443,7 @@ export function renderInvite(lang) {
 }
 
 /* ============================================================================
-   4. MARKETS DIRECTORY (/markets/ + /ar/markets/)
+   4. MARKETS DIRECTORY (No Clunky Breadcrumbs)
    ============================================================================ */
 export function renderMarkets(lang) {
   const isAr = lang === 'ar';
@@ -625,13 +454,9 @@ export function renderMarkets(lang) {
   const content = `
   <section class="section">
     <div class="container">
-      ${renderBreadcrumbs([
-        { name: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/ar/' : '/' },
-        { name: isAr ? 'الأسواق' : 'Markets', href: path }
-      ])}
       <span class="eyebrow">${esc(d.eyebrow)}</span>
       <h1 class="h1 mt-2">${esc(d.h1)}</h1>
-      <p class="lead mt-3" style="max-width:64ch;">${esc(d.sub)}</p>
+      <p class="lead mt-3" style="max-width:62ch;">${esc(d.sub)}</p>
 
       <div class="mt-4">${renderMarketStatusStrip(lang)}</div>
 
@@ -669,7 +494,6 @@ export function renderMarkets(lang) {
         }).join('')}
       </div>
 
-      <!-- Live TradingView Market Summary Widget -->
       <div class="mt-6">
         <h2 class="h2">${esc(d.overviewHeading)}</h2>
         <div class="tv-stage mt-3">
@@ -683,32 +507,22 @@ export function renderMarkets(lang) {
   </section>`;
 
   const jsonLd = baseJsonLd(lang, [
-    {
-      '@type': 'CollectionPage',
-      name: d.metaTitle,
-      url: `${SITE.origin}${path}`,
-      description: d.metaDesc
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${SITE.origin}${isAr ? '/ar/' : '/'}` },
-        { '@type': 'ListItem', position: 2, name: isAr ? 'الأسواق' : 'Markets', item: `${SITE.origin}${path}` }
-      ]
-    }
+    { '@type': 'CollectionPage', name: d.metaTitle, url: `${SITE.origin}${path}`, description: d.metaDesc },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${SITE.origin}${isAr ? '/ar/' : '/'}` },
+      { '@type': 'ListItem', position: 2, name: isAr ? 'الأسواق' : 'Markets', item: `${SITE.origin}${path}` }
+    ]}
   ]);
 
   return renderLayout({
     lang, path, enPath: '/markets/', arPath: '/ar/markets/',
-    title: d.metaTitle, description: d.metaDesc,
-    showTicker: true, activeNav: path,
-    extraScripts: ['/assets/sayal-tools.js'],
-    jsonLd, content
+    title: d.metaTitle, description: d.metaDesc, showTicker: true, activeNav: path,
+    extraScripts: ['/assets/sayal-tools.js'], jsonLd, content
   });
 }
 
 /* ============================================================================
-   5. FLAGSHIP STOCK / ETF DETAIL PAGE (30 PAGES: 15 EN + 15 AR)
+   5. FLAGSHIP STOCK / ETF DETAIL PAGE (30 PAGES)
    ============================================================================ */
 export function renderStockPage(stock, lang) {
   const isAr = lang === 'ar';
@@ -718,30 +532,24 @@ export function renderStockPage(stock, lang) {
   const arPath = `/ar/stocks/${stock.slug}/`;
   const marketsHref = isAr ? '/ar/markets/' : '/markets/';
   const dlHref = isAr ? '/ar/download/' : '/download/';
-  const aaoifiGuideHref = isAr ? '/ar/guides/aaoifi-halal-stocks/' : '/guides/aaoifi-halal-stocks/';
+  const aaoifiHref = isAr ? '/ar/blog/aaoifi-halal-stocks/' : '/blog/aaoifi-halal-stocks/';
   const peers = STOCKS.filter((s) => s.ticker !== stock.ticker).slice(0, 6);
 
   const content = `
   <section class="section-tight">
     <div class="container">
-      ${renderBreadcrumbs([
-        { name: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/ar/' : '/' },
-        { name: isAr ? 'الأسواق' : 'Markets', href: marketsHref },
-        { name: `${stock.ticker} (${isAr ? 'ر.ق' : 'QAR'})`, href: path }
-      ])}
+      <a href="${marketsHref}" class="back-pill">${isAr ? 'العودة إلى الأسواق →' : '← Back to Markets'}</a>
 
-      <!-- Answer-First GEO Header -->
       <div style="max-width:78ch;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
           <span class="eyebrow">${stock.exchange}: ${stock.ticker}</span>
           <span class="type-badge">${esc(info.sector)}</span>
           <span class="type-badge tabular">${isAr ? 'ربط رسمي: 3.64 ر.ق / دولار' : 'Official Peg: 3.64 QAR / USD'}</span>
         </div>
-        <h1 class="h1 mt-2" style="font-size:clamp(1.9rem,4.1vw,3.15rem);">${esc(info.h1)}</h1>
+        <h1 class="h1 mt-2" style="font-size:clamp(1.95rem,4.1vw,3.2rem);">${esc(info.h1)}</h1>
         <p class="lead mt-3">${esc(info.geoSummary)}</p>
       </div>
 
-      <!-- Live TradingView Chart + Interactive QAR & GCC Calculator -->
       <div class="stock-hero-grid">
         <div class="tv-stage">
           <div class="tv-stage-head">
@@ -758,23 +566,16 @@ export function renderStockPage(stock, lang) {
 
           <div class="tv-widget-shell" data-tv-widget="tv-mini-chart">
             <div class="tv-skeleton">${isAr ? `جارٍ تحميل شارت ${stock.ticker} الحي...` : `Loading live ${stock.ticker} chart...`}</div>
-            <tv-mini-chart
-              data-stock-chart
-              symbol="${stock.tvSymbol}"
-              theme="dark"
-              time-frame="1M"
-              ${isAr ? 'locale="ar_AE"' : ''}
-            ></tv-mini-chart>
+            <tv-mini-chart data-stock-chart symbol="${stock.tvSymbol}" theme="dark" time-frame="1M" ${isAr ? 'locale="ar_AE"' : ''}></tv-mini-chart>
           </div>
           <p style="margin:12px 0 0;font-size:0.74rem;color:var(--muted-dark);">
-            ${isAr ? 'البيانات الحية معروضة من TradingView بالدولار الأمريكي. استخدم الحاسبة لتحويل السعر إلى الريال القطري (3.64) أو الدينار الكويتي أو الأردني أو الريال العماني أو الدينار البحريني.' : 'Live market quotes are provided in USD by TradingView. Use the calculator beside the chart to convert instantly to QAR (3.64 peg), KWD, JOD, OMR, or BHD.'}
+            ${isAr ? 'البيانات الحية معروضة من TradingView بالدولار الأمريكي. الحاسبة المجاورة مهيّأة مسبقاً وتتيح التعديل الدقيق ومقارنة عملات الخليج.' : 'Live quotes come from TradingView in USD. The adjacent calculator is pre-populated and editable to match the exact live quote.'}
           </p>
         </div>
 
-        ${renderCalculatorWidget(lang, stock)}
+        ${renderCalculatorWidget(lang, stock, false)}
       </div>
 
-      <!-- Unique Company / ETF Context (Anti-Thin-Content Shield) -->
       <div class="grid-2 mt-5">
         <article class="card p-8">
           <h2 class="h2" style="font-size:1.55rem;">${esc(info.businessTitle)}</h2>
@@ -790,17 +591,16 @@ export function renderStockPage(stock, lang) {
             <h2 class="h2" style="font-size:1.55rem;">${isAr ? `نظرة لمستثمري قطر والخليج حول ${stock.ticker}` : `Why Qatar & GCC Investors Watch ${stock.ticker}`}</h2>
             <p class="mt-3 text-muted" style="line-height:1.75;">${esc(info.gccContext)}</p>
           </div>
-          <div class="notice" style="background:var(--bg);border:1px solid var(--line);border-inline-start:3px solid var(--emerald);border-radius:14px;padding:16px 18px;font-size:0.88rem;">
+          <div style="background:var(--bg);border:1px solid var(--line);border-inline-start:3px solid var(--emerald);border-radius:14px;padding:16px 18px;font-size:0.88rem;">
             <strong>${isAr ? 'معيار أيوفي 21 (تعليمي):' : 'AAOIFI Standard 21 Framework:'}</strong>
             ${isAr
-              ? `يقيّم الفحص الشرعي طبيعة النشاط الأساسي وثلاث نسب مالية (&lt;30% ديون ربوية، &lt;30% ودائع ربوية، &lt;5% إيرادات غير متوافقة). <a href="${aaoifiGuideHref}" style="color:var(--emerald);font-weight:700;text-decoration:underline;">اقرأ دليل معيار أيوفي 21</a>.`
-              : `Shariah equity screening checks core business activities alongside three quarterly balance-sheet ratios (&lt;30% interest-bearing debt, &lt;30% interest deposits, &lt;5% non-permissible income). <a href="${aaoifiGuideHref}" style="color:var(--emerald);font-weight:700;text-decoration:underline;">Read the AAOIFI Standard 21 guide</a>.`
+              ? `يقيّم الفحص الشرعي طبيعة النشاط الأساسي وثلاث نسب مالية (&lt;30% ديون ربوية، &lt;30% ودائع ربوية، &lt;5% إيرادات غير متوافقة). <a href="${aaoifiHref}" style="color:var(--emerald);font-weight:700;text-decoration:underline;">اقرأ المقال الكامل</a>.`
+              : `Shariah equity screening checks core business activities alongside three quarterly ratios (&lt;30% interest-bearing debt, &lt;30% interest deposits, &lt;5% non-permissible income). <a href="${aaoifiHref}" style="color:var(--emerald);font-weight:700;text-decoration:underline;">Read the full article</a>.`
             }
           </div>
         </article>
       </div>
 
-      <!-- Obsidian Paywall Teaser Card (Protects Sayal Pro & Data Ethics) -->
       <div class="obsidian-panel teaser-card mt-5">
         <div class="teaser-grid">
           <div>
@@ -812,44 +612,27 @@ export function renderStockPage(stock, lang) {
               ${isAr ? 'افتح النسب الفصلية المحدّثة، وملخص سيال الذكي بالعربية والإنجليزية، واختبر السهم في محفظة التدريب بقيمة 100,000 ر.ق بدون مخاطرة.' : 'Unlock refreshed quarterly AAOIFI ratio indicators, plain-language Sayal AI briefs in EN & AR, and test position sizing in 100,000 QAR Practice Mode.'}
             </p>
             <div class="btn-row mt-4">
-              <a href="${dlHref}" class="btn btn-primary">
-                ${isAr ? `افتح ${stock.ticker} في سيال — 3 فحوصات مجانية/شهر` : `Open ${stock.ticker} in Sayal — 3 free checks/month`}
-              </a>
+              <a href="${dlHref}" class="btn btn-primary">${isAr ? `افتح ${stock.ticker} في سيال — 3 فحوصات مجانية/شهر` : `Open ${stock.ticker} in Sayal — 3 free checks/month`}</a>
               <span class="eyebrow eyebrow-dark">${isAr ? 'وضع التدريب 100,000 ر.ق' : '100,000 QAR Practice Mode'}</span>
             </div>
           </div>
 
           <div class="locked-pills" aria-hidden="true">
-            <div class="locked-pill">
-              <div class="locked-pill-label">${isAr ? 'نسبة الديون الربوية' : 'Debt / Market Cap'}</div>
-              <div class="locked-pill-blur"><span class="blur-bar"></span><span>&lt; 30%</span></div>
-            </div>
-            <div class="locked-pill">
-              <div class="locked-pill-label">${isAr ? 'الودائع الربوية' : 'Interest Deposits'}</div>
-              <div class="locked-pill-blur"><span class="blur-bar"></span><span>&lt; 30%</span></div>
-            </div>
-            <div class="locked-pill">
-              <div class="locked-pill-label">${isAr ? 'إيرادات غير متوافقة' : 'Non-Permissible Rev'}</div>
-              <div class="locked-pill-blur"><span class="blur-bar"></span><span>&lt; 5%</span></div>
-            </div>
-            <div class="locked-pill">
-              <div class="locked-pill-label">${isAr ? 'ملخص سيال الذكي' : 'Sayal AI Brief'}</div>
-              <div class="locked-pill-blur"><span class="blur-bar"></span><span>${isAr ? 'في التطبيق' : 'In App'}</span></div>
-            </div>
+            <div class="locked-pill"><div class="locked-pill-label">${isAr ? 'نسبة الديون الربوية' : 'Debt / Market Cap'}</div><div class="locked-pill-blur"><span class="blur-bar"></span><span>&lt; 30%</span></div></div>
+            <div class="locked-pill"><div class="locked-pill-label">${isAr ? 'الودائع الربوية' : 'Interest Deposits'}</div><div class="locked-pill-blur"><span class="blur-bar"></span><span>&lt; 30%</span></div></div>
+            <div class="locked-pill"><div class="locked-pill-label">${isAr ? 'إيرادات غير متوافقة' : 'Non-Permissible Rev'}</div><div class="locked-pill-blur"><span class="blur-bar"></span><span>&lt; 5%</span></div></div>
+            <div class="locked-pill"><div class="locked-pill-label">${isAr ? 'ملخص سيال الذكي' : 'Sayal AI Brief'}</div><div class="locked-pill-blur"><span class="blur-bar"></span><span>${isAr ? 'في التطبيق' : 'In App'}</span></div></div>
           </div>
         </div>
       </div>
 
-      <!-- Live Doha Market Status Strip -->
       <div class="mt-5">${renderMarketStatusStrip(lang)}</div>
 
-      <!-- Stock-Specific FAQ Accordion -->
-      <div class="mt-6" style="max-width:820px;margin-inline:auto;">
+      <div class="mt-6" style="max-width:800px;margin-inline:auto;">
         <h2 class="h2 text-center">${isAr ? `الأسئلة الشائعة حول ${stock.ticker} بالريال القطري` : `${stock.ticker} in QAR — Frequently Asked Questions`}</h2>
         ${renderFaqAccordion(info.faqs)}
       </div>
 
-      <!-- Related Stocks Internal Linking -->
       <div class="mt-6">
         <h3 class="h3">${isAr ? 'استكشف أسهماً وصناديق أخرى بالريال القطري' : 'Explore more US stocks & ETFs in QAR'}</h3>
         <div class="stock-pills-wrap">
@@ -861,133 +644,114 @@ export function renderStockPage(stock, lang) {
   </section>`;
 
   const jsonLd = baseJsonLd(lang, [
-    {
-      '@type': 'WebPage',
-      '@id': `${SITE.origin}${path}#webpage`,
-      url: `${SITE.origin}${path}`,
-      name: info.metaTitle,
-      description: info.metaDesc,
-      inLanguage: lang,
-      dateModified: SITE.lastMod
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${SITE.origin}${isAr ? '/ar/' : '/'}` },
-        { '@type': 'ListItem', position: 2, name: isAr ? 'الأسواق' : 'Markets', item: `${SITE.origin}${marketsHref}` },
-        { '@type': 'ListItem', position: 3, name: `${stock.ticker} (${isAr ? 'ر.ق' : 'QAR'})`, item: `${SITE.origin}${path}` }
-      ]
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: info.faqs.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a }
-      }))
-    }
+    { '@type': 'WebPage', '@id': `${SITE.origin}${path}#webpage`, url: `${SITE.origin}${path}`, name: info.metaTitle, description: info.metaDesc, inLanguage: lang, dateModified: SITE.lastMod },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${SITE.origin}${isAr ? '/ar/' : '/'}` },
+      { '@type': 'ListItem', position: 2, name: isAr ? 'الأسواق' : 'Markets', item: `${SITE.origin}${marketsHref}` },
+      { '@type': 'ListItem', position: 3, name: `${stock.ticker} (${isAr ? 'ر.ق' : 'QAR'})`, item: `${SITE.origin}${path}` }
+    ]},
+    { '@type': 'FAQPage', mainEntity: info.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
   ]);
 
   return renderLayout({
-    lang, path, enPath, arPath,
-    title: info.metaTitle, description: info.metaDesc,
-    loadLwc: true,
-    extraScripts: ['/assets/sayal-tools.js'],
-    jsonLd, content
+    lang, path, enPath, arPath, title: info.metaTitle, description: info.metaDesc,
+    loadLwc: true, extraScripts: ['/assets/sayal-tools.js'], jsonLd, content
   });
 }
 
 /* ============================================================================
-   6. QAR & GCC STOCK CALCULATOR TOOL
+   6. QAR & GCC STOCK CALCULATOR TOOL (With Live Synced TradingView Chart + Breakdown)
    ============================================================================ */
 export function renderCalculatorPage(lang) {
   const isAr = lang === 'ar';
   const path = isAr ? '/ar/tools/qar-stock-calculator/' : '/tools/qar-stock-calculator/';
   const title = isAr
     ? 'حاسبة الأسهم الأمريكية بالريال القطري وعملات الخليج | سيال'
-    : 'QAR & GCC US Stock Calculator + Payday Simulator | Sayal';
+    : 'QAR & GCC US Stock Calculator + Live Chart | Sayal';
   const desc = isAr
-    ? 'حوّل الريال القطري (3.64) والدينار الكويتي والأردني والريال العماني والدينار البحريني إلى القوة الشرائية بالدولار واحسب الأسهم الجزئية ومحاكاة الادخار الشهري.'
-    : 'Convert QAR (3.64 peg), KWD, JOD, OMR, and BHD into exact USD stock buying power, calculate fractional shares, and model illustrative monthly payday plans.';
+    ? 'اختر أي سهم أو صندوق أمريكي، وشاهد سعره المباشر من TradingView، واحسب القوة الشرائية بالريال القطري (3.64) والدينار الكويتي والأردني والريال العماني والدينار البحريني.'
+    : 'Pick any flagship US stock or ETF, view its live TradingView chart alongside the calculator, and compute exact QAR (3.64 peg), KWD, JOD, OMR, and BHD share costs instantly.';
 
+  const first = STOCKS[0];
   const content = `
   <section class="section">
     <div class="container">
-      ${renderBreadcrumbs([
-        { name: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/ar/' : '/' },
-        { name: isAr ? 'حاسبة الأسهم بالريال' : 'QAR Stock Calculator', href: path }
-      ])}
+      <div style="max-width:68ch;">
+        <span class="eyebrow">${isAr ? 'أداة تفاعلية مع شارت حي · قطر والخليج' : 'Interactive Tool + Live Chart · Qatar & GCC'}</span>
+        <h1 class="h1 mt-2" style="font-size:clamp(2rem,4.2vw,3.15rem);">${isAr ? 'حاسبة الأسهم الأمريكية بالريال وعملات الخليج' : 'QAR & GCC US Stock Calculator'}</h1>
+        <p class="lead mt-3">${esc(desc)}</p>
+      </div>
 
-      <div class="grid-2" style="align-items:start;">
-        <div>
-          <span class="eyebrow">${isAr ? 'أداة تفاعلية مجانية · قطر والخليج' : 'Free Interactive Tool · Qatar & GCC'}</span>
-          <h1 class="h1 mt-2" style="font-size:clamp(2rem,4vw,3rem);">${isAr ? 'حاسبة الأسهم الأمريكية بالريال وعملات الخليج' : 'QAR & GCC US Stock Calculator'}</h1>
-          <p class="lead mt-3">
-            ${isAr
-              ? 'احسب فوراً ما يعادله مبلغك بالريال القطري أو عملات الخليج بالدولار الأمريكي وعدد الأسهم الجزئية، أو بدّل إلى محاكي الادخار الشهري لمشاهدة منحنى النمو التوضيحي.'
-              : 'Instantly convert QAR, KWD, JOD, OMR, or BHD into USD buying power and fractional shares—or switch to Payday What-If mode for an interactive multi-year compounding curve.'
-            }
-          </p>
+      <div class="stock-hero-grid mt-4">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="tv-stage">
+            <div class="tv-stage-head">
+              <div>
+                <strong id="calc-live-tv-label" style="font-size:1.05rem;">${first.ticker} · ${esc(first[lang].shortName)}</strong>
+                <div style="font-size:0.75rem;color:var(--muted-dark);">${isAr ? 'سعر حي مباشر عبر TradingView' : 'Live market quote via TradingView'}</div>
+              </div>
+            </div>
+            <div class="tv-widget-shell" data-tv-widget="tv-mini-chart">
+              <div class="tv-skeleton">${isAr ? 'جارٍ تحميل الشارت الحي...' : 'Loading live quote chart...'}</div>
+              <tv-mini-chart data-calc-live-tv symbol="${first.tvSymbol}" theme="dark" time-frame="1M" ${isAr ? 'locale="ar_AE"' : ''}></tv-mini-chart>
+            </div>
+          </div>
 
-          <div class="hours-table-wrap mt-4">
+          <div class="hours-table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>${isAr ? 'العملة' : 'Currency'}</th>
-                  <th>${isAr ? 'النوع' : 'Regime'}</th>
-                  <th>${isAr ? 'السعر مقابل 1 دولار' : 'Rate per 1 USD'}</th>
+                  <th>${isAr ? 'عدد الأسهم' : 'Quantity'}</th>
+                  <th>${isAr ? 'القيمة بالدولار' : 'USD Value'}</th>
+                  <th>${isAr ? 'التكلفة بعملتك' : 'Selected Currency'}</th>
                 </tr>
               </thead>
-              <tbody>
-                ${CURRENCIES.filter((c) => c.code !== 'USD').map((c) => `
-                  <tr>
-                    <td><strong>${c.code}</strong> · ${esc(isAr ? c.nameAr : c.nameEn)}</td>
-                    <td>${c.pegged ? (isAr ? 'ربط رسمي ثابت' : 'Official Central Bank Peg') : (isAr ? 'سلة عملات (محدّث يومياً)' : 'Basket-Pegged (Daily FX)')}</td>
-                    <td class="tabular"><strong>${c.rate} ${c.code}</strong></td>
-                  </tr>
-                `).join('')}
-              </tbody>
+              <tbody id="calc-breakdown-body"></tbody>
             </table>
           </div>
         </div>
 
         <div>
-          ${renderCalculatorWidget(lang, null)}
+          ${renderCalculatorWidget(lang, first, true)}
         </div>
+      </div>
+
+      <h2 class="h2 mt-6">${isAr ? 'أسعار صرف عملات الخليج والمنطقة' : 'Official GCC & Levant Exchange Rates'}</h2>
+      <div class="hours-table-wrap mt-3">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>${isAr ? 'العملة' : 'Currency'}</th>
+              <th>${isAr ? 'نظام الصرف' : 'Regime'}</th>
+              <th>${isAr ? 'السعر مقابل 1 دولار' : 'Rate per 1 USD'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${CURRENCIES.filter((c) => c.code !== 'USD').map((c) => `
+              <tr>
+                <td><strong>${c.code}</strong> · ${esc(isAr ? c.nameAr : c.nameEn)}</td>
+                <td>${c.pegged ? (isAr ? 'ربط رسمي ثابت' : 'Official Central Bank Peg') : (isAr ? 'سلة عملات (محدّث يومياً)' : 'Basket-Pegged (Daily FX)')}</td>
+                <td class="tabular"><strong>${c.rate} ${c.code}</strong></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
       </div>
     </div>
   </section>`;
 
   const jsonLd = baseJsonLd(lang, [
-    {
-      '@type': 'WebApplication',
-      name: title,
-      url: `${SITE.origin}${path}`,
-      applicationCategory: 'FinanceApplication',
-      operatingSystem: 'Web',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'QAR' }
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${SITE.origin}${isAr ? '/ar/' : '/'}` },
-        { '@type': 'ListItem', position: 2, name: isAr ? 'حاسبة الأسهم بالريال' : 'QAR Stock Calculator', item: `${SITE.origin}${path}` }
-      ]
-    }
+    { '@type': 'WebApplication', name: title, url: `${SITE.origin}${path}`, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'QAR' } }
   ]);
 
   return renderLayout({
-    lang, path,
-    enPath: '/tools/qar-stock-calculator/',
-    arPath: '/ar/tools/qar-stock-calculator/',
-    title, description: desc, activeNav: path,
-    loadLwc: true, extraScripts: ['/assets/sayal-tools.js'],
-    jsonLd, content
+    lang, path, enPath: '/tools/qar-stock-calculator/', arPath: '/ar/tools/qar-stock-calculator/',
+    title, description: desc, activeNav: path, loadLwc: true, extraScripts: ['/assets/sayal-tools.js'], jsonLd, content
   });
 }
 
 /* ============================================================================
-   7. LIVE DOHA / GCC US MARKET HOURS COUNTDOWN TOOL
+   7. LIVE DOHA / GCC US MARKET HOURS (Clear Days · Hours · Min · Sec Tiles!)
    ============================================================================ */
 export function renderMarketHoursPage(lang) {
   const isAr = lang === 'ar';
@@ -996,8 +760,8 @@ export function renderMarketHoursPage(lang) {
     ? 'أوقات السوق الأمريكي بتوقيت قطر والخليج (عدّاد مباشر) | سيال'
     : 'US Stock Market Hours in Qatar & GCC (Live Doha Countdown) | Sayal';
   const desc = isAr
-    ? 'تعرّف على موعد افتتاح وإغلاق بورصتي نيويورك وناسداك بتوقيت الدوحة والرياض والكويت والمنامة ومسقط وعمّان مع عدّاد تنازلي حي يتكيف تلقائياً مع التوقيت الصيفي.'
-    : 'Live NYSE & NASDAQ open/close countdown in Doha (AST) and GCC time zones—automatically adjusted for US Daylight Saving Time, pre-market, after-hours, and US market holidays.';
+    ? 'تعرّف على موعد افتتاح وإغلاق بورصتي نيويورك وناسداك بتوقيت الدوحة والرياض والكويت والمنامة ومسقط وعمّان مع عدّاد تنازلي واضح بالأيام والساعات والدقائق.'
+    : 'Live NYSE & NASDAQ countdown in clear Days, Hours, Minutes, and Seconds for Doha (AST) and GCC time zones—auto-adjusted for US Daylight Saving Time and 2027 holidays.';
 
   const cities = [
     { cityEn: 'Doha, Qatar (AST, UTC+3)', cityAr: 'الدوحة، قطر (UTC+3)', edt: '4:30 PM – 11:00 PM', est: '5:30 PM – 12:00 AM', preEdt: '11:00 AM – 4:30 PM' },
@@ -1023,13 +787,8 @@ export function renderMarketHoursPage(lang) {
   const content = `
   <section class="section" id="market-hours-app">
     <div class="container">
-      ${renderBreadcrumbs([
-        { name: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/ar/' : '/' },
-        { name: isAr ? 'أوقات السوق الأمريكي' : 'US Market Hours (Doha)', href: path }
-      ])}
-
       <span class="eyebrow">${isAr ? 'توقيت الدوحة والخليج المباشر' : 'Live Doha & GCC Clock'}</span>
-      <h1 class="h1 mt-2" style="font-size:clamp(2rem,4vw,3.1rem);">${isAr ? 'أوقات السوق الأمريكي بتوقيت قطر (الدوحة)' : 'US Stock Market Hours in Qatar (Doha AST)'}</h1>
+      <h1 class="h1 mt-2" style="font-size:clamp(2rem,4.1vw,3.15rem);">${isAr ? 'أوقات السوق الأمريكي بتوقيت قطر (الدوحة)' : 'US Stock Market Hours in Qatar (Doha AST)'}</h1>
       <p class="lead mt-3" style="max-width:62ch;">${esc(desc)}</p>
 
       <div class="obsidian-panel p-8 mt-4">
@@ -1039,19 +798,38 @@ export function renderMarketHoursPage(lang) {
               <span class="status-dot" data-status-dot></span>
               <span data-status-label style="font-size:1.1rem;">${isAr ? 'جارٍ التحديث...' : 'Checking live session...'}</span>
             </div>
-            <p id="mh-next-label" class="mt-3 text-muted-dark" style="margin-bottom:6px;font-size:0.9rem;">—</p>
-            <div id="mh-countdown" class="countdown-clock tabular">--:--:--</div>
-            <p id="mh-dst-badge" class="mt-3" style="font-size:0.82rem;color:#D1D5DB;margin-bottom:0;">—</p>
+            <p id="mh-next-label" class="mt-3 text-muted-dark" style="margin-bottom:0;font-size:0.9rem;">—</p>
+
+            <div class="countdown-tiles" aria-live="polite">
+              <div class="cd-tile" id="cd-days-tile">
+                <div class="cd-num tabular" id="cd-days">0</div>
+                <div class="cd-unit">${isAr ? 'أيام' : 'Days'}</div>
+              </div>
+              <div class="cd-tile">
+                <div class="cd-num tabular" id="cd-hours">00</div>
+                <div class="cd-unit">${isAr ? 'ساعات' : 'Hours'}</div>
+              </div>
+              <div class="cd-tile">
+                <div class="cd-num tabular" id="cd-mins">00</div>
+                <div class="cd-unit">${isAr ? 'دقائق' : 'Min'}</div>
+              </div>
+              <div class="cd-tile">
+                <div class="cd-num tabular" id="cd-secs">00</div>
+                <div class="cd-unit">${isAr ? 'ثوانٍ' : 'Sec'}</div>
+              </div>
+            </div>
+
+            <p id="mh-dst-badge" class="mt-4" style="font-size:0.82rem;color:#D1D5DB;margin-bottom:0;">—</p>
           </div>
 
           <div class="grid-2">
-            <div style="background:rgba(255,255,255,0.04);border:1px solid var(--line-dark);border-radius:18px;padding:18px;">
+            <div style="background:rgba(255,255,255,0.045);border:1px solid var(--line-dark);border-radius:18px;padding:18px;">
               <div style="font-size:0.75rem;color:var(--muted-dark);">${isAr ? 'توقيت الدوحة الآن (AST)' : 'Doha Time Now (AST)'}</div>
-              <div id="mh-doha-clock" class="tabular mt-2" style="font-size:1.1rem;font-weight:700;">—</div>
+              <div id="mh-doha-clock" class="tabular mt-2" style="font-size:1.08rem;font-weight:700;">—</div>
             </div>
-            <div style="background:rgba(255,255,255,0.04);border:1px solid var(--line-dark);border-radius:18px;padding:18px;">
+            <div style="background:rgba(255,255,255,0.045);border:1px solid var(--line-dark);border-radius:18px;padding:18px;">
               <div style="font-size:0.75rem;color:var(--muted-dark);">${isAr ? 'توقيت نيويورك الآن (ET)' : 'New York Time Now (ET)'}</div>
-              <div id="mh-ny-clock" class="tabular mt-2" style="font-size:1.1rem;font-weight:700;">—</div>
+              <div id="mh-ny-clock" class="tabular mt-2" style="font-size:1.08rem;font-weight:700;">—</div>
             </div>
           </div>
         </div>
@@ -1104,63 +882,125 @@ export function renderMarketHoursPage(lang) {
   </section>`;
 
   const jsonLd = baseJsonLd(lang, [
-    {
-      '@type': 'WebApplication',
-      name: title,
-      url: `${SITE.origin}${path}`,
-      applicationCategory: 'FinanceApplication',
-      operatingSystem: 'Web',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'QAR' }
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${SITE.origin}${isAr ? '/ar/' : '/'}` },
-        { '@type': 'ListItem', position: 2, name: isAr ? 'أوقات السوق الأمريكي' : 'US Market Hours (Doha)', item: `${SITE.origin}${path}` }
-      ]
-    }
+    { '@type': 'WebApplication', name: title, url: `${SITE.origin}${path}`, applicationCategory: 'FinanceApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: '0', priceCurrency: 'QAR' } }
   ]);
 
   return renderLayout({
-    lang, path,
-    enPath: '/tools/us-market-hours-qatar/',
-    arPath: '/ar/tools/us-market-hours-qatar/',
-    title, description: desc, activeNav: path,
-    extraScripts: ['/assets/sayal-tools.js'],
-    jsonLd, content
+    lang, path, enPath: '/tools/us-market-hours-qatar/', arPath: '/ar/tools/us-market-hours-qatar/',
+    title, description: desc, activeNav: path, extraScripts: ['/assets/sayal-tools.js'], jsonLd, content
   });
 }
 
 /* ============================================================================
-   8. AUTHORITATIVE EDITORIAL GUIDES
+   8. EDITORIAL BLOG HUB (/blog/ + /ar/blog/) & BLOG ARTICLES
    ============================================================================ */
-export function renderGuidePage(guide, lang) {
+export function renderBlogHub(lang) {
   const isAr = lang === 'ar';
-  const g = guide[lang];
-  const enPath = `/guides/${guide.slug}/`;
-  const arPath = `/ar/guides/${guide.slug}/`;
-  const path = isAr ? arPath : enPath;
+  const d = EXTRA_PAGES.blog[lang];
+  const path = isAr ? '/ar/blog/' : '/blog/';
+  const posts = Object.values(GUIDES);
+  const featured = posts[0];
+  const rest = posts.slice(1);
 
   const content = `
   <section class="section">
     <div class="container">
-      ${renderBreadcrumbs([
-        { name: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/ar/' : '/' },
-        { name: isAr ? 'الأدلة التعليمية' : 'Guides', href: isAr ? '/ar/guides/us-stocks-qatar/' : '/guides/us-stocks-qatar/' },
-        { name: g.h1, href: path }
-      ])}
+      <span class="eyebrow">${esc(d.eyebrow)}</span>
+      <h1 class="h1 mt-2">${esc(d.h1)}</h1>
+      <p class="lead mt-3" style="max-width:60ch;">${esc(d.sub)}</p>
 
-      <div style="max-width:74ch;">
-        <span class="eyebrow">${esc(g.eyebrow)}</span>
-        <h1 class="h1 mt-2" style="font-size:clamp(1.95rem,4vw,3.1rem);">${esc(g.h1)}</h1>
+      <!-- Featured Article -->
+      <a href="${path}${featured.slug}/" class="obsidian-panel blog-featured mt-5" style="display:grid;">
+        <div style="position:relative;z-index:2;">
+          <span class="eyebrow eyebrow-dark">${esc(isAr ? featured.categoryLabelAr : featured.categoryLabelEn)} · ${esc(isAr ? featured.readTimeAr : featured.readTimeEn)}</span>
+          <h2 class="h2 mt-3" style="color:#FFFFFF;">${esc(featured[lang].h1)}</h2>
+          <p class="mt-3 text-muted-dark" style="font-size:0.98rem;line-height:1.7;">${esc(featured[lang].lead)}</p>
+          <span class="btn btn-primary mt-4">${esc(d.readArticle)}</span>
+        </div>
+        <div style="position:relative;z-index:2;display:flex;justify-content:center;">
+          <div style="padding:26px;border-radius:24px;background:rgba(255,255,255,0.04);border:1px solid var(--line-dark);width:100%;">
+            <div style="font-size:0.75rem;color:var(--emerald-bright);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">${isAr ? 'أبرز محاور المقال' : 'Inside this article'}</div>
+            <ul style="margin:14px 0 0;padding-inline-start:18px;color:#DCE4DF;font-size:0.88rem;line-height:1.85;">
+              ${featured[lang].toc.map((t) => `<li>${esc(t.label)}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      </a>
+
+      <!-- Category Filter -->
+      <div class="filter-bar mt-6">
+        <div class="filter-chips" role="group">
+          <button type="button" class="filter-chip active" data-blog-filter="all">${esc(d.filterAll)}</button>
+          <button type="button" class="filter-chip" data-blog-filter="qatar-gcc">${esc(d.filterQatar)}</button>
+          <button type="button" class="filter-chip" data-blog-filter="halal">${esc(d.filterHalal)}</button>
+          <button type="button" class="filter-chip" data-blog-filter="basics">${esc(d.filterBasics)}</button>
+        </div>
+      </div>
+
+      <!-- Article Grid -->
+      <div class="blog-grid">
+        ${posts.map((p) => `
+          <a href="${path}${p.slug}/" class="blog-card" data-blog-card data-blog-cat="${p.category}">
+            <div>
+              <div class="blog-meta">
+                <span class="type-badge">${esc(isAr ? p.categoryLabelAr : p.categoryLabelEn)}</span>
+                <span>${esc(isAr ? p.readTimeAr : p.readTimeEn)}</span>
+                <span>·</span>
+                <span class="tabular">${p.dateModified}</span>
+              </div>
+              <h2 class="h3 mt-3" style="font-size:1.3rem;">${esc(p[lang].h1)}</h2>
+              <p class="mt-2 text-muted" style="font-size:0.92rem;line-height:1.68;margin-bottom:0;">${esc(p[lang].lead)}</p>
+            </div>
+            <span style="font-weight:800;font-size:0.88rem;color:var(--emerald);">${esc(d.readArticle)}</span>
+          </a>
+        `).join('')}
+      </div>
+    </div>
+  </section>`;
+
+  const jsonLd = baseJsonLd(lang, [
+    { '@type': 'Blog', name: d.metaTitle, url: `${SITE.origin}${path}`, description: d.metaDesc }
+  ]);
+
+  return renderLayout({
+    lang, path, enPath: '/blog/', arPath: '/ar/blog/',
+    title: d.metaTitle, description: d.metaDesc, activeNav: path,
+    extraScripts: ['/assets/sayal-tools.js'], jsonLd, content
+  });
+}
+
+export function renderArticlePage(guide, lang, baseDir = 'blog') {
+  const isAr = lang === 'ar';
+  const g = guide[lang];
+  const enPath = `/${baseDir}/${guide.slug}/`;
+  const arPath = `/ar/${baseDir}/${guide.slug}/`;
+  const path = isAr ? arPath : enPath;
+  const canonicalOverride = baseDir === 'guides'
+    ? (isAr ? `/ar/blog/${guide.slug}/` : `/blog/${guide.slug}/`)
+    : null;
+  const blogHubHref = isAr ? '/ar/blog/' : '/blog/';
+  const otherPosts = Object.values(GUIDES).filter((p) => p.slug !== guide.slug);
+
+  const content = `
+  <section class="section">
+    <div class="container">
+      <a href="${blogHubHref}" class="back-pill">${isAr ? 'العودة إلى المدونة →' : '← All Blog Articles'}</a>
+
+      <div style="max-width:72ch;">
+        <div class="blog-meta">
+          <span class="eyebrow">${esc(g.eyebrow)}</span>
+          <span>${esc(isAr ? guide.readTimeAr : guide.readTimeEn)}</span>
+          <span>·</span>
+          <span class="tabular">${isAr ? `تحديث: ${guide.dateModified}` : `Updated ${guide.dateModified}`}</span>
+        </div>
+        <h1 class="h1 mt-3" style="font-size:clamp(2rem,4vw,3.15rem);">${esc(g.h1)}</h1>
         <p class="lead mt-3">${esc(g.lead)}</p>
-        <p class="mt-2 text-muted" style="font-size:0.82rem;">${isAr ? `آخر تحديث: ${guide.dateModified}` : `Last updated: ${guide.dateModified}`}</p>
       </div>
 
       <div class="legal-layout mt-5">
         <aside>
-          <nav class="toc-box" aria-label="${isAr ? 'محتويات الدليل' : 'On this page'}">
-            <p>${isAr ? 'في هذا الدليل' : 'On this page'}</p>
+          <nav class="toc-box" aria-label="${isAr ? 'محتويات المقال' : 'In this article'}">
+            <p>${isAr ? 'في هذا المقال' : 'In this article'}</p>
             <ul>
               ${g.toc.map((t) => `<li><a href="#${t.id}">${esc(t.label)}</a></li>`).join('')}
             </ul>
@@ -1176,6 +1016,21 @@ export function renderGuidePage(guide, lang) {
             <h2 class="h2">${isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}</h2>
             ${renderFaqAccordion(g.faqs)}
           </div>
+
+          <div class="mt-6">
+            <h3 class="h3">${isAr ? 'مقالات أخرى من مدونة سيال' : 'More from the Sayal Blog'}</h3>
+            <div class="blog-grid" style="margin-top:16px;">
+              ${otherPosts.slice(0, 2).map((p) => `
+                <a href="${blogHubHref}${p.slug}/" class="blog-card">
+                  <div>
+                    <span class="type-badge">${esc(isAr ? p.categoryLabelAr : p.categoryLabelEn)}</span>
+                    <h4 class="h3 mt-2">${esc(p[lang].h1)}</h4>
+                  </div>
+                  <span style="font-weight:800;font-size:0.84rem;color:var(--emerald);">${isAr ? 'اقرأ المقال ←' : 'Read article →'}</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1183,7 +1038,7 @@ export function renderGuidePage(guide, lang) {
 
   const jsonLd = baseJsonLd(lang, [
     {
-      '@type': 'Article',
+      '@type': 'BlogPosting',
       headline: g.h1,
       description: g.metaDesc,
       inLanguage: lang,
@@ -1191,95 +1046,86 @@ export function renderGuidePage(guide, lang) {
       dateModified: guide.dateModified,
       author: { '@id': `${SITE.origin}/#organization` },
       publisher: { '@id': `${SITE.origin}/#organization` },
-      mainEntityOfPage: `${SITE.origin}${path}`
+      mainEntityOfPage: `${SITE.origin}${canonicalOverride || path}`
     },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${SITE.origin}${isAr ? '/ar/' : '/'}` },
-        { '@type': 'ListItem', position: 2, name: g.h1, item: `${SITE.origin}${path}` }
-      ]
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: g.faqs.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a }
-      }))
-    }
+    { '@type': 'FAQPage', mainEntity: g.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
   ]);
 
   return renderLayout({
-    lang, path, enPath, arPath,
+    lang, path, canonicalOverride,
+    enPath: `/blog/${guide.slug}/`,
+    arPath: `/ar/blog/${guide.slug}/`,
     title: g.metaTitle, description: g.metaDesc,
-    activeNav: isAr ? '/ar/guides/us-stocks-qatar/' : '/guides/us-stocks-qatar/',
-    jsonLd, content
+    activeNav: blogHubHref, jsonLd, content
   });
 }
 
 /* ============================================================================
-   9. HELP & SUPPORT (/help-support/ + /ar/help-support/)
+   9. HELP & SUPPORT — SAYAL AI CONCIERGE CHATBOT + EMAIL SUPPORT BUTTON
    ============================================================================ */
 export function renderSupportPage(lang) {
   const isAr = lang === 'ar';
   const d = EXTRA_PAGES.support[lang];
-  const h = HOME[lang];
   const path = isAr ? '/ar/help-support/' : '/help-support/';
 
   const content = `
   <section class="section">
     <div class="container-narrow">
-      ${renderBreadcrumbs([
-        { name: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/ar/' : '/' },
-        { name: d.h1, href: path }
-      ])}
       <div class="text-center">
         <span class="eyebrow">${esc(d.eyebrow)}</span>
-        <h1 class="h1 mt-2">${esc(d.h1)}</h1>
-        <p class="lead mt-3">${d.sub}</p>
+        <h1 class="h1 mt-2" style="font-size:clamp(2.1rem,4.5vw,3.3rem);">${esc(d.h1)}</h1>
+        <p class="lead mt-3" style="max-width:54ch;margin-inline:auto;">${esc(d.sub)}</p>
+        <div class="mt-4" style="display:flex;justify-content:center;">
+          <a href="mailto:${SITE.email}?subject=Sayal%20Support" class="btn btn-dark" style="padding:13px 26px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>${esc(d.emailBtn)}</span>
+          </a>
+        </div>
       </div>
 
-      <div class="obsidian-panel p-8 mt-5">
-        <h2 class="h3" style="color:#FFFFFF;position:relative;z-index:2;margin-bottom:20px;">${esc(d.formHeading)}</h2>
-        <form id="contact-form" action="${SITE.formspree}" method="POST" class="form-stack" novalidate>
-          <div class="honeypot" aria-hidden="true">
-            <label for="website">Website</label>
-            <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off" />
+      <!-- Sayal AI Support Concierge -->
+      <div id="support-chat" class="chat-shell mt-5">
+        <div class="chat-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:40px;height:40px;border-radius:12px;background:#FAF9F6;display:flex;align-items:center;justify-content:center;padding:6px;">
+              <img src="/LogoSayal_256px_transparent.png" alt="${esc(d.botName)}" width="26" height="26" />
+            </span>
+            <div>
+              <strong style="display:block;font-size:0.98rem;">${esc(d.botName)}</strong>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-size:0.76rem;color:var(--emerald-bright);">
+                <span class="pulse-dot" style="width:6px;height:6px;"></span>${esc(d.botStatus)}
+              </span>
+            </div>
           </div>
-          <div>
-            <label for="name" class="field-label">${esc(h.formName)}</label>
-            <input type="text" id="name" name="name" required placeholder="${esc(h.formNamePh)}" class="field-input" />
-          </div>
-          <div>
-            <label for="email" class="field-label">${esc(h.formEmail)}</label>
-            <input type="email" id="email" name="email" required placeholder="${esc(h.formEmailPh)}" class="field-input" />
-          </div>
-          <div>
-            <label for="message" class="field-label">${esc(h.formMsg)}</label>
-            <textarea id="message" name="message" rows="4" required placeholder="${esc(h.formMsgPh)}" class="field-input"></textarea>
-          </div>
-          <button type="submit" class="form-submit-btn">${esc(h.formSend)}</button>
-          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          <a href="mailto:${SITE.email}?subject=Sayal%20Support" class="btn btn-emerald-soft" style="padding:7px 14px;font-size:0.78rem;">
+            ${isAr ? 'مراسلة فريق الدوحة' : 'Email Doha Team'}
+          </a>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" aria-live="polite">
+          <div class="chat-msg bot">${esc(d.welcome)}</div>
+        </div>
+
+        <div class="chat-suggestions" aria-label="${isAr ? 'أسئلة شائعة سريعة' : 'Quick questions'}">
+          ${d.chips.map((c) => `<button type="button" class="chat-chip" data-chat-chip="${esc(c)}">${esc(c)}</button>`).join('')}
+        </div>
+
+        <form id="chat-form" class="chat-input-bar" autocomplete="off">
+          <input id="chat-input" type="text" class="chat-input" placeholder="${esc(d.inputPh)}" aria-label="${esc(d.inputPh)}" required />
+          <button type="submit" class="chat-send">${esc(d.sendBtn)}</button>
         </form>
       </div>
     </div>
   </section>`;
 
   const jsonLd = baseJsonLd(lang, [
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${SITE.origin}${isAr ? '/ar/' : '/'}` },
-        { '@type': 'ListItem', position: 2, name: d.h1, item: `${SITE.origin}${path}` }
-      ]
-    }
+    { '@type': 'WebPage', '@id': `${SITE.origin}${path}#webpage`, url: `${SITE.origin}${path}`, name: d.metaTitle, description: d.metaDesc, inLanguage: lang }
   ]);
 
   return renderLayout({
     lang, path, enPath: '/help-support/', arPath: '/ar/help-support/',
     title: d.metaTitle, description: d.metaDesc, activeNav: path,
-    jsonLd, content
+    extraScripts: ['/assets/sayal-support-ai.js'], jsonLd, content
   });
 }
 
@@ -1290,10 +1136,6 @@ export function renderLegalPage({ path, title, description, eyebrow, heading, up
   const content = `
   <section class="section">
     <div class="container">
-      ${renderBreadcrumbs([
-        { name: 'Home', href: '/' },
-        { name: heading, href: path }
-      ])}
       <div style="max-width:72ch;">
         <span class="eyebrow">${esc(eyebrow)}</span>
         <h1 class="h1 mt-2" style="font-size:clamp(2rem,4vw,3rem);">${esc(heading)}</h1>
@@ -1317,36 +1159,16 @@ ${bodyHtml}
   </section>`;
 
   const jsonLd = baseJsonLd('en', [
-    {
-      '@type': 'WebPage',
-      '@id': `${SITE.origin}${path}#webpage`,
-      url: `${SITE.origin}${path}`,
-      name: title,
-      description,
-      inLanguage: 'en'
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.origin}/` },
-        { '@type': 'ListItem', position: 2, name: heading, item: `${SITE.origin}${path}` }
-      ]
-    }
+    { '@type': 'WebPage', '@id': `${SITE.origin}${path}#webpage`, url: `${SITE.origin}${path}`, name: title, description, inLanguage: 'en' }
   ]);
 
-  return renderLayout({
-    lang: 'en', path, title, description, jsonLd, content
-  });
+  return renderLayout({ lang: 'en', path, title, description, jsonLd, content });
 }
 
 export function renderDeleteAccountPage({ path, title, description, updated, intro, bodyHtml }) {
   const content = `
   <section class="section">
     <div class="container-narrow">
-      ${renderBreadcrumbs([
-        { name: 'Home', href: '/' },
-        { name: 'Delete Account', href: path }
-      ])}
       <span class="eyebrow">Account</span>
       <h1 class="h1 mt-2" style="font-size:clamp(2rem,4vw,3rem);">Delete your Sayal account</h1>
       <p class="mt-2 text-muted" style="font-size:0.88rem;">${esc(updated)}</p>
@@ -1375,24 +1197,8 @@ ${bodyHtml}
   </section>`;
 
   const jsonLd = baseJsonLd('en', [
-    {
-      '@type': 'WebPage',
-      '@id': `${SITE.origin}${path}#webpage`,
-      url: `${SITE.origin}${path}`,
-      name: title,
-      description,
-      inLanguage: 'en'
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.origin}/` },
-        { '@type': 'ListItem', position: 2, name: 'Delete Account', item: `${SITE.origin}${path}` }
-      ]
-    }
+    { '@type': 'WebPage', '@id': `${SITE.origin}${path}#webpage`, url: `${SITE.origin}${path}`, name: title, description, inLanguage: 'en' }
   ]);
 
-  return renderLayout({
-    lang: 'en', path, title, description, jsonLd, content
-  });
+  return renderLayout({ lang: 'en', path, title, description, jsonLd, content });
 }

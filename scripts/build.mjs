@@ -21,7 +21,8 @@ import {
   renderStockPage,
   renderCalculatorPage,
   renderMarketHoursPage,
-  renderGuidePage,
+  renderBlogHub,
+  renderArticlePage,
   renderSupportPage,
   renderLegalPage,
   renderDeleteAccountPage
@@ -43,7 +44,6 @@ function writeFileRel(relPath, content) {
   fs.writeFileSync(full, content, 'utf8');
 }
 
-// Track all indexable routes for sitemap.xml
 const sitemapEntries = [];
 function registerIndexable(urlPath, { enPath = null, arPath = null, priority = '0.8', changefreq = 'weekly' } = {}) {
   sitemapEntries.push({ urlPath, enPath, arPath, priority, changefreq });
@@ -60,7 +60,7 @@ writeRoute('/ar/download/', renderDownload('ar'));
 registerIndexable('/download/', { enPath: '/download/', arPath: '/ar/download/', priority: '0.9', changefreq: 'monthly' });
 registerIndexable('/ar/download/', { enPath: '/download/', arPath: '/ar/download/', priority: '0.9', changefreq: 'monthly' });
 
-// Invite pages (intentionally noindex, follow — NOT added to sitemap.xml)
+// Invite pages (noindex, follow — excluded from sitemap)
 writeRoute('/invite/', renderInvite('en'));
 writeRoute('/ar/invite/', renderInvite('ar'));
 
@@ -81,17 +81,28 @@ registerIndexable('/ar/tools/us-market-hours-qatar/', { enPath: '/tools/us-marke
 
 writeRoute('/help-support/', renderSupportPage('en'));
 writeRoute('/ar/help-support/', renderSupportPage('ar'));
-registerIndexable('/help-support/', { enPath: '/help-support/', arPath: '/ar/help-support/', priority: '0.5', changefreq: 'monthly' });
-registerIndexable('/ar/help-support/', { enPath: '/help-support/', arPath: '/ar/help-support/', priority: '0.5', changefreq: 'monthly' });
+registerIndexable('/help-support/', { enPath: '/help-support/', arPath: '/ar/help-support/', priority: '0.6', changefreq: 'monthly' });
+registerIndexable('/ar/help-support/', { enPath: '/help-support/', arPath: '/ar/help-support/', priority: '0.6', changefreq: 'monthly' });
 
-// 2. Bilingual Authoritative Guides
+// 2. Bilingual SEO Blog Hub + 4 Articles (plus legacy /guides/ aliases pointing canonical to /blog/)
+writeRoute('/blog/', renderBlogHub('en'));
+writeRoute('/ar/blog/', renderBlogHub('ar'));
+registerIndexable('/blog/', { enPath: '/blog/', arPath: '/ar/blog/', priority: '0.9', changefreq: 'weekly' });
+registerIndexable('/ar/blog/', { enPath: '/blog/', arPath: '/ar/blog/', priority: '0.9', changefreq: 'weekly' });
+
 for (const guide of Object.values(GUIDES)) {
-  const enPath = `/guides/${guide.slug}/`;
-  const arPath = `/ar/guides/${guide.slug}/`;
-  writeRoute(enPath, renderGuidePage(guide, 'en'));
-  writeRoute(arPath, renderGuidePage(guide, 'ar'));
-  registerIndexable(enPath, { enPath, arPath, priority: '0.85', changefreq: 'monthly' });
-  registerIndexable(arPath, { enPath, arPath, priority: '0.85', changefreq: 'monthly' });
+  const enBlog = `/blog/${guide.slug}/`;
+  const arBlog = `/ar/blog/${guide.slug}/`;
+  writeRoute(enBlog, renderArticlePage(guide, 'en', 'blog'));
+  writeRoute(arBlog, renderArticlePage(guide, 'ar', 'blog'));
+  registerIndexable(enBlog, { enPath: enBlog, arPath: arBlog, priority: '0.85', changefreq: 'monthly' });
+  registerIndexable(arBlog, { enPath: enBlog, arPath: arBlog, priority: '0.85', changefreq: 'monthly' });
+
+  // Keep original /guides/ slugs alive (canonical -> /blog/<slug>/)
+  if (guide.slug === 'us-stocks-qatar' || guide.slug === 'aaoifi-halal-stocks') {
+    writeRoute(`/guides/${guide.slug}/`, renderArticlePage(guide, 'en', 'guides'));
+    writeRoute(`/ar/guides/${guide.slug}/`, renderArticlePage(guide, 'ar', 'guides'));
+  }
 }
 
 // 3. 15 Flagship Bilingual Stock & ETF Pages (30 Crawlable Pages)
@@ -139,7 +150,7 @@ writeRoute('/delete-account/', renderDeleteAccountPage({
 }));
 registerIndexable('/delete-account/', { priority: '0.3', changefreq: 'yearly' });
 
-// 5. robots.txt (Explicitly welcoming Search & AI crawlers)
+// 5. robots.txt
 const robotsTxt = `User-agent: Googlebot
 Allow: /
 
@@ -171,7 +182,7 @@ Sitemap: ${SITE.origin}/sitemap.xml
 `;
 writeFileRel('robots.txt', robotsTxt);
 
-// 6. sitemap.xml (Reciprocal hreflang xhtml:link entries, excludes /invite/)
+// 6. sitemap.xml
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -193,7 +204,7 @@ ${sitemapEntries.map((entry) => {
 `;
 writeFileRel('sitemap.xml', sitemapXml);
 
-// 7. /llms.txt (Clean UTF-8 Markdown v2.1, <10 KB, factual map for AI search engines)
+// 7. /llms.txt (<10 KB pure Markdown v2.1)
 const llmsTxt = `# Sayal (sayal.qa)
 
 > Bilingual (English & Arabic) financial software and educational market platform built in Doha, Qatar for tracking US stocks and ETFs natively in Qatari Riyals (QAR) and GCC currencies, practicing risk-free with 100,000 QAR virtual funds, reading Sayal AI educational briefs, and reviewing AAOIFI Standard 21 Shariah screening indicators.
@@ -212,19 +223,18 @@ Sayal is financial software and an educational investing platform—not a broker
 - Sayal Pro (optional App Store / Google Play subscription): Daily AI briefs, Halal checks, and portfolio insights.
 
 ## Core Pages
-- [Home (EN)](${SITE.origin}/): Overview, live US market tape, interactive 100,000 QAR Practice Mode demo, and FAQs.
-- [Home (AR — سيال)](${SITE.origin}/ar/): Full Arabic RTL homepage for Qatar and GCC visitors.
-- [Download Hub (EN)](${SITE.origin}/download/) | [Arabic](${SITE.origin}/ar/download/): Official App Store, Google Play, and QR install links.
+- [Home (EN)](${SITE.origin}/) | [Arabic (سيال)](${SITE.origin}/ar/): Overview, live US market tape, real iOS app screens, and FAQs.
+- [Download Hub (EN)](${SITE.origin}/download/) | [Arabic](${SITE.origin}/ar/download/): Official App Store & Google Play links.
 - [US Stocks & ETFs in QAR Directory (EN)](${SITE.origin}/markets/) | [Arabic](${SITE.origin}/ar/markets/): All 15 flagship US stocks and Islamic ETFs.
-- [Help & Support (EN)](${SITE.origin}/help-support/) | [Arabic](${SITE.origin}/ar/help-support/): Direct Doha support desk and contact form.
+- [Sayal Blog (EN)](${SITE.origin}/blog/) | [Arabic](${SITE.origin}/ar/blog/): Educational articles on US markets in QAR, AAOIFI Standard 21, and Shariah ETFs.
+- [AI Support Concierge (EN)](${SITE.origin}/help-support/) | [Arabic](${SITE.origin}/ar/help-support/): Instant support assistant & direct Doha support email.
 
 ## Interactive Tools
-- [QAR & GCC Stock Calculator (EN)](${SITE.origin}/tools/qar-stock-calculator/) | [Arabic](${SITE.origin}/ar/tools/qar-stock-calculator/): Convert QAR (3.64 peg), KWD, JOD (0.709), OMR (0.3845), BHD (0.376), and USD into fractional shares plus a Payday What-If compounding simulator.
-- [US Market Hours in Qatar (EN)](${SITE.origin}/tools/us-market-hours-qatar/) | [Arabic](${SITE.origin}/ar/tools/us-market-hours-qatar/): Live DST-aware Doha (AST) & GCC countdown for NYSE and NASDAQ sessions and 2027 US holidays.
+- [QAR & GCC Stock Calculator (EN)](${SITE.origin}/tools/qar-stock-calculator/) | [Arabic](${SITE.origin}/ar/tools/qar-stock-calculator/): Synced live TradingView quote chart, QAR/KWD/JOD/OMR/BHD share calculator, and Payday What-If simulator.
+- [US Market Hours in Qatar (EN)](${SITE.origin}/tools/us-market-hours-qatar/) | [Arabic](${SITE.origin}/ar/tools/us-market-hours-qatar/): Live DST-aware Doha (AST) countdown in Days/Hours/Min/Sec and 2027 US holidays.
 
-## Educational Guides
-- [Tracking & Learning US Stocks from Qatar & GCC (EN)](${SITE.origin}/guides/us-stocks-qatar/) | [Arabic](${SITE.origin}/ar/guides/us-stocks-qatar/): Explains the 3.64 QAR/USD peg, Doha NYSE/NASDAQ trading hours, fractional shares, and AAOIFI basics.
-- [AAOIFI Standard 21 Halal Stock Screening Guide (EN)](${SITE.origin}/guides/aaoifi-halal-stocks/) | [Arabic](${SITE.origin}/ar/guides/aaoifi-halal-stocks/): Explains qualitative activity exclusions and quantitative thresholds (<30% interest-bearing debt, <30% interest deposits, <5% non-permissible income).
+## Blog Articles
+${Object.values(GUIDES).map((g) => `- [${g.en.h1}](${SITE.origin}/blog/${g.slug}/) | [Arabic](${SITE.origin}/ar/blog/${g.slug}/)`).join('\n')}
 
 ## Flagship US Stocks & Islamic ETFs in QAR (EN + AR)
 ${STOCKS.map((s) => `- [${s.ticker} — ${s.en.shortName} in QAR](${SITE.origin}/stocks/${s.slug}/) | [Arabic](${SITE.origin}/ar/stocks/${s.slug}/): ${s.exchange} · ${s.en.sector}`).join('\n')}
@@ -236,60 +246,45 @@ ${STOCKS.map((s) => `- [${s.ticker} — ${s.en.shortName} in QAR](${SITE.origin}
 `;
 writeFileRel('llms.txt', llmsTxt);
 
-// 8. .well-known Universal Links (iOS) & App Links (Android) + _headers
+// 8. .well-known & GitHub Pages .nojekyll
 const aasa = {
   applinks: {
     apps: [],
-    details: [
-      {
-        appID: 'REPLACE_WITH_APPLE_TEAM_ID.com.sayal.app',
-        paths: [
-          '/invite',
-          '/invite/*',
-          '/ar/invite',
-          '/ar/invite/*',
-          '/stocks/*',
-          '/ar/stocks/*'
-        ]
-      }
-    ]
+    details: [{
+      appID: 'REPLACE_WITH_APPLE_TEAM_ID.com.sayal.app',
+      paths: ['/invite', '/invite/*', '/ar/invite', '/ar/invite/*', '/stocks/*', '/ar/stocks/*']
+    }]
   }
 };
 writeFileRel('.well-known/apple-app-site-association', JSON.stringify(aasa, null, 2) + '\n');
 
-const assetlinks = [
-  {
-    relation: ['delegate_permission/common.handle_all_urls'],
-    target: {
-      namespace: 'android_app',
-      package_name: 'com.sayal.app',
-      sha256_cert_fingerprints: [
-        'REPLACE_WITH_PLAY_APP_SIGNING_SHA256'
-      ]
-    }
+const assetlinks = [{
+  relation: ['delegate_permission/common.handle_all_urls'],
+  target: {
+    namespace: 'android_app',
+    package_name: 'com.sayal.app',
+    sha256_cert_fingerprints: ['REPLACE_WITH_PLAY_APP_SIGNING_SHA256']
   }
-];
+}];
 writeFileRel('.well-known/assetlinks.json', JSON.stringify(assetlinks, null, 2) + '\n');
 
-const headersFile = `/.well-known/apple-app-site-association
+writeFileRel('_headers', `/.well-known/apple-app-site-association
   Content-Type: application/json
   Cache-Control: public, max-age=3600
 
 /.well-known/assetlinks.json
   Content-Type: application/json
   Cache-Control: public, max-age=3600
-`;
-writeFileRel('_headers', headersFile);
+`);
 writeFileRel('.nojekyll', '');
 
-// Clean up legacy unused root files from pre-revamp site if present
-for (const legacy of ['sayal.css', 'sayal-shared.js']) {
-  const full = path.join(ROOT, legacy);
+// Clean up unused legacy JS
+for (const obsolete of ['sayal.css', 'sayal-shared.js', 'assets/sayal-hero.js']) {
+  const full = path.join(ROOT, obsolete);
   if (fs.existsSync(full)) fs.unlinkSync(full);
 }
 
 console.log(`Built Sayal static site cleanly:`);
 console.log(`- Indexable routes in sitemap.xml: ${sitemapEntries.length}`);
-console.log(`- Non-indexed invite routes: 2 (/invite/, /ar/invite/)`);
-console.log(`- Total HTML pages generated: ${sitemapEntries.length + 2}`);
+console.log(`- Total HTML pages generated: ${sitemapEntries.length + 6} (incl. /invite/ & /guides/ aliases)`);
 console.log(`- llms.txt size: ${Buffer.byteLength(llmsTxt, 'utf8')} bytes`);

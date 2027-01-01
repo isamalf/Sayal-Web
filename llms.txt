@@ -16,19 +16,21 @@ Sayal is financial software and an educational investing platform—not a broker
 - Sayal Pro (optional App Store / Google Play subscription): Daily AI briefs, Halal checks, and portfolio insights.
 
 ## Core Pages
-- [Home (EN)](https://sayal.qa/): Overview, live US market tape, interactive 100,000 QAR Practice Mode demo, and FAQs.
-- [Home (AR — سيال)](https://sayal.qa/ar/): Full Arabic RTL homepage for Qatar and GCC visitors.
-- [Download Hub (EN)](https://sayal.qa/download/) | [Arabic](https://sayal.qa/ar/download/): Official App Store, Google Play, and QR install links.
+- [Home (EN)](https://sayal.qa/) | [Arabic (سيال)](https://sayal.qa/ar/): Overview, live US market tape, real iOS app screens, and FAQs.
+- [Download Hub (EN)](https://sayal.qa/download/) | [Arabic](https://sayal.qa/ar/download/): Official App Store & Google Play links.
 - [US Stocks & ETFs in QAR Directory (EN)](https://sayal.qa/markets/) | [Arabic](https://sayal.qa/ar/markets/): All 15 flagship US stocks and Islamic ETFs.
-- [Help & Support (EN)](https://sayal.qa/help-support/) | [Arabic](https://sayal.qa/ar/help-support/): Direct Doha support desk and contact form.
+- [Sayal Blog (EN)](https://sayal.qa/blog/) | [Arabic](https://sayal.qa/ar/blog/): Educational articles on US markets in QAR, AAOIFI Standard 21, and Shariah ETFs.
+- [AI Support Concierge (EN)](https://sayal.qa/help-support/) | [Arabic](https://sayal.qa/ar/help-support/): Instant support assistant & direct Doha support email.
 
 ## Interactive Tools
-- [QAR & GCC Stock Calculator (EN)](https://sayal.qa/tools/qar-stock-calculator/) | [Arabic](https://sayal.qa/ar/tools/qar-stock-calculator/): Convert QAR (3.64 peg), KWD, JOD (0.709), OMR (0.3845), BHD (0.376), and USD into fractional shares plus a Payday What-If compounding simulator.
-- [US Market Hours in Qatar (EN)](https://sayal.qa/tools/us-market-hours-qatar/) | [Arabic](https://sayal.qa/ar/tools/us-market-hours-qatar/): Live DST-aware Doha (AST) & GCC countdown for NYSE and NASDAQ sessions and 2027 US holidays.
+- [QAR & GCC Stock Calculator (EN)](https://sayal.qa/tools/qar-stock-calculator/) | [Arabic](https://sayal.qa/ar/tools/qar-stock-calculator/): Synced live TradingView quote chart, QAR/KWD/JOD/OMR/BHD share calculator, and Payday What-If simulator.
+- [US Market Hours in Qatar (EN)](https://sayal.qa/tools/us-market-hours-qatar/) | [Arabic](https://sayal.qa/ar/tools/us-market-hours-qatar/): Live DST-aware Doha (AST) countdown in Days/Hours/Min/Sec and 2027 US holidays.
 
-## Educational Guides
-- [Tracking & Learning US Stocks from Qatar & GCC (EN)](https://sayal.qa/guides/us-stocks-qatar/) | [Arabic](https://sayal.qa/ar/guides/us-stocks-qatar/): Explains the 3.64 QAR/USD peg, Doha NYSE/NASDAQ trading hours, fractional shares, and AAOIFI basics.
-- [AAOIFI Standard 21 Halal Stock Screening Guide (EN)](https://sayal.qa/guides/aaoifi-halal-stocks/) | [Arabic](https://sayal.qa/ar/guides/aaoifi-halal-stocks/): Explains qualitative activity exclusions and quantitative thresholds (<30% interest-bearing debt, <30% interest deposits, <5% non-permissible income).
+## Blog Articles
+- [Tracking & Learning US Stocks from Qatar and the GCC](https://sayal.qa/blog/us-stocks-qatar/) | [Arabic](https://sayal.qa/ar/blog/us-stocks-qatar/)
+- [AAOIFI Standard 21 Explained: How Halal Stock Screening Works](https://sayal.qa/blog/aaoifi-halal-stocks/) | [Arabic](https://sayal.qa/ar/blog/aaoifi-halal-stocks/)
+- [SPUS vs. HLAL: Comparing the Two Leading Shariah US ETFs in QAR](https://sayal.qa/blog/spus-vs-hlal-qatar/) | [Arabic](https://sayal.qa/ar/blog/spus-vs-hlal-qatar/)
+- [Why 100,000 QAR Practice Mode Beats Guessing with Real Money](https://sayal.qa/blog/paper-trading-qatar-guide/) | [Arabic](https://sayal.qa/ar/blog/paper-trading-qatar-guide/)
 
 ## Flagship US Stocks & Islamic ETFs in QAR (EN + AR)
 - [NVDA — NVIDIA in QAR](https://sayal.qa/stocks/nvda-qar/) | [Arabic](https://sayal.qa/ar/stocks/nvda-qar/): NASDAQ · Semiconductors & AI Infrastructure

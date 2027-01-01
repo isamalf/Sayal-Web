@@ -4,7 +4,7 @@ export const SITE = {
   brandAr: 'سيال',
   email: 'support@sayal.qa',
   ga4: 'G-SFCYG6K8Q2',
-  formspree: 'https://formspree.io/f/xvgkpbvq',
+  formspree: 'https://formspree.io/f/xwleypvo',
   appStoreUrl: 'https://apps.apple.com/us/app/sayal/id6817152924',
   googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.sayal.app',
   logoUrl: 'https://sayal.qa/LogoSayal_256px_transparent.png',
@@ -12,7 +12,7 @@ export const SITE = {
   ogAr: 'https://sayal.qa/assets/og-ar.png',
   lastMod: '2027-01-01',
   year: '2027',
-  themeColor: '#F4F1EA',
+  themeColor: '#F5F3EE',
   qarPeg: 3.64
 };
 
@@ -49,11 +49,10 @@ export const UI = {
       { label: 'Markets', href: '/markets/' },
       { label: 'Calculator', href: '/tools/qar-stock-calculator/' },
       { label: 'Market Hours', href: '/tools/us-market-hours-qatar/' },
-      { label: 'Guides', href: '/guides/us-stocks-qatar/' },
+      { label: 'Blog', href: '/blog/' },
       { label: 'Support', href: '/help-support/' }
     ],
     navCta: 'Get the App',
-    navQr: 'Scan QR',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
     skipToContent: 'Skip to main content',
@@ -63,9 +62,6 @@ export const UI = {
     storeAppleBig: 'App Store',
     storeGoogleSmall: 'Get it on',
     storeGoogleBig: 'Google Play',
-    qrModalTitle: 'Get Sayal on your phone',
-    qrModalSub: 'Scan with your iPhone or Android camera to open the Sayal download hub.',
-    qrModalClose: 'Close',
     footerTagline: 'US stocks in QAR. Practice Mode, Sayal AI briefs, AAOIFI Standard 21 screening tools, and wealth goals — built in Doha for Qatar & the GCC.',
     footerCols: [
       {
@@ -79,19 +75,19 @@ export const UI = {
         ]
       },
       {
-        heading: 'Learn',
+        heading: 'Blog & Stocks',
         links: [
-          { label: 'US Stocks from Qatar Guide', href: '/guides/us-stocks-qatar/' },
-          { label: 'AAOIFI Halal Screening Guide', href: '/guides/aaoifi-halal-stocks/' },
-          { label: 'NVIDIA (NVDA) in QAR', href: '/stocks/nvda-qar/' },
-          { label: 'Apple (AAPL) in QAR', href: '/stocks/aapl-qar/' },
-          { label: 'SPUS Halal ETF in QAR', href: '/stocks/spus-qar/' }
+          { label: 'Sayal Blog', href: '/blog/' },
+          { label: 'US Stocks from Qatar Guide', href: '/blog/us-stocks-qatar/' },
+          { label: 'AAOIFI Halal Screening', href: '/blog/aaoifi-halal-stocks/' },
+          { label: 'SPUS vs. HLAL in QAR', href: '/blog/spus-vs-hlal-qatar/' },
+          { label: 'NVIDIA (NVDA) in QAR', href: '/stocks/nvda-qar/' }
         ]
       },
       {
         heading: 'Company & Legal',
         links: [
-          { label: 'Help & Support', href: '/help-support/' },
+          { label: 'AI Support Concierge', href: '/help-support/' },
           { label: 'Privacy Policy', href: '/privacy/' },
           { label: 'Terms of Service', href: '/terms/' },
           { label: 'Delete Account', href: '/delete-account/' },
@@ -110,13 +106,12 @@ export const UI = {
     switchAria: 'Switch to English',
     nav: [
       { label: 'الأسواق', href: '/ar/markets/' },
-      { label: 'حاسبة الأسهم', href: '/ar/tools/qar-stock-calculator/' },
+      { label: 'الحاسبة', href: '/ar/tools/qar-stock-calculator/' },
       { label: 'أوقات السوق', href: '/ar/tools/us-market-hours-qatar/' },
-      { label: 'الأدلة', href: '/ar/guides/us-stocks-qatar/' },
+      { label: 'المدونة', href: '/ar/blog/' },
       { label: 'الدعم', href: '/ar/help-support/' }
     ],
     navCta: 'حمّل التطبيق',
-    navQr: 'رمز QR',
     menuOpen: 'فتح القائمة',
     menuClose: 'إغلاق القائمة',
     skipToContent: 'الانتقال إلى المحتوى الرئيسي',
@@ -126,9 +121,6 @@ export const UI = {
     storeAppleBig: 'App Store',
     storeGoogleSmall: 'احصل عليه من',
     storeGoogleBig: 'Google Play',
-    qrModalTitle: 'حمّل تطبيق سيال على جوالك',
-    qrModalSub: 'امسح الرمز بكاميرا الآيفون أو الأندرويد للانتقال مباشرة إلى صفحة التحميل.',
-    qrModalClose: 'إغلاق',
     footerTagline: 'الأسهم الأمريكية بالريال القطري. وضع التدريب، ملخصات سيال الذكية، أدوات فحص معيار أيوفي 21، وأهداف الثروة — مصمّم في الدوحة لقطر والخليج.',
     footerCols: [
       {
@@ -142,19 +134,19 @@ export const UI = {
         ]
       },
       {
-        heading: 'تعلّم',
+        heading: 'المدونة والأسهم',
         links: [
-          { label: 'دليل الأسهم الأمريكية من قطر', href: '/ar/guides/us-stocks-qatar/' },
-          { label: 'دليل فحص الأسهم الحلال (أيوفي 21)', href: '/ar/guides/aaoifi-halal-stocks/' },
-          { label: 'سهم إنفيديا (NVDA) بالريال', href: '/ar/stocks/nvda-qar/' },
-          { label: 'سهم آبل (AAPL) بالريال', href: '/ar/stocks/aapl-qar/' },
-          { label: 'صندوق SPUS الحلال بالريال', href: '/ar/stocks/spus-qar/' }
+          { label: 'مدونة سيال', href: '/ar/blog/' },
+          { label: 'دليل الأسهم الأمريكية من قطر', href: '/ar/blog/us-stocks-qatar/' },
+          { label: 'فحص معيار أيوفي 21', href: '/ar/blog/aaoifi-halal-stocks/' },
+          { label: 'مقارنة SPUS وHLAL بالريال', href: '/ar/blog/spus-vs-hlal-qatar/' },
+          { label: 'سهم إنفيديا (NVDA) بالريال', href: '/ar/stocks/nvda-qar/' }
         ]
       },
       {
         heading: 'الشركة والوثائق القانونية',
         links: [
-          { label: 'المساعدة والدعم', href: '/ar/help-support/' },
+          { label: 'مساعد الدعم الذكي', href: '/ar/help-support/' },
           { label: 'سياسة الخصوصية (EN)', href: '/privacy/' },
           { label: 'شروط الاستخدام (EN)', href: '/terms/' },
           { label: 'حذف الحساب (EN)', href: '/delete-account/' },

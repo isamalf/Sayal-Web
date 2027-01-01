@@ -5,6 +5,7 @@ export const STOCKS = [
     tvSymbol: 'NASDAQ:NVDA',
     exchange: 'NASDAQ',
     assetType: 'stock',
+    refPriceUsd: 138.50,
     en: {
       name: 'NVIDIA Corporation',
       shortName: 'NVIDIA',
@@ -58,6 +59,7 @@ export const STOCKS = [
     tvSymbol: 'NASDAQ:AAPL',
     exchange: 'NASDAQ',
     assetType: 'stock',
+    refPriceUsd: 248.20,
     en: {
       name: 'Apple Inc.',
       shortName: 'Apple',
@@ -111,6 +113,7 @@ export const STOCKS = [
     tvSymbol: 'NASDAQ:MSFT',
     exchange: 'NASDAQ',
     assetType: 'stock',
+    refPriceUsd: 432.60,
     en: {
       name: 'Microsoft Corporation',
       shortName: 'Microsoft',
@@ -164,6 +167,7 @@ export const STOCKS = [
     tvSymbol: 'NASDAQ:TSLA',
     exchange: 'NASDAQ',
     assetType: 'stock',
+    refPriceUsd: 398.40,
     en: {
       name: 'Tesla, Inc.',
       shortName: 'Tesla',
@@ -217,6 +221,7 @@ export const STOCKS = [
     tvSymbol: 'NASDAQ:AMZN',
     exchange: 'NASDAQ',
     assetType: 'stock',
+    refPriceUsd: 224.80,
     en: {
       name: 'Amazon.com, Inc.',
       shortName: 'Amazon',
@@ -270,6 +275,7 @@ export const STOCKS = [
     tvSymbol: 'NASDAQ:GOOGL',
     exchange: 'NASDAQ',
     assetType: 'stock',
+    refPriceUsd: 192.40,
     en: {
       name: 'Alphabet Inc. (Class A)',
       shortName: 'Alphabet (Google)',
@@ -323,6 +329,7 @@ export const STOCKS = [
     tvSymbol: 'NASDAQ:META',
     exchange: 'NASDAQ',
     assetType: 'stock',
+    refPriceUsd: 608.50,
     en: {
       name: 'Meta Platforms, Inc.',
       shortName: 'Meta',
@@ -376,6 +383,7 @@ export const STOCKS = [
     tvSymbol: 'AMEX:SPUS',
     exchange: 'NYSE Arca',
     assetType: 'etf',
+    refPriceUsd: 43.20,
     en: {
       name: 'SP Funds S&P 500 Sharia Industry Exclusions ETF',
       shortName: 'SPUS Halal ETF',
@@ -429,6 +437,7 @@ export const STOCKS = [
     tvSymbol: 'NASDAQ:HLAL',
     exchange: 'NASDAQ',
     assetType: 'etf',
+    refPriceUsd: 52.80,
     en: {
       name: 'Wahed FTSE USA Shariah ETF',
       shortName: 'HLAL Halal ETF',
@@ -482,6 +491,7 @@ export const STOCKS = [
     tvSymbol: 'AMEX:VOO',
     exchange: 'NYSE Arca',
     assetType: 'etf',
+    refPriceUsd: 548.90,
     en: {
       name: 'Vanguard S&P 500 ETF',
       shortName: 'Vanguard S&P 500 (VOO)',
@@ -535,6 +545,7 @@ export const STOCKS = [
     tvSymbol: 'NASDAQ:QQQ',
     exchange: 'NASDAQ',
     assetType: 'etf',
+    refPriceUsd: 522.40,
     en: {
       name: 'Invesco QQQ Trust (Nasdaq-100 ETF)',
       shortName: 'Invesco QQQ',
@@ -588,6 +599,7 @@ export const STOCKS = [
     tvSymbol: 'NASDAQ:AMD',
     exchange: 'NASDAQ',
     assetType: 'stock',
+    refPriceUsd: 126.40,
     en: {
       name: 'Advanced Micro Devices, Inc.',
       shortName: 'AMD',
@@ -641,6 +653,7 @@ export const STOCKS = [
     tvSymbol: 'NASDAQ:AVGO',
     exchange: 'NASDAQ',
     assetType: 'stock',
+    refPriceUsd: 234.70,
     en: {
       name: 'Broadcom Inc.',
       shortName: 'Broadcom',
@@ -694,6 +707,7 @@ export const STOCKS = [
     tvSymbol: 'NASDAQ:PLTR',
     exchange: 'NASDAQ',
     assetType: 'stock',
+    refPriceUsd: 78.60,
     en: {
       name: 'Palantir Technologies Inc.',
       shortName: 'Palantir',
@@ -747,6 +761,7 @@ export const STOCKS = [
     tvSymbol: 'NASDAQ:NFLX',
     exchange: 'NASDAQ',
     assetType: 'stock',
+    refPriceUsd: 902.50,
     en: {
       name: 'Netflix, Inc.',
       shortName: 'Netflix',

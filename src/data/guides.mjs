@@ -1,6 +1,11 @@
 export const GUIDES = {
   'us-stocks-qatar': {
     slug: 'us-stocks-qatar',
+    category: 'qatar-gcc',
+    categoryLabelEn: 'Qatar & GCC',
+    categoryLabelAr: 'قطر والخليج',
+    readTimeEn: '6 min read',
+    readTimeAr: '6 دقائق قراءة',
     datePublished: '2026-12-01',
     dateModified: '2027-01-01',
     en: {
@@ -120,6 +125,11 @@ export const GUIDES = {
   },
   'aaoifi-halal-stocks': {
     slug: 'aaoifi-halal-stocks',
+    category: 'halal',
+    categoryLabelEn: 'Halal Investing',
+    categoryLabelAr: 'الاستثمار الحلال',
+    readTimeEn: '5 min read',
+    readTimeAr: '5 دقائق قراءة',
     datePublished: '2026-12-01',
     dateModified: '2027-01-01',
     en: {
@@ -248,6 +258,178 @@ export const GUIDES = {
           q: 'هل يُصدر تطبيق سيال فتاوى شرعية؟',
           a: 'لا. يوفّر سيال مؤشرات فحص تعليمية آلية مستندة إلى ضوابط معيار أيوفي 21، ويُشجّع المستخدمون دائماً على التحقق مع مختص شرعي موثوق.'
         }
+      ]
+    }
+  },
+  'spus-vs-hlal-qatar': {
+    slug: 'spus-vs-hlal-qatar',
+    category: 'halal',
+    categoryLabelEn: 'Halal Investing',
+    categoryLabelAr: 'الاستثمار الحلال',
+    readTimeEn: '5 min read',
+    readTimeAr: '5 دقائق قراءة',
+    datePublished: '2026-12-20',
+    dateModified: '2027-01-01',
+    en: {
+      metaTitle: 'SPUS vs. HLAL in QAR: Comparing the Top Two Shariah US ETFs | Sayal Blog',
+      metaDesc: 'Side-by-side educational comparison of SPUS and HLAL for Qatar & GCC learners: index methodology (S&P vs. FTSE), sector tilt, QAR ticket cost, and diversification.',
+      eyebrow: 'Halal Investing · ETF Comparison',
+      h1: 'SPUS vs. HLAL: Comparing the Two Leading Shariah US ETFs in QAR',
+      lead: 'When Gulf investors look for diversified, Shariah-screened exposure to the US stock market, two US-listed ETFs stand at the top of every shortlist: SPUS and HLAL. Here is how their index rules and holdings differ.',
+      toc: [
+        { id: 'overview', label: '1. Quick Side-by-Side Overview' },
+        { id: 'methodology', label: '2. S&P Market-Cap vs. FTSE Total-Assets Screening' },
+        { id: 'sector-weights', label: '3. Tech Weighting & Diversification' },
+        { id: 'qar-cost', label: '4. Tracking Both in QAR with Practice Mode' }
+      ],
+      bodyHtml: `
+<div class="notice"><strong>Educational Comparison:</strong> This article compares published index methodologies for educational purposes only and is not a recommendation to buy or sell either ETF.</div>
+
+<h2 id="overview">1. Quick Side-by-Side Overview</h2>
+<p>Both <a href="/stocks/spus-qar/">SPUS</a> (SP Funds S&amp;P 500 Sharia Industry Exclusions ETF) and <a href="/stocks/hlal-qar/">HLAL</a> (Wahed FTSE USA Shariah ETF) give single-ticker access to roughly 200+ Shariah-screened US equities while excluding conventional banking, interest-based insurance, alcohol, tobacco, gambling, and non-permissible entertainment.</p>
+<ul>
+  <li><strong>SPUS Index:</strong> S&amp;P 500 Shariah Industry Exclusions Index (NYSE Arca)</li>
+  <li><strong>HLAL Index:</strong> FTSE USA Shariah Index (NASDAQ)</li>
+</ul>
+
+<h2 id="methodology">2. Market Cap vs. Total Assets Screening Denominators</h2>
+<p>The clearest structural difference lies in how each index provider measures balance-sheet debt and cash ratios:</p>
+<ul>
+  <li><strong>SPUS (S&amp;P Shariah / AAOIFI-aligned style):</strong> Uses trailing <strong>market capitalization</strong> as the denominator for interest-bearing debt and cash limits. High-valuation tech companies with strong market caps often pass comfortably.</li>
+  <li><strong>HLAL (FTSE Russell Shariah):</strong> Uses <strong>total assets</strong> as the financial-ratio denominator, which can produce a slightly different mix of energy, industrial, and mid-cap holdings alongside mega-cap tech.</li>
+</ul>
+
+<h2 id="sector-weights">3. Sector Tilt &amp; Volatility</h2>
+<p>Because conventional banks and insurers are excluded from both funds, technology and healthcare carry heavier weights than in the unscreened <a href="/stocks/voo-qar/">S&amp;P 500 (VOO)</a>. That means both ETFs can outperform during strong US technology cycles while experiencing sharper pullbacks when growth multiples compress.</p>
+
+<h2 id="qar-cost">4. Comparing SPUS &amp; HLAL in Qatari Riyals</h2>
+<p>Because both trade around \$40–\$60 USD per full share (roughly 155–220 QAR at the official 3.64 QAR peg), single shares are far more accessible than broad S&amp;P 500 ETFs trading above 1,800 QAR. Open our <a href="/tools/qar-stock-calculator/">QAR Stock Calculator</a> or add both to a simulated basket inside Sayal’s 100,000 QAR Practice Mode to observe their live movement side by side.</p>
+`,
+      faqs: [
+        { q: 'Which ETF is better: SPUS or HLAL?', a: 'Neither is universally "better"—they track different Shariah index methodologies (S&P vs. FTSE), resulting in slightly different holdings, sector weights, and fee structures. Learners compare both against their personal goals and Shariah preferences.' },
+        { q: 'Can I view live SPUS and HLAL prices in QAR on Sayal?', a: 'Yes. Dedicated live TradingView chart and QAR calculator pages exist for both SPUS and HLAL on sayal.qa and natively in QAR inside the Sayal mobile app.' }
+      ]
+    },
+    ar: {
+      metaTitle: 'مقارنة SPUS وHLAL بالريال القطري: أشهر صندوقين أمريكيين حلال | مدونة سيال',
+      metaDesc: 'مقارنة تعليمية واضحة بين صندوقي SPUS وHLAL لمستثمري قطر والخليج: منهجية المؤشر (S&P مقابل FTSE)، وتوزيع القطاعات، وسعر الوحدة بالريال القطري.',
+      eyebrow: 'الاستثمار الحلال · مقارنة الصناديق',
+      h1: 'SPUS مقابل HLAL: مقارنة أشهر صندوقين أمريكيين متوافقين مع الشريعة بالريال',
+      lead: 'عندما يبحث المهتمون في قطر والخليج عن تنويع شرعي في السوق الأمريكي عبر رمز واحد، يتصدّر صندوقان القائمة دائماً: SPUS وHLAL. إليك أبرز الفروق المنهجية بينهما.',
+      toc: [
+        { id: 'overview', label: '1. نظرة سريعة على الصندوقين' },
+        { id: 'methodology', label: '2. الفرق بين منهجية S&P ومنهجية FTSE' },
+        { id: 'sector-weights', label: '3. تركّز التكنولوجيا وتوزيع القطاعات' },
+        { id: 'qar-cost', label: '4. متابعة الصندوقين بالريال القطري' }
+      ],
+      bodyHtml: `
+<div class="notice"><strong>مقارنة تعليمية:</strong> يستعرض هذا المقال الفروق المنشورة بين منهجيتي المؤشرين لأغراض التثقيف فقط ولا يُعد توصية استثمارية.</div>
+
+<h2 id="overview">1. نظرة سريعة على الصندوقين</h2>
+<p>يتيح كل من <a href="/ar/stocks/spus-qar/">صندوق SPUS</a> و<a href="/ar/stocks/hlal-qar/">صندوق HLAL</a> تعرّضاً متنوعاً لأكثر من 200 شركة أمريكية مفحوصة شرعياً مع استبعاد البنوك التقليدية والتأمين الربوي والكحول والتبغ والمقامرة.</p>
+<ul>
+  <li><strong>مؤشر SPUS:</strong> مؤشر S&amp;P 500 الشرعي (مدرج في NYSE Arca)</li>
+  <li><strong>مؤشر HLAL:</strong> مؤشر FTSE USA الشرعي (مدرج في ناسداك)</li>
+</ul>
+
+<h2 id="methodology">2. القيمة السوقية مقابل إجمالي الأصول في النسب المالية</h2>
+<p>يكمن الفارق الأبرز في المقام المستخدم لحساب نسب الديون والسيولة الربوية:</p>
+<ul>
+  <li><strong>صندوق SPUS:</strong> يعتمد <strong>القيمة السوقية</strong> كمقام لحساب نسب الديون والنقدية، وهو ما ينسجم مع نهج معيار أيوفي 21.</li>
+  <li><strong>صندوق HLAL:</strong> يعتمد <strong>إجمالي الأصول</strong> في منهجية فوتسي الشرعية، ما ينتج عنه اختلافات طفيفة في بعض الأسهم وأوزان قطاعات الطاقة والصناعة.</li>
+</ul>
+
+<h2 id="sector-weights">3. أوزان التكنولوجيا والتذبذب</h2>
+<p>بسبب استبعاد القطاع المالي التقليدي من الصندوقين، يرتفع وزن قطاعي التكنولوجيا والرعاية الصحية مقارنة بصندوق <a href="/ar/stocks/voo-qar/">VOO</a> غير المفحوص؛ وهو ما يعزز العوائد عادة في موجات صعود التكنولوجيا ويقابل ذلك تقلب أعلى في فترات التصحيح.</p>
+
+<h2 id="qar-cost">4. مقارنة التكلفة بالريال القطري</h2>
+<p>يتداول كلا الصندوقين عادة بين 155 و220 ريالاً قطرياً للوحدة الكاملة (عند سعر 3.64 ر.ق)، ما يجعلهما أسهل متابعة للمبتدئين. يمكنك اختبار مقارنة الصندوقين معاً في <a href="/ar/tools/qar-stock-calculator/">حاسبة الأسهم بالريال</a> أو داخل محفظة التدريب 100,000 ر.ق في تطبيق سيال.</p>
+`,
+      faqs: [
+        { q: 'أيهما أفضل: صندوق SPUS أم صندوق HLAL؟', a: 'لا يوجد خيار أفضل للجميع؛ يختلف الصندوقان في منهجية المؤشر وتوزيع الأوزان والرسوم، ويقارن كل متابع بينهما وفق أهدافه وضوابطه الشرعية.' },
+        { q: 'هل يمكن متابعة SPUS وHLAL بالريال القطري في سيال؟', a: 'نعم، تتوفر صفحات حية وحاسبات بالريال لكل من SPUS وHLAL على الموقع وداخل تطبيق سيال.' }
+      ]
+    }
+  },
+  'paper-trading-qatar-guide': {
+    slug: 'paper-trading-qatar-guide',
+    category: 'basics',
+    categoryLabelEn: 'Practice & Basics',
+    categoryLabelAr: 'التدريب والأساسيات',
+    readTimeEn: '4 min read',
+    readTimeAr: '4 دقائق قراءة',
+    datePublished: '2026-12-28',
+    dateModified: '2027-01-01',
+    en: {
+      metaTitle: 'Why Starting with 100,000 QAR Practice Mode Beats Guessing | Sayal Blog',
+      metaDesc: 'Learn how simulated US stock practice with 100,000 QAR virtual cash builds real emotional discipline, position sizing habits, and earnings awareness before risking real capital.',
+      eyebrow: 'Practice & Basics',
+      h1: 'Why 100,000 QAR Practice Mode Beats Guessing with Real Money',
+      lead: 'Most first-time US market mistakes happen in the first 90 days—not because of bad math, but because of unfamiliar volatility, earnings-day gaps, and oversized single-stock bets. Simulated practice solves that for free.',
+      toc: [
+        { id: 'mistakes', label: '1. Three Costly Beginner Habits' },
+        { id: 'how-to-practice', label: '2. How to Treat 100,000 QAR Practice Seriously' },
+        { id: 'checklist', label: '3. A 30-Day Learning Routine in Sayal' }
+      ],
+      bodyHtml: `
+<div class="notice"><strong>Reminder:</strong> Practice Mode uses 100,000 QAR in virtual funds with no cash value and no real-money risk. Simulated performance does not predict real-world results.</div>
+
+<h2 id="mistakes">1. Three Costly Habits Simulated Practice Exposes Early</h2>
+<ul>
+  <li><strong>Chasing green days:</strong> Buying a volatile stock like <a href="/stocks/tsla-qar/">TSLA</a> or <a href="/stocks/nvda-qar/">NVDA</a> after a sudden spike without checking upcoming earnings dates.</li>
+  <li><strong>Zero diversification:</strong> Putting 80% of capital into one ticker instead of comparing single stocks against diversified ETFs like <a href="/stocks/spus-qar/">SPUS</a> or <a href="/stocks/qqq-qar/">QQQ</a>.</li>
+  <li><strong>Ignoring Doha market hours:</strong> Placing orders blindly during closed hours without understanding pre-market liquidity gaps.</li>
+</ul>
+
+<h2 id="how-to-practice">2. Treat Virtual QAR Like Real Savings</h2>
+<p>The secret to getting real skill out of paper trading is realistic sizing. Instead of deploying all 100,000 QAR on day one, practice allocating the exact monthly amount you would realistically save—say 1,000 QAR or 2,500 QAR—and track how your emotions react when the screen turns red for two weeks straight.</p>
+
+<h2 id="checklist">3. A Simple 30-Day Routine Inside Sayal</h2>
+<ol>
+  <li>Build a watchlist of 5 US companies or ETFs you understand in everyday life.</li>
+  <li>Use your <strong>3 free monthly Sayal AI Briefs</strong> and <strong>3 free AAOIFI Halal checks</strong> to understand each company’s business drivers and screening benchmarks.</li>
+  <li>Set a clear QAR wealth goal and review portfolio concentration once a week—not every five minutes.</li>
+</ol>
+`,
+      faqs: [
+        { q: 'Can I withdraw profits made in Practice Mode?', a: 'No. Practice Mode uses 100,000 QAR in purely virtual funds designed for risk-free market education; virtual balances have no cash value.' },
+        { q: 'Does Practice Mode use live US stock prices?', a: 'Yes, simulated positions track real US market price movements displayed natively in Qatari Riyals (QAR) or USD.' }
+      ]
+    },
+    ar: {
+      metaTitle: 'لماذا يتفوق وضع التدريب 100,000 ر.ق على البدء العشوائي بأموال حقيقية؟ | مدونة سيال',
+      metaDesc: 'اكتشف كيف يبني التدريب الافتراضي برصيد 100,000 ريال قطري انضباطاً حقيقياً في إدارة المخاطر وتوزيع المحفظة قبل المخاطرة بريال واحد.',
+      eyebrow: 'التدريب والأساسيات',
+      h1: 'لماذا يتفوق وضع التدريب 100,000 ر.ق على التخمين بأموال حقيقية؟',
+      lead: 'تحدث معظم أخطاء المبتدئين في السوق الأمريكي خلال أول 90 يوماً — ليس بسبب صعوبة الأرقام، بل بسبب تقلبات أيام الأرباح والتركيز المفرط في سهم واحد. التدريب الافتراضي يكشف هذه العادات مجاناً.',
+      toc: [
+        { id: 'mistakes', label: '1. ثلاث عادات مكلفة يكشفها التدريب مبكراً' },
+        { id: 'how-to-practice', label: '2. كيف تتعامل مع 100,000 ر.ق بواقعية' },
+        { id: 'checklist', label: '3. خطة تعلّم بسيطة لمدّة 30 يوماً في سيال' }
+      ],
+      bodyHtml: `
+<div class="notice"><strong>تذكير:</strong> يستخدم وضع التدريب رصيداً افتراضياً بقيمة 100,000 ر.ق بدون قيمة نقدية وبدون مخاطرة مالية، والنتائج الافتراضية لا تضمن نتائج حقيقية مستقبلاً.</div>
+
+<h2 id="mistakes">1. ثلاث عادات مكلفة يكشفها التدريب مبكراً</h2>
+<ul>
+  <li><strong>ملاحقة الارتفاعات المفاجئة:</strong> الدخول في أسهم عالية التذبذب مثل <a href="/ar/stocks/tsla-qar/">TSLA</a> أو <a href="/ar/stocks/nvda-qar/">NVDA</a> دون مراجعة مواعيد إعلان الأرباح.</li>
+  <li><strong>غياب التنويع:</strong> وضع معظم الرصيد في شركة واحدة بدلاً من مقارنة الأسهم الفردية مع صناديق متنوعة مثل <a href="/ar/stocks/spus-qar/">SPUS</a> أو <a href="/ar/stocks/qqq-qar/">QQQ</a>.</li>
+  <li><strong>تجاهل أوقات الجلسات:</strong> متابعة السوق دون معرفة الفارق بين الجلسة الرسمية وجلسات ما قبل وبعد السوق بتوقيت الدوحة.</li>
+</ul>
+
+<h2 id="how-to-practice">2. تعامل مع الرصيد الافتراضي كمدخرات حقيقية</h2>
+<p>للاستفادة القصوى من وضع التدريب، لا توزّع كامل الـ 100,000 ر.ق في يوم واحد. جرّب تخصيص المبلغ الشهري الواقعي الذي تخطط لادخاره (مثل 1,000 أو 2,500 ر.ق) وراقب قراراتك بهدوء عندما يتراجع السوق لأسبوعين متتاليين.</p>
+
+<h2 id="checklist">3. روتين تعلّم لمدة 30 يوماً داخل تطبيق سيال</h2>
+<ol>
+  <li>أنشئ قائمة متابعة تضم 5 شركات أو صناديق أمريكية تفهم نموذج عملها اليومي.</li>
+  <li>استفد من <strong>3 ملخصات ذكية مجانية شهرياً</strong> و<strong>3 فحوصات أيوفي حلال مجانية</strong> لفهم محرّكات كل شركة.</li>
+  <li>حدّد هدفاً ادخارياً بالريال وراجع توازن محفظتك مرة أسبوعياً بدلاً من متابعة السعر كل دقيقة.</li>
+</ol>
+`,
+      faqs: [
+        { q: 'هل يمكن سحب الأرباح المحققة في وضع التدريب؟', a: 'لا، يستخدم وضع التدريب 100,000 ر.ق افتراضية للتعلّم فقط دون أي قيمة نقدية قابلة للسحب.' },
+        { q: 'هل يعكس وضع التدريب أسعار السوق الأمريكي الحقيقية؟', a: 'نعم، تتحرك المراكز التدريبية وفق أسعار السوق الأمريكي الحية مع عرضها بالريال القطري أو الدولار.' }
       ]
     }
   }

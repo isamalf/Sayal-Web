@@ -1,4 +1,4 @@
-/* Sayal Interactive Tools: QAR/GCC Calculator, Payday What-If (LWC v5), Doha Market Hours Countdown, Markets Filter, Stock Chart TF & Invite Page */
+/* Sayal Interactive Tools: Pre-Populated QAR/GCC Calculator + Live Chart Sync, Payday Simulator (LWC v5), Days/Hours/Min/Sec Market Hours, Markets Filter, Blog Filter & Invite Parser */
 (function () {
   'use strict';
 
@@ -14,7 +14,7 @@
   };
 
   /* --------------------------------------------------------------------------
-     1. Daily Cached FX Fetch (24h TTL) for Floating Currencies (KWD)
+     1. Daily Cached FX Fetch (24h TTL) for Floating KWD
      -------------------------------------------------------------------------- */
   var FX_CACHE_KEY = 'sayal_fx_usd_v1';
   function hydrateFloatingRates(onUpdate) {
@@ -32,9 +32,7 @@
       .then(function (data) {
         if (data && data.rates && data.rates.KWD) {
           CURRENCIES.KWD.rate = Number(data.rates.KWD);
-          try {
-            localStorage.setItem(FX_CACHE_KEY, JSON.stringify({ ts: Date.now(), KWD: CURRENCIES.KWD.rate }));
-          } catch (e) {}
+          try { localStorage.setItem(FX_CACHE_KEY, JSON.stringify({ ts: Date.now(), KWD: CURRENCIES.KWD.rate })); } catch (e) {}
           if (onUpdate) onUpdate();
         }
       })
@@ -52,7 +50,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     2. Interactive QAR & GCC Stock Calculator + Payday What-If (Lightweight Charts v5)
+     2. Interactive QAR & GCC Calculator (Pre-Populated + Live Chart Sync)
      -------------------------------------------------------------------------- */
   function initCalculators() {
     var widgets = document.querySelectorAll('[data-qar-calculator]');
@@ -62,16 +60,16 @@
 
     widgets.forEach(function (root) {
       var ccy = 'QAR';
-      var mode = 'instant';
       var returnRate = 0.08;
       var lwcChart = null;
       var lwcSeries = null;
 
+      var tickerSelect = root.querySelector('[data-calc-ticker]');
       var amountInput = root.querySelector('[data-calc-amount]');
       var priceInput = root.querySelector('[data-calc-price]');
       var usdOut = root.querySelector('[data-calc-usd]');
       var sharesOut = root.querySelector('[data-calc-shares]');
-      var shareQarOut = root.querySelector('[data-calc-share-local]');
+      var shareLocalOut = root.querySelector('[data-calc-share-local]');
       var rateNote = root.querySelector('[data-calc-rate-note]');
 
       var monthlyRange = root.querySelector('[data-payday-monthly]');
@@ -81,6 +79,11 @@
       var totalContribOut = root.querySelector('[data-payday-contrib]');
       var projectedOut = root.querySelector('[data-payday-projected]');
       var chartEl = root.querySelector('[data-payday-chart]');
+
+      // Optional standalone live breakdown table & synced TradingView mini chart
+      var liveTvChart = document.querySelector('tv-mini-chart[data-calc-live-tv]');
+      var liveTvLabel = document.getElementById('calc-live-tv-label');
+      var breakdownBody = document.getElementById('calc-breakdown-body');
 
       function fmt(n, dec) {
         return n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -93,14 +96,20 @@
         var usd = amt / cfg.rate;
 
         if (usdOut) usdOut.textContent = '$' + fmt(usd, 2);
-        if (sharesOut) {
-          sharesOut.textContent = shareUsd > 0 ? (usd / shareUsd).toFixed(4) : '—';
-        }
-        if (shareQarOut) {
-          shareQarOut.textContent = shareUsd > 0 ? fmt(shareUsd * cfg.rate, cfg.dec) + ' ' + cfg.label : '—';
-        }
+        if (sharesOut) sharesOut.textContent = shareUsd > 0 ? (usd / shareUsd).toFixed(4) : '—';
+        if (shareLocalOut) shareLocalOut.textContent = shareUsd > 0 ? fmt(shareUsd * cfg.rate, cfg.dec) + ' ' + cfg.label : '—';
         if (rateNote) {
           rateNote.textContent = cfg.note + (ccy === 'KWD' ? ' (1 USD ≈ ' + cfg.rate.toFixed(4) + ' KWD)' : '');
+        }
+
+        if (breakdownBody && shareUsd > 0) {
+          var tiers = [1, 5, 10, 25];
+          breakdownBody.innerHTML = tiers.map(function (qty) {
+            var totalUsd = qty * shareUsd;
+            var totalLocal = totalUsd * cfg.rate;
+            var unitWord = IS_AR ? (qty === 1 ? 'سهم واحد' : qty + ' أسهم') : (qty === 1 ? '1 share' : qty + ' shares');
+            return '<tr><td><strong>' + unitWord + '</strong></td><td class="tabular">$' + fmt(totalUsd, 2) + '</td><td class="tabular"><strong>' + fmt(totalLocal, cfg.dec) + ' ' + cfg.label + '</strong></td></tr>';
+          }).join('');
         }
       }
 
@@ -110,16 +119,13 @@
           width: chartEl.clientWidth || 320,
           height: 190,
           layout: {
-            background: { type: 'solid', color: '#141916' },
-            textColor: '#9CA3AF',
+            background: { type: 'solid', color: '#111613' },
+            textColor: '#94A099',
             fontFamily: 'Plus Jakarta Sans, sans-serif',
             fontSize: 10,
             attributionLogo: true
           },
-          grid: {
-            vertLines: { visible: false },
-            horzLines: { color: 'rgba(255,255,255,0.06)' }
-          },
+          grid: { vertLines: { visible: false }, horzLines: { color: 'rgba(255,255,255,0.06)' } },
           rightPriceScale: { borderVisible: false },
           timeScale: { borderVisible: false, fixLeftEdge: true, fixRightEdge: true },
           handleScroll: false,
@@ -151,14 +157,10 @@
 
         var rMonthly = returnRate / 12;
         var balance = 0;
-        var pts = [];
-        var startYear = 2027;
-        pts.push({ time: startYear + '-01-01', value: 0 });
+        var pts = [{ time: '2027-01-01', value: 0 }];
         for (var y = 1; y <= years; y++) {
-          for (var m = 0; m < 12; m++) {
-            balance = (balance + monthly) * (1 + rMonthly);
-          }
-          pts.push({ time: (startYear + y) + '-01-01', value: Math.round(balance) });
+          for (var m = 0; m < 12; m++) balance = (balance + monthly) * (1 + rMonthly);
+          pts.push({ time: (2027 + y) + '-01-01', value: Math.round(balance) });
         }
 
         var contributed = monthly * 12 * years;
@@ -172,59 +174,50 @@
         }
       }
 
-      function recomputeAll() {
-        computeInstant();
-        computePayday();
-      }
+      function recomputeAll() { computeInstant(); computePayday(); }
       refreshCallbacks.push(recomputeAll);
 
-      // Mode tabs
+      // Ticker selector (standalone calculator) -> syncs USD ref price AND live TradingView chart
+      if (tickerSelect) {
+        tickerSelect.addEventListener('change', function () {
+          var opt = tickerSelect.options[tickerSelect.selectedIndex];
+          if (!opt) return;
+          var refPrice = opt.getAttribute('data-ref-price');
+          var tvSym = opt.getAttribute('data-tv-symbol');
+          if (refPrice && priceInput) priceInput.value = refPrice;
+          if (liveTvChart && tvSym) liveTvChart.setAttribute('symbol', tvSym);
+          if (liveTvLabel) liveTvLabel.textContent = opt.textContent;
+          computeInstant();
+        });
+      }
+
       root.querySelectorAll('[data-calc-mode]').forEach(function (tab) {
         tab.addEventListener('click', function () {
-          mode = tab.getAttribute('data-calc-mode');
-          root.querySelectorAll('[data-calc-mode]').forEach(function (t) {
-            t.classList.toggle('active', t === tab);
-          });
-          root.querySelectorAll('[data-calc-panel]').forEach(function (p) {
-            p.classList.toggle('hidden', p.getAttribute('data-calc-panel') !== mode);
-          });
-          if (mode === 'payday') {
-            setTimeout(function () {
-              ensurePaydayChart();
-              computePayday();
-            }, 30);
-          }
+          var mode = tab.getAttribute('data-calc-mode');
+          root.querySelectorAll('[data-calc-mode]').forEach(function (t) { t.classList.toggle('active', t === tab); });
+          root.querySelectorAll('[data-calc-panel]').forEach(function (p) { p.classList.toggle('hidden', p.getAttribute('data-calc-panel') !== mode); });
+          if (mode === 'payday') setTimeout(function () { ensurePaydayChart(); computePayday(); }, 30);
         });
       });
 
-      // Currency buttons
       root.querySelectorAll('[data-calc-ccy]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           ccy = btn.getAttribute('data-calc-ccy');
-          root.querySelectorAll('[data-calc-ccy]').forEach(function (b) {
-            b.classList.toggle('active', b === btn);
-          });
+          root.querySelectorAll('[data-calc-ccy]').forEach(function (b) { b.classList.toggle('active', b === btn); });
           recomputeAll();
         });
       });
 
-      // Quick amount chips
       root.querySelectorAll('[data-quick-amt]').forEach(function (chip) {
         chip.addEventListener('click', function () {
-          if (amountInput) {
-            amountInput.value = chip.getAttribute('data-quick-amt');
-            computeInstant();
-          }
+          if (amountInput) { amountInput.value = chip.getAttribute('data-quick-amt'); computeInstant(); }
         });
       });
 
-      // Return scenario buttons
       root.querySelectorAll('[data-return-rate]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           returnRate = Number(btn.getAttribute('data-return-rate'));
-          root.querySelectorAll('[data-return-rate]').forEach(function (b) {
-            b.classList.toggle('active', b === btn);
-          });
+          root.querySelectorAll('[data-return-rate]').forEach(function (b) { b.classList.toggle('active', b === btn); });
           computePayday();
         });
       });
@@ -237,19 +230,21 @@
       recomputeAll();
     });
 
-    hydrateFloatingRates(function () {
-      refreshCallbacks.forEach(function (fn) { fn(); });
-    });
+    hydrateFloatingRates(function () { refreshCallbacks.forEach(function (fn) { fn(); }); });
   }
 
   /* --------------------------------------------------------------------------
-     3. Live Doha US Market Hours Countdown Tool
+     3. Live Doha US Market Hours Countdown (Human-Readable Days · Hours · Min · Sec)
      -------------------------------------------------------------------------- */
   function initMarketHoursTool() {
     var root = document.getElementById('market-hours-app');
     if (!root || !window.SayalMarketTime) return;
 
-    var countdownEl = document.getElementById('mh-countdown');
+    var daysTile = document.getElementById('cd-days-tile');
+    var daysNum = document.getElementById('cd-days');
+    var hoursNum = document.getElementById('cd-hours');
+    var minsNum = document.getElementById('cd-mins');
+    var secsNum = document.getElementById('cd-secs');
     var nextLabelEl = document.getElementById('mh-next-label');
     var dohaClockEl = document.getElementById('mh-doha-clock');
     var nyClockEl = document.getElementById('mh-ny-clock');
@@ -276,8 +271,6 @@
           seconds: Math.max(0, closeSec - secOfDay)
         };
       }
-
-      // If weekday before 9:30 AM and not holiday -> today's open
       if (!st.isWeekend && !st.isHoliday && secOfDay < openSec) {
         return {
           label: IS_AR ? 'الوقت المتبقي لافتتاح السوق الأمريكي اليوم' : 'Time until US regular market open',
@@ -285,12 +278,10 @@
         };
       }
 
-      // Otherwise find next valid trading day (up to 7 days ahead)
-      var probe = new Date(now.getTime());
       var remainingToday = 86400 - secOfDay;
       var extraDays = 0;
       for (var d = 1; d <= 7; d++) {
-        probe = new Date(now.getTime() + d * 86400000);
+        var probe = new Date(now.getTime() + d * 86400000);
         var pNy = window.SayalMarketTime.getNyParts(probe);
         if (pNy.weekday !== 'Sat' && pNy.weekday !== 'Sun' && !window.SayalMarketTime.US_HOLIDAYS[pNy.isoDate]) {
           extraDays = d - 1;
@@ -307,13 +298,19 @@
       var now = new Date();
       var st = window.SayalMarketTime.getMarketState(now);
       var ev = computeSecondsToNextEvent(now);
+      var total = Math.max(0, Math.floor(ev.seconds));
 
-      var hrs = Math.floor(ev.seconds / 3600);
-      var mins = Math.floor((ev.seconds % 3600) / 60);
-      var secs = Math.floor(ev.seconds % 60);
+      var days = Math.floor(total / 86400);
+      var hrs = Math.floor((total % 86400) / 3600);
+      var mins = Math.floor((total % 3600) / 60);
+      var secs = total % 60;
       var pad = function (n) { return String(n).padStart(2, '0'); };
 
-      if (countdownEl) countdownEl.textContent = pad(hrs) + ':' + pad(mins) + ':' + pad(secs);
+      if (daysTile) daysTile.classList.toggle('hidden', days === 0);
+      if (daysNum) daysNum.textContent = String(days);
+      if (hoursNum) hoursNum.textContent = pad(hrs);
+      if (minsNum) minsNum.textContent = pad(mins);
+      if (secsNum) secsNum.textContent = pad(secs);
       if (nextLabelEl) nextLabelEl.textContent = ev.label;
       if (dohaClockEl) dohaClockEl.textContent = formatClock(now, 'Asia/Qatar');
       if (nyClockEl) nyClockEl.textContent = formatClock(now, 'America/New_York');
@@ -329,33 +326,41 @@
   }
 
   /* --------------------------------------------------------------------------
-     4. Markets Directory Live Search & Category Filter
+     4. Markets Directory & Blog Category Filters
      -------------------------------------------------------------------------- */
   function initMarketsFilter() {
     var search = document.getElementById('markets-search');
     var cards = document.querySelectorAll('[data-market-card]');
     if (!cards.length) return;
-
     var activeFilter = 'all';
     function applyFilter() {
       var q = (search ? search.value : '').trim().toLowerCase();
       cards.forEach(function (card) {
         var type = card.getAttribute('data-asset-type');
         var hay = (card.getAttribute('data-search-text') || '').toLowerCase();
-        var matchType = activeFilter === 'all' || type === activeFilter;
-        var matchText = !q || hay.indexOf(q) !== -1;
-        card.classList.toggle('hidden', !(matchType && matchText));
+        card.classList.toggle('hidden', !((activeFilter === 'all' || type === activeFilter) && (!q || hay.indexOf(q) !== -1)));
       });
     }
-
     if (search) search.addEventListener('input', applyFilter);
     document.querySelectorAll('[data-market-filter]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         activeFilter = btn.getAttribute('data-market-filter');
-        document.querySelectorAll('[data-market-filter]').forEach(function (b) {
-          b.classList.toggle('active', b === btn);
-        });
+        document.querySelectorAll('[data-market-filter]').forEach(function (b) { b.classList.toggle('active', b === btn); });
         applyFilter();
+      });
+    });
+  }
+
+  function initBlogFilter() {
+    var cards = document.querySelectorAll('[data-blog-card]');
+    if (!cards.length) return;
+    document.querySelectorAll('[data-blog-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-blog-filter');
+        document.querySelectorAll('[data-blog-filter]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        cards.forEach(function (c) {
+          c.classList.toggle('hidden', cat !== 'all' && c.getAttribute('data-blog-cat') !== cat);
+        });
       });
     });
   }
@@ -368,17 +373,14 @@
     if (!widget) return;
     document.querySelectorAll('[data-tv-tf]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var tf = btn.getAttribute('data-tv-tf');
-        widget.setAttribute('time-frame', tf);
-        document.querySelectorAll('[data-tv-tf]').forEach(function (b) {
-          b.classList.toggle('active', b === btn);
-        });
+        widget.setAttribute('time-frame', btn.getAttribute('data-tv-tf'));
+        document.querySelectorAll('[data-tv-tf]').forEach(function (b) { b.classList.toggle('active', b === btn); });
       });
     });
   }
 
   /* --------------------------------------------------------------------------
-     6. V6.6 Invite Page (?ref=CODE Parser, Copy, Deep Link & Dynamic QR)
+     6. V6.6 Invite Page (?ref=CODE Parser, Copy & Deep Link — Zero QR)
      -------------------------------------------------------------------------- */
   function initInvitePage() {
     var root = document.getElementById('invite-app');
@@ -393,7 +395,6 @@
     var copyBtn = document.getElementById('copy-invite-btn');
     var statusEl = document.getElementById('invite-copy-status');
     var openBtn = document.getElementById('open-sayal-invite');
-    var qrEl = document.getElementById('invite-qr-canvas');
 
     if (valid && wrap && codeEl) {
       codeEl.textContent = valid;
@@ -401,21 +402,12 @@
       if (openBtn) openBtn.href = 'sayal://invite?ref=' + encodeURIComponent(valid);
     }
 
-    if (qrEl && window.SayalQR) {
-      var qrUrl = 'https://sayal.qa' + (IS_AR ? '/ar/invite/' : '/invite/') + (valid ? '?ref=' + encodeURIComponent(valid) : '');
-      window.SayalQR.render(qrEl, qrUrl);
-    }
-
     function copyCode() {
       if (!valid) return;
-      var done = function () {
-        if (statusEl) statusEl.textContent = copyBtn.getAttribute('data-copied-msg') || 'Copied!';
-      };
+      var done = function () { if (statusEl) statusEl.textContent = copyBtn.getAttribute('data-copied-msg') || 'Copied!'; };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(valid).then(done).catch(fallback);
-      } else {
-        fallback();
-      }
+      } else { fallback(); }
       function fallback() {
         var ta = document.createElement('textarea');
         ta.value = valid;
@@ -436,13 +428,11 @@
     initCalculators();
     initMarketHoursTool();
     initMarketsFilter();
+    initBlogFilter();
     initStockChartTf();
     initInvitePage();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
