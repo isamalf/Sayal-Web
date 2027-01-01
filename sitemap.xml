@@ -3,39 +3,433 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://sayal.qa/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/" />
   </url>
   <url>
     <loc>https://sayal.qa/download/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/download/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/download/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/download/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/download/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/download/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/download/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/download/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/markets/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/markets/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/markets/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/markets/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/markets/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/markets/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/markets/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/markets/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/tools/qar-stock-calculator/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/tools/qar-stock-calculator/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/tools/qar-stock-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/tools/qar-stock-calculator/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/tools/qar-stock-calculator/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/tools/qar-stock-calculator/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/tools/qar-stock-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/tools/qar-stock-calculator/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/tools/us-market-hours-qatar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/tools/us-market-hours-qatar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/tools/us-market-hours-qatar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/tools/us-market-hours-qatar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/tools/us-market-hours-qatar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/tools/us-market-hours-qatar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/tools/us-market-hours-qatar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/tools/us-market-hours-qatar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/help-support/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/help-support/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/help-support/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/help-support/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/help-support/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/help-support/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/help-support/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/help-support/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/guides/us-stocks-qatar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/guides/us-stocks-qatar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/guides/us-stocks-qatar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/guides/us-stocks-qatar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/guides/us-stocks-qatar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/guides/us-stocks-qatar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/guides/us-stocks-qatar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/guides/us-stocks-qatar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/guides/aaoifi-halal-stocks/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/guides/aaoifi-halal-stocks/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/guides/aaoifi-halal-stocks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/guides/aaoifi-halal-stocks/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/guides/aaoifi-halal-stocks/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/guides/aaoifi-halal-stocks/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/guides/aaoifi-halal-stocks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/guides/aaoifi-halal-stocks/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/nvda-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/nvda-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/nvda-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/nvda-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/nvda-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/nvda-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/nvda-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/nvda-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/aapl-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/aapl-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/aapl-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/aapl-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/aapl-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/aapl-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/aapl-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/aapl-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/msft-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/msft-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/msft-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/msft-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/msft-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/msft-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/msft-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/msft-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/tsla-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/tsla-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/tsla-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/tsla-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/tsla-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/tsla-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/tsla-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/tsla-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/amzn-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/amzn-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/amzn-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/amzn-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/amzn-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/amzn-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/amzn-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/amzn-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/googl-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/googl-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/googl-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/googl-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/googl-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/googl-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/googl-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/googl-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/meta-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/meta-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/meta-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/meta-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/meta-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/meta-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/meta-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/meta-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/spus-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/spus-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/spus-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/spus-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/spus-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/spus-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/spus-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/spus-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/hlal-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/hlal-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/hlal-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/hlal-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/hlal-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/hlal-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/hlal-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/hlal-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/voo-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/voo-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/voo-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/voo-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/voo-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/voo-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/voo-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/voo-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/qqq-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/qqq-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/qqq-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/qqq-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/qqq-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/qqq-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/qqq-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/qqq-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/amd-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/amd-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/amd-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/amd-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/amd-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/amd-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/amd-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/amd-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/avgo-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/avgo-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/avgo-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/avgo-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/avgo-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/avgo-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/avgo-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/avgo-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/pltr-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/pltr-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/pltr-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/pltr-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/pltr-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/pltr-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/pltr-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/pltr-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/stocks/nflx-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/nflx-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/nflx-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/nflx-qar/" />
+  </url>
+  <url>
+    <loc>https://sayal.qa/ar/stocks/nflx-qar/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sayal.qa/stocks/nflx-qar/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://sayal.qa/ar/stocks/nflx-qar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sayal.qa/stocks/nflx-qar/" />
   </url>
   <url>
     <loc>https://sayal.qa/privacy/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://sayal.qa/terms/</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://sayal.qa/help-support/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://sayal.qa/delete-account/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

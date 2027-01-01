@@ -1,0 +1,12 @@
+{
+  "name": "sayal-web",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sayal (sayal.qa) bilingual static website — EN + AR",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "og": "node scripts/generate-og.mjs",
+    "serve": "python3 -m http.server 8080"
+  }
+}

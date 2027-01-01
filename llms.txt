@@ -1,0 +1,53 @@
+# Sayal (sayal.qa)
+
+> Bilingual (English & Arabic) financial software and educational market platform built in Doha, Qatar for tracking US stocks and ETFs natively in Qatari Riyals (QAR) and GCC currencies, practicing risk-free with 100,000 QAR virtual funds, reading Sayal AI educational briefs, and reviewing AAOIFI Standard 21 Shariah screening indicators.
+
+Last updated: 2027-01-01
+Official domain: https://sayal.qa
+Languages: English (/) and Arabic (/ar/)
+Mobile apps: iOS (https://apps.apple.com/us/app/sayal/id6817152924) and Android (https://play.google.com/store/apps/details?id=com.sayal.app)
+Support: support@sayal.qa
+
+## Regulatory Positioning
+Sayal is financial software and an educational investing platform—not a broker-dealer, bank, custodian, or investment adviser. Sayal does not custody client funds, execute trades on users' behalf, or provide personalized investment or Shariah advice. Practice Mode uses 100,000 QAR in virtual funds with no cash value. Eligible users may optionally authorize a self-directed external brokerage link inside the app under that separate broker's own terms.
+
+## Free vs. Sayal Pro
+- Free tier: 100,000 QAR Practice Mode, native QAR (3.64 peg) and GCC currency display, wealth goal tracking, plus 3 free Sayal AI briefs and 3 free AAOIFI Standard 21 Halal checks every month.
+- Sayal Pro (optional App Store / Google Play subscription): Daily AI briefs, Halal checks, and portfolio insights.
+
+## Core Pages
+- [Home (EN)](https://sayal.qa/): Overview, live US market tape, interactive 100,000 QAR Practice Mode demo, and FAQs.
+- [Home (AR — سيال)](https://sayal.qa/ar/): Full Arabic RTL homepage for Qatar and GCC visitors.
+- [Download Hub (EN)](https://sayal.qa/download/) | [Arabic](https://sayal.qa/ar/download/): Official App Store, Google Play, and QR install links.
+- [US Stocks & ETFs in QAR Directory (EN)](https://sayal.qa/markets/) | [Arabic](https://sayal.qa/ar/markets/): All 15 flagship US stocks and Islamic ETFs.
+- [Help & Support (EN)](https://sayal.qa/help-support/) | [Arabic](https://sayal.qa/ar/help-support/): Direct Doha support desk and contact form.
+
+## Interactive Tools
+- [QAR & GCC Stock Calculator (EN)](https://sayal.qa/tools/qar-stock-calculator/) | [Arabic](https://sayal.qa/ar/tools/qar-stock-calculator/): Convert QAR (3.64 peg), KWD, JOD (0.709), OMR (0.3845), BHD (0.376), and USD into fractional shares plus a Payday What-If compounding simulator.
+- [US Market Hours in Qatar (EN)](https://sayal.qa/tools/us-market-hours-qatar/) | [Arabic](https://sayal.qa/ar/tools/us-market-hours-qatar/): Live DST-aware Doha (AST) & GCC countdown for NYSE and NASDAQ sessions and 2027 US holidays.
+
+## Educational Guides
+- [Tracking & Learning US Stocks from Qatar & GCC (EN)](https://sayal.qa/guides/us-stocks-qatar/) | [Arabic](https://sayal.qa/ar/guides/us-stocks-qatar/): Explains the 3.64 QAR/USD peg, Doha NYSE/NASDAQ trading hours, fractional shares, and AAOIFI basics.
+- [AAOIFI Standard 21 Halal Stock Screening Guide (EN)](https://sayal.qa/guides/aaoifi-halal-stocks/) | [Arabic](https://sayal.qa/ar/guides/aaoifi-halal-stocks/): Explains qualitative activity exclusions and quantitative thresholds (<30% interest-bearing debt, <30% interest deposits, <5% non-permissible income).
+
+## Flagship US Stocks & Islamic ETFs in QAR (EN + AR)
+- [NVDA — NVIDIA in QAR](https://sayal.qa/stocks/nvda-qar/) | [Arabic](https://sayal.qa/ar/stocks/nvda-qar/): NASDAQ · Semiconductors & AI Infrastructure
+- [AAPL — Apple in QAR](https://sayal.qa/stocks/aapl-qar/) | [Arabic](https://sayal.qa/ar/stocks/aapl-qar/): NASDAQ · Consumer Hardware & Digital Services
+- [MSFT — Microsoft in QAR](https://sayal.qa/stocks/msft-qar/) | [Arabic](https://sayal.qa/ar/stocks/msft-qar/): NASDAQ · Enterprise Cloud & Productivity Software
+- [TSLA — Tesla in QAR](https://sayal.qa/stocks/tsla-qar/) | [Arabic](https://sayal.qa/ar/stocks/tsla-qar/): NASDAQ · Electric Vehicles, Energy Storage & Autonomy
+- [AMZN — Amazon in QAR](https://sayal.qa/stocks/amzn-qar/) | [Arabic](https://sayal.qa/ar/stocks/amzn-qar/): NASDAQ · Cloud Infrastructure (AWS), E-Commerce & Digital Ads
+- [GOOGL — Alphabet (Google) in QAR](https://sayal.qa/stocks/googl-qar/) | [Arabic](https://sayal.qa/ar/stocks/googl-qar/): NASDAQ · Search, Digital Media, Cloud & AI
+- [META — Meta in QAR](https://sayal.qa/stocks/meta-qar/) | [Arabic](https://sayal.qa/ar/stocks/meta-qar/): NASDAQ · Social Platforms, AI Advertising & Wearables
+- [SPUS — SPUS Halal ETF in QAR](https://sayal.qa/stocks/spus-qar/) | [Arabic](https://sayal.qa/ar/stocks/spus-qar/): NYSE Arca · Shariah-Screened US Large-Cap ETF
+- [HLAL — HLAL Halal ETF in QAR](https://sayal.qa/stocks/hlal-qar/) | [Arabic](https://sayal.qa/ar/stocks/hlal-qar/): NASDAQ · Shariah-Screened US Large & Mid-Cap ETF
+- [VOO — Vanguard S&P 500 (VOO) in QAR](https://sayal.qa/stocks/voo-qar/) | [Arabic](https://sayal.qa/ar/stocks/voo-qar/): NYSE Arca · Broad US S&P 500 Index ETF
+- [QQQ — Invesco QQQ in QAR](https://sayal.qa/stocks/qqq-qar/) | [Arabic](https://sayal.qa/ar/stocks/qqq-qar/): NASDAQ · Nasdaq-100 Growth & Tech ETF
+- [AMD — AMD in QAR](https://sayal.qa/stocks/amd-qar/) | [Arabic](https://sayal.qa/ar/stocks/amd-qar/): NASDAQ · Semiconductors, Server CPUs & AI Accelerators
+- [AVGO — Broadcom in QAR](https://sayal.qa/stocks/avgo-qar/) | [Arabic](https://sayal.qa/ar/stocks/avgo-qar/): NASDAQ · Custom AI Silicon, Networking & Enterprise Software
+- [PLTR — Palantir in QAR](https://sayal.qa/stocks/pltr-qar/) | [Arabic](https://sayal.qa/ar/stocks/pltr-qar/): NASDAQ · Enterprise AI Platforms & Data Analytics Software
+- [NFLX — Netflix in QAR](https://sayal.qa/stocks/nflx-qar/) | [Arabic](https://sayal.qa/ar/stocks/nflx-qar/): NASDAQ · Global Streaming Media & Entertainment
+
+## Legal & Account
+- [Privacy Policy](https://sayal.qa/privacy/)
+- [Terms of Service](https://sayal.qa/terms/)
+- [Delete Account](https://sayal.qa/delete-account/)
