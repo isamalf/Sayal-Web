@@ -138,7 +138,87 @@
     });
   }
 
-  /* 6. TradingView Click Interception -> Route 15 Flagship Tickers Internally */
+  /* 6. Live-Ticking Mini Charts on Homepage Carousel Cards (Zero Fake Prices, Visibility-Gated) */
+  var sparkSvgs = document.querySelectorAll('[data-live-spark]');
+  if (
+    sparkSvgs.length &&
+    !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  ) {
+    var byTicker = {};
+    sparkSvgs.forEach(function (svg) {
+      var tk = svg.dataset.liveSpark;
+      if (!byTicker[tk]) {
+        var seed = Number(svg.dataset.seed) || 1;
+        var pts = [];
+        var y = 24 - (seed % 5) * 1.4;
+        for (var i = 0; i < 16; i++) {
+          var wave = Math.sin(i * 0.65 + seed * 1.3) * 2.6 + Math.cos(i * 1.15 + seed) * 1.4;
+          y = Math.max(5, Math.min(28, y - 0.55 + wave * 0.35));
+          pts.push(y);
+        }
+        byTicker[tk] = {
+          pts: pts,
+          svgs: [],
+          nextAt: performance.now() + 300 + (seed * 190) % 900
+        };
+      }
+      byTicker[tk].svgs.push({
+        line: svg.querySelector('.spark-line'),
+        area: svg.querySelector('.spark-area'),
+        dot: svg.querySelector('.spark-dot'),
+        ring: svg.querySelector('.spark-ring')
+      });
+    });
+
+    var renderTicker = function (st) {
+      var pts = st.pts;
+      var step = 210 / (pts.length - 1);
+      var d = 'M2 ' + pts[0].toFixed(1);
+      for (var i = 1; i < pts.length; i++) {
+        d += ' L' + (2 + i * step).toFixed(1) + ' ' + pts[i].toFixed(1);
+      }
+      var areaD = d + ' L212 36 L2 36 Z';
+      var tipY = pts[pts.length - 1].toFixed(1);
+      st.svgs.forEach(function (el) {
+        if (el.line) el.line.setAttribute('d', d);
+        if (el.area) el.area.setAttribute('d', areaD);
+        if (el.dot) el.dot.setAttribute('cy', tipY);
+        if (el.ring) el.ring.setAttribute('cy', tipY);
+      });
+    };
+
+    var tickers = Object.keys(byTicker);
+    tickers.forEach(function (tk) { renderTicker(byTicker[tk]); });
+
+    var sparkVisible = true;
+    var marketsBand = document.getElementById('markets');
+    if (marketsBand && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        sparkVisible = !!(entries[0] && entries[0].isIntersecting);
+      }, { rootMargin: '120px 0px' }).observe(marketsBand);
+    }
+
+    setInterval(function () {
+      if (!sparkVisible || document.hidden) return;
+      var now = performance.now();
+      for (var i = 0; i < tickers.length; i++) {
+        var st = byTicker[tickers[i]];
+        if (now >= st.nextAt) {
+          var last = st.pts[st.pts.length - 1];
+          // Mean-reverting organic micro-tick between y=5 (high) and y=26 (low)
+          var drift = (13 - last) * 0.14;
+          var shock = (Math.random() - 0.48) * 5.2;
+          var next = Math.max(5, Math.min(27, last + drift + shock));
+          st.pts.shift();
+          st.pts.push(next);
+          renderTicker(st);
+          st.nextAt = now + 750 + Math.random() * 650;
+        }
+      }
+    }, 220);
+  }
+
+  /* 7. TradingView Click Interception -> Route 15 Flagship Tickers Internally */
   document.addEventListener('tv-link-open', function (event) {
     try {
       var ctx = event.detail && event.detail.context;

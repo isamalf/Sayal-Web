@@ -1,24 +1,25 @@
 import { SITE, UI } from '../data/site.mjs';
 import { HOME, PAGES } from '../data/home.mjs';
 import { STOCKS } from '../data/stocks.mjs';
+import { STOCK_INSIGHTS } from '../data/stock-insights.mjs';
 import { esc, storePills, renderFaq, baseJsonLd, renderLayout } from './layout.mjs';
 
 const SPARKLINES = {
-  NVDA: 'M2 24 L14 21 L24 23 L36 15 L48 17 L62 10 L76 12 L94 4',
-  AAPL: 'M2 22 L16 19 L28 20 L42 16 L54 14 L68 15 L80 9 L94 7',
-  MSFT: 'M2 23 L18 20 L30 18 L44 19 L58 13 L72 11 L84 8 L94 6',
-  TSLA: 'M2 20 L14 24 L26 14 L38 22 L52 12 L66 16 L80 8 L94 5',
-  AMZN: 'M2 24 L16 22 L30 17 L44 18 L58 12 L70 14 L82 9 L94 6',
-  GOOGL: 'M2 21 L18 18 L32 20 L46 14 L60 15 L74 10 L84 11 L94 6',
-  META: 'M2 25 L16 20 L28 22 L42 13 L56 15 L70 9 L82 7 L94 4',
-  SPUS: 'M2 23 L16 21 L30 19 L44 17 L58 14 L72 12 L84 9 L94 6',
-  HLAL: 'M2 24 L16 22 L30 20 L44 16 L58 15 L72 11 L84 10 L94 7',
-  VOO: 'M2 23 L16 21 L30 19 L44 18 L58 14 L72 12 L84 8 L94 6',
-  QQQ: 'M2 24 L16 20 L30 21 L44 15 L58 13 L72 10 L84 7 L94 5',
-  AMD: 'M2 22 L14 25 L28 17 L40 19 L54 13 L68 15 L82 9 L94 6',
-  AVGO: 'M2 25 L16 22 L28 18 L42 16 L56 14 L70 9 L82 8 L94 4',
-  PLTR: 'M2 26 L16 23 L28 24 L42 17 L56 14 L70 10 L82 7 L94 3',
-  NFLX: 'M2 23 L16 19 L30 21 L44 15 L58 12 L72 13 L84 8 L94 5'
+  NVDA: 'M2 26 L32 22 L62 24 L92 15 L122 18 L152 11 L182 13 L212 6',
+  AAPL: 'M2 24 L32 21 L62 22 L92 17 L122 15 L152 16 L182 10 L212 8',
+  MSFT: 'M2 25 L32 22 L62 19 L92 20 L122 14 L152 12 L182 9 L212 7',
+  TSLA: 'M2 22 L32 26 L62 15 L92 23 L122 13 L152 17 L182 9 L212 6',
+  AMZN: 'M2 26 L32 23 L62 18 L92 19 L122 13 L152 15 L182 10 L212 7',
+  GOOGL: 'M2 23 L32 19 L62 21 L92 15 L122 16 L152 11 L182 12 L212 7',
+  META: 'M2 27 L32 21 L62 23 L92 14 L122 16 L152 10 L182 8 L212 5',
+  SPUS: 'M2 25 L32 22 L62 20 L92 18 L122 15 L152 13 L182 10 L212 7',
+  HLAL: 'M2 26 L32 23 L62 21 L92 17 L122 16 L152 12 L182 11 L212 8',
+  VOO: 'M2 25 L32 22 L62 20 L92 19 L122 15 L152 13 L182 9 L212 7',
+  QQQ: 'M2 26 L32 21 L62 22 L92 16 L122 14 L152 11 L182 8 L212 6',
+  AMD: 'M2 24 L32 27 L62 18 L92 20 L122 14 L152 16 L182 10 L212 7',
+  AVGO: 'M2 27 L32 23 L62 19 L92 17 L122 15 L152 10 L182 9 L212 5',
+  PLTR: 'M2 28 L32 24 L62 25 L92 18 L122 15 L152 11 L182 8 L212 4',
+  NFLX: 'M2 25 L32 20 L62 22 L92 16 L122 13 L152 14 L182 9 L212 6'
 };
 
 function stockCardBadge(st, lang) {
@@ -60,11 +61,15 @@ function stockCardBadge(st, lang) {
 }
 
 function renderMarqueeCards(lang, stocksBase, actionLabel, isClone = false) {
-  return STOCKS.map((st) => {
+  const isAr = lang === 'ar';
+  const liveLabel = isAr ? 'مباشر' : 'Live';
+  return STOCKS.map((st, idx) => {
     const info = st[lang];
     const badge = stockCardBadge(st, lang);
     const spark = SPARKLINES[st.ticker] || SPARKLINES.NVDA;
+    const sparkArea = `${spark} L212 36 L2 36 Z`;
     const isShariah = st.ticker === 'SPUS' || st.ticker === 'HLAL';
+    const gradId = `sg-${st.ticker.toLowerCase()}-${isClone ? 'c' : 'p'}`;
     return `<a href="${stocksBase}${st.slug}/" class="marquee-card"${isClone ? ' tabindex="-1"' : ''}>
       <div class="marquee-card-head">
         <span class="marquee-ticker">${st.ticker}</span>
@@ -72,12 +77,22 @@ function renderMarqueeCards(lang, stocksBase, actionLabel, isClone = false) {
       </div>
       <div class="marquee-company">${esc(info.shortName)}</div>
       <div class="marquee-spark" aria-hidden="true">
-        <svg viewBox="0 0 96 30" fill="none" preserveAspectRatio="none">
-          <path d="${spark}" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg viewBox="0 0 220 36" fill="none" data-live-spark="${st.ticker}" data-seed="${idx + 1}">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22C55E" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="spark-area" d="${sparkArea}" fill="url(#${gradId})"/>
+          <path class="spark-line" d="${spark}" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="spark-ring" cx="212" cy="7" r="6" fill="#22C55E" fill-opacity="0.24"/>
+          <circle class="spark-dot" cx="212" cy="7" r="3" fill="#22C55E"/>
         </svg>
       </div>
       <div class="marquee-foot">
         <span class="marquee-action">${esc(actionLabel)}</span>
+        <span class="marquee-live"><span class="marquee-live-dot" aria-hidden="true"></span>${liveLabel}</span>
       </div>
     </a>`;
   }).join('');
@@ -468,16 +483,52 @@ export function renderMarkets(lang) {
 export function renderStockPage(stock, lang) {
   const isAr = lang === 'ar';
   const info = stock[lang];
+  const insight = STOCK_INSIGHTS[stock.ticker];
+  const insightLang = insight ? insight[lang] : null;
+  const allFaqs = insightLang && insightLang.extraFaq ? [...info.faqs, insightLang.extraFaq] : info.faqs;
   const path = `${isAr ? '/ar/stocks/' : '/stocks/'}${stock.slug}/`;
   const enPath = `/stocks/${stock.slug}/`;
   const arPath = `/ar/stocks/${stock.slug}/`;
   const homeHref = isAr ? '/ar/' : '/';
   const marketsHref = isAr ? '/ar/markets/' : '/markets/';
+  const guidesHref = isAr ? '/ar/guides/' : '/guides/';
   const peers = STOCKS.filter((s) => s.ticker !== stock.ticker).slice(0, 5);
 
   const teaserCopy = isAr
     ? `تابع ${stock.ticker} بالريال القطري وعملات الخليج، واحصل على ملخص سيال الذكي الحي، وافحص التوافق مع معيار أيوفي 21 داخل تطبيق سيال (3 فحوصات مجانية شهرياً).`
     : `See ${stock.ticker} priced in QAR and regional GCC currencies, get Sayal AI's live brief, and check AAOIFI Standard 21 Halal status inside Sayal (3 free checks/month).`;
+
+  const specs = isAr
+    ? [
+        { k: 'البورصة والرمز', v: `${stock.exchange}: ${stock.ticker}` },
+        { k: 'النوع والقطاع', v: `${stock.assetType === 'etf' ? 'صندوق مؤشر أمريكي' : 'سهم أمريكي'} · ${info.sector}` },
+        { k: 'العملات المدعومة في سيال', v: '3.64 ر.ق/دولار · KWD · JOD · OMR · BHD · USD' },
+        { k: 'أوقات التداول (توقيت الدوحة)', v: '4:30 م – 11:00 م صيفاً · 5:30 م – 12:00 ص شتاءً' },
+        { k: 'معيار الفحص الشرعي', v: 'معيار أيوفي 21 (مباشر داخل سيال)' },
+        { k: 'وضع التدريب الافتراضي', v: '100,000 ر.ق رصيد افتراضي مجاني' }
+      ]
+    : [
+        { k: 'Exchange & Ticker', v: `${stock.exchange}: ${stock.ticker}` },
+        { k: 'Asset Type & Sector', v: `${stock.assetType === 'etf' ? 'US ETF' : 'US Equity'} · ${info.sector}` },
+        { k: 'Local Currencies in Sayal', v: '3.64 QAR/USD · KWD · JOD · OMR · BHD · USD' },
+        { k: 'Doha Trading Hours (AST)', v: '4:30 PM – 11:00 PM EDT · 5:30 PM – 12:00 AM EST' },
+        { k: 'Shariah Screening', v: 'AAOIFI Standard 21 (Live in Sayal)' },
+        { k: 'Practice Mode', v: '100,000 QAR risk-free virtual funds' }
+      ];
+
+  const compareRows = isAr
+    ? [
+        { label: 'العرض بالعملة المحلية', sayal: 'ريال قطري (3.64) + عملات الخليج', other: 'دولار أمريكي فقط غالباً' },
+        { label: 'ملخصات ذكية بالعربية والإنجليزية', sayal: 'مدمجة (3 مجانية شهرياً)', other: 'غير متوفرة بالعربية' },
+        { label: 'فحص أيوفي 21 الشرعي', sayal: 'مدمج (3 فحوصات مجانية شهرياً)', other: 'يتطلب أدوات خارجية' },
+        { label: 'التدريب قبل المخاطرة', sayal: '100,000 ر.ق افتراضي ثم ربط الوسيط', other: 'إيداع حقيقي مباشر' }
+      ]
+    : [
+        { label: 'Local currency view', sayal: 'Native QAR (3.64) & GCC currencies', other: 'USD-only pricing' },
+        { label: 'Bilingual AI company briefs', sayal: 'Built-in EN & AR (3 free/mo)', other: 'English filings only' },
+        { label: 'AAOIFI Standard 21 Halal check', sayal: 'Built-in (3 free checks/mo)', other: 'Requires third-party tools' },
+        { label: 'Practice before linking broker', sayal: '100,000 QAR Practice Mode', other: 'Cash deposit upfront' }
+      ];
 
   const content = `
   <section class="section-tight">
@@ -487,12 +538,12 @@ export function renderStockPage(stock, lang) {
       <span class="kicker" style="display:block;margin-top:16px;">${stock.exchange}: ${stock.ticker} · ${esc(info.sector)}</span>
       <h1 class="h1-page" style="margin-top:8px;">${esc(info.h1)}</h1>
 
-      <!-- Answer-First 2-Sentence Fact Block -->
+      <!-- 1. Answer-First 2-Sentence GEO Fact Block -->
       <div class="fact-block">
         <p>${esc(info.factBlock)}</p>
       </div>
 
-      <!-- ONE Clean Minimalist Live TradingView Chart (Lazy-Loaded via IntersectionObserver) -->
+      <!-- 2. ONE Clean Minimalist Live TradingView Chart (Lazy-Loaded via IntersectionObserver) -->
       <div class="tv-stage">
         <div class="tv-stage-head">
           <strong style="font-size:1rem;">${stock.ticker} · ${esc(info.shortName)}</strong>
@@ -511,17 +562,64 @@ export function renderStockPage(stock, lang) {
         </div>
       </div>
 
-      <!-- Quiet Obsidian App Teaser Card -->
+      <!-- 3. Structured Key Facts Grid (High-Signal Scannable Specs for Search & AI) -->
+      <div class="spec-grid" aria-label="${isAr ? `بيانات ${stock.ticker} الأساسية` : `${stock.ticker} key facts`}">
+        ${specs.map((s) => `
+          <div class="spec-cell">
+            <span class="spec-k">${esc(s.k)}</span>
+            <span class="spec-v">${esc(s.v)}</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- 4. Unique Bilingual Research Overview & Qatar/GCC Context -->
+      ${insightLang ? `
+      <article class="insight-card">
+        <div class="insight-block">
+          <h2 class="h3">${isAr ? `ما يحرّك ${stock.ticker} (${info.shortName})` : `What drives ${stock.ticker} (${info.shortName})`}</h2>
+          <p>${esc(insightLang.drivers)}</p>
+        </div>
+        <div class="insight-block insight-block-sep">
+          <h2 class="h3">${isAr ? `سياق المستثمر في قطر والخليج` : `Qatar &amp; GCC investor context`}</h2>
+          <p>${esc(insightLang.gccContext)}</p>
+          <p class="insight-links">
+            <a href="${guidesHref}us-market-hours-qatar/">${isAr ? 'جدول ساعات السوق الأمريكي بتوقيت قطر ←' : 'US market hours in Qatar &amp; GCC time →'}</a>
+            <a href="${guidesHref}aaoifi-halal-stocks/">${isAr ? 'كيف يعمل فحص معيار أيوفي 21 ←' : 'How AAOIFI Standard 21 screening works →'}</a>
+          </p>
+        </div>
+      </article>
+      ` : ''}
+
+      <!-- 5. Clean Factual Comparison Strip (Sayal vs USD-only Apps) -->
+      <div class="compare-card">
+        <h2 class="h3">${isAr ? `متابعة ${stock.ticker} في سيال مقابل المنصات التقليدية بالدولار` : `Following ${stock.ticker} in Sayal vs. USD-only apps`}</h2>
+        <div class="compare-table" role="table">
+          <div class="compare-row compare-head" role="row">
+            <span role="columnheader">${isAr ? 'الميزة' : 'Capability'}</span>
+            <span role="columnheader">${isAr ? 'سيال (Sayal)' : 'Sayal'}</span>
+            <span role="columnheader">${isAr ? 'منصات بالدولار فقط' : 'Generic USD apps'}</span>
+          </div>
+          ${compareRows.map((r) => `
+            <div class="compare-row" role="row">
+              <span class="compare-label" role="cell">${esc(r.label)}</span>
+              <span class="compare-sayal" role="cell">${esc(r.sayal)}</span>
+              <span class="compare-other" role="cell">${esc(r.other)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- 6. Quiet Obsidian App Teaser Card -->
       <div class="teaser-card">
         <h2 class="h2" style="color:#FFFFFF;font-size:clamp(1.25rem,2.4vw,1.625rem);">${isAr ? `افتح ${stock.ticker} في سيال` : `Track ${stock.ticker} in Sayal`}</h2>
         <p>${esc(teaserCopy)}</p>
         <div style="margin-top:20px;">${storePills(lang, 'dark', false)}</div>
       </div>
 
-      <!-- 4 Concise Collapsed FAQs -->
+      <!-- 7. 5 Concise Collapsed FAQs -->
       <div style="margin-top:48px;">
         <h2 class="h2">${isAr ? `أسئلة شائعة حول ${stock.ticker}` : `${stock.ticker} FAQ`}</h2>
-        ${renderFaq(info.faqs)}
+        ${renderFaq(allFaqs)}
       </div>
 
       <!-- Quiet Internal Peer Links -->
@@ -535,6 +633,14 @@ export function renderStockPage(stock, lang) {
     </div>
   </section>`;
 
+  const aboutEntity = insight
+    ? {
+        '@type': insight.entityType,
+        name: insight.legalName,
+        tickerSymbol: `${stock.exchange}:${stock.ticker}`
+      }
+    : undefined;
+
   const jsonLd = baseJsonLd(lang, [
     {
       '@type': 'WebPage',
@@ -543,7 +649,8 @@ export function renderStockPage(stock, lang) {
       name: info.metaTitle,
       description: info.metaDesc,
       inLanguage: lang,
-      dateModified: SITE.lastMod
+      dateModified: SITE.lastMod,
+      ...(aboutEntity ? { about: aboutEntity } : {})
     },
     {
       '@type': 'BreadcrumbList',
@@ -555,7 +662,7 @@ export function renderStockPage(stock, lang) {
     },
     {
       '@type': 'FAQPage',
-      mainEntity: info.faqs.map((f) => ({
+      mainEntity: allFaqs.map((f) => ({
         '@type': 'Question',
         name: f.q,
         acceptedAnswer: { '@type': 'Answer', text: f.a }

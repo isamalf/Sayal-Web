@@ -46,7 +46,7 @@ const ogEnSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="63
   </g>
 
   <!-- Main Headline -->
-  <text x="80" y="264" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-2.0">Invest in global stocks.</text>
+  <text x="80" y="264" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-2.0">Invest in US stocks.</text>
   <text x="80" y="344" fill="#22C55E" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-2.0">Built for Qatar &amp; the GCC.</text>
 
   <!-- Subtitle -->
@@ -108,7 +108,7 @@ const ogArSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="63
   <text x="836" y="115" text-anchor="middle" fill="#22C55E" font-family="-apple-system, Arial, sans-serif" font-size="16" font-weight="700">sayal.qa/ar</text>
 
   <!-- Arabic Headline -->
-  <text x="1120" y="264" text-anchor="end" fill="#FFFFFF" font-family="Geeza Pro, Arial, sans-serif" font-size="58" font-weight="700">استثمر في الأسهم العالمية.</text>
+  <text x="1120" y="264" text-anchor="end" fill="#FFFFFF" font-family="Geeza Pro, Arial, sans-serif" font-size="56" font-weight="700">استثمر في الأسهم الأمريكية.</text>
   <text x="1120" y="346" text-anchor="end" fill="#22C55E" font-family="Geeza Pro, Arial, sans-serif" font-size="58" font-weight="700">مصمم لقطر والخليج.</text>
 
   <!-- Subtitle -->

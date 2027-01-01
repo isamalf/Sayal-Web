@@ -467,6 +467,7 @@ main {
   align-items: center;
   justify-content: center;
   gap: 10px;
+  min-width: 164px;
   min-height: 48px;
   padding: 10px 22px;
   border-radius: var(--radius-pill);
@@ -474,6 +475,12 @@ main {
   font-weight: 600;
   white-space: nowrap;
   transition: transform 0.2s var(--ease), opacity 0.2s ease, border-color 0.2s ease;
+}
+@media (max-width: 385px) {
+  .store-pill {
+    min-width: 152px;
+    padding: 10px 14px;
+  }
 }
 .store-pill:active {
   transform: scale(0.98);
@@ -1080,25 +1087,55 @@ html[dir="rtl"] .marquee-card {
 }
 
 .marquee-spark {
-  margin: 18px 0 14px;
-  height: 30px;
+  margin: 16px 0 12px;
+  height: 36px;
   width: 100%;
-  opacity: 0.9;
 }
 .marquee-spark svg {
   width: 100%;
-  height: 30px;
+  height: 36px;
+  overflow: visible;
+}
+.spark-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sayal-pulse-ring 1.8s ease-out infinite;
+}
+@keyframes sayal-pulse-ring {
+  0% { transform: scale(0.75); opacity: 0.7; }
+  70% { transform: scale(1.65); opacity: 0; }
+  100% { transform: scale(1.65); opacity: 0; }
 }
 
 .marquee-foot {
   padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .marquee-action {
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--emerald-chart);
+}
+
+.marquee-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.56);
+}
+.marquee-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emerald-chart);
+  flex-shrink: 0;
 }
 
 /* ============================================================================
@@ -1292,7 +1329,7 @@ html[dir="rtl"] .field-select {
 }
 
 /* ============================================================================
-   7. ARCHITECTURAL FOOTER + EMBOSSED WORDMARK & DESERT DEPTH SKETCH
+   7. ARCHITECTURAL FOOTER + EMBOSSED WORDMARK & EDITORIAL DESERT ILLUSTRATION
    ============================================================================ */
 .site-footer {
   border-top: 1px solid var(--border);
@@ -1302,7 +1339,7 @@ html[dir="rtl"] .field-select {
 
 .footer-scene {
   position: relative;
-  padding-top: 40px;
+  padding-top: 36px;
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
@@ -1315,11 +1352,11 @@ html[dir="rtl"] .field-select {
   position: relative;
   z-index: 1;
   text-align: center;
-  margin-bottom: -24px;
+  margin-bottom: -36px;
 }
 @media (min-width: 768px) {
-  .footer-scene { padding-top: 56px; }
-  .footer-wordmark-wrap { margin-bottom: -54px; }
+  .footer-scene { padding-top: 52px; }
+  .footer-wordmark-wrap { margin-bottom: -110px; }
 }
 
 .footer-wordmark {
@@ -1329,7 +1366,7 @@ html[dir="rtl"] .field-select {
   line-height: 0.86;
   letter-spacing: -0.04em;
   color: var(--ink);
-  opacity: 0.065;
+  opacity: 0.075;
   white-space: nowrap;
 }
 html[lang="ar"] .footer-wordmark {
@@ -1339,11 +1376,17 @@ html[lang="ar"] .footer-wordmark {
   font-size: clamp(4.75rem, 18vw, 13.5rem);
 }
 
-.footer-desert-svg {
+.footer-art-wrap {
   position: relative;
   z-index: 2;
   width: 100%;
-  height: clamp(92px, 15vw, 185px);
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+.footer-desert-art {
+  width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -1631,6 +1674,137 @@ html[lang="ar"] .guide-card-title {
 }
 .tv-shell.loaded .tv-skeleton {
   opacity: 0;
+}
+
+/* Stock Page Research Depth (Key Facts, Insights, Clean Comparison Table) */
+.spec-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 600px) {
+  .spec-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.spec-cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.spec-k {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-light);
+}
+.spec-v {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.insight-card {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 22px;
+}
+@media (min-width: 768px) {
+  .insight-card { padding: 32px; }
+}
+.insight-block p {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--muted);
+}
+.insight-block-sep {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.insight-links {
+  margin-top: 14px !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+.insight-links a {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--emerald);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.compare-card {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 22px;
+}
+@media (min-width: 768px) {
+  .compare-card { padding: 28px 32px; }
+}
+.compare-table {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.compare-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.15fr 0.95fr;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  align-items: center;
+}
+.compare-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.compare-head {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted-light);
+  padding-top: 0;
+}
+html[lang="ar"] .compare-head {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+}
+.compare-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+.compare-sayal {
+  font-weight: 600;
+  color: var(--emerald);
+}
+.compare-other {
+  color: var(--muted-light);
+}
+@media (max-width: 520px) {
+  .compare-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .compare-head > span:first-child {
+    display: none;
+  }
+  .compare-label {
+    grid-column: 1 / -1;
+  }
 }
 
 .teaser-card {
@@ -1985,7 +2159,8 @@ html[lang="ar"] .guide-card-title {
   .phone-slide-2,
   .phone-slide-3,
   .marquee-track,
-  .obsidian-link-shine::before {
+  .obsidian-link-shine::before,
+  .spark-ring {
     animation: none !important;
   }
   .phone-slide-2,

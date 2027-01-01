@@ -1,15 +1,15 @@
 export const HOME = {
   en: {
-    metaTitle: 'Sayal | Invest in Global Stocks — Built for Qatar & the GCC',
-    metaDesc: 'Invest in global stocks from Doha, Qatar and the GCC. Practice with 100,000 QAR, get bilingual Sayal AI briefs, check AAOIFI Halal status, and link your brokerage account when ready.',
-    h1Lead: 'Invest in global stocks.',
+    metaTitle: 'Sayal | Invest in US Stocks — Built for Qatar & the GCC',
+    metaDesc: 'Invest in US stocks from Qatar and the GCC. Practice with 100,000 QAR, get bilingual Sayal AI briefs, check AAOIFI Halal status, and link your brokerage account when ready.',
+    h1Lead: 'Invest in US stocks.',
     h1Accent: 'Built for Qatar & the GCC.',
     slogan: 'Risk nothing. Learn everything. Then own it.',
     subtitle: "Practice with 100,000 QAR, get bilingual AI briefs and AAOIFI Halal checks, and link your brokerage account when you're ready.",
     manifestoKicker: 'Why we built Sayal',
     manifestoStart: 'Investing should feel clear, welcoming, and built for everyday life — ',
     manifestoMuted1: 'not intimidating or out of reach.',
-    manifestoBody: 'Millions of people across Qatar and the region want to understand the markets and build long-term financial confidence, yet getting started often feels overwhelming. We built Sayal to give everyone a calm, straightforward place to learn at their own pace — in your own currency, in Arabic or English, with Shariah clarity built right in.',
+    manifestoBody: 'Real financial literacy and fair access to the markets should belong to everyone across Qatar and the region — not just a select few. We built Sayal to give everyday people a calm, straightforward place to learn at their own pace: practicing risk-free in your own currency, reading clear Arabic and English AI briefs, and checking Shariah compliance with confidence.',
     stepsKicker: 'How Sayal works',
     stepsTitle: 'From first lesson to confident ownership.',
     steps: [
@@ -32,7 +32,7 @@ export const HOME = {
         desc: "Connect your separate regulated brokerage account when you're ready — with QSE and GCC markets on our roadmap."
       }
     ],
-    marketsTitle: 'Global markets in QAR — and your local currency.',
+    marketsTitle: 'US markets in QAR — and your local currency.',
     marketsSub: 'Follow top US stocks and Islamic ETFs in QAR, KWD, JOD, OMR, BHD, or USD.',
     marketsAll: 'Explore all markets →',
     cardAction: 'View live chart →',
@@ -76,16 +76,16 @@ export const HOME = {
     formSend: 'Send message'
   },
   ar: {
-    metaTitle: 'سيال | استثمر في الأسهم العالمية — مصمم لقطر والخليج',
-    metaDesc: 'استثمر وتعلّم الأسهم العالمية من الدوحة وقطر والخليج. تدرّب برصيد ١٠٠ ألف ريال افتراضي، احصل على ملخصات سيال الذكية وفحص أيوفي الحلال، واربط حساب الوساطة عندما تكون جاهزاً.',
-    h1Lead: 'استثمر في الأسهم العالمية.',
+    metaTitle: 'سيال | استثمر في الأسهم الأمريكية — مصمم لقطر والخليج',
+    metaDesc: 'استثمر وتعلّم الأسهم الأمريكية من قطر والخليج. تدرّب برصيد ١٠٠ ألف ريال افتراضي، احصل على ملخصات سيال الذكية وفحص أيوفي الحلال، واربط حساب الوساطة عندما تكون جاهزاً.',
+    h1Lead: 'استثمر في الأسهم الأمريكية.',
     h1Accent: 'مصمم لقطر والخليج.',
     slogan: 'لا تخاطر بشيء. تعلّم كل شيء. ثم امتلكه.',
     subtitle: 'تدرّب برصيد ١٠٠ ألف ريال افتراضي، احصل على ملخصات سيال الذكية والفحص الشرعي (أيوفي)، واربط حساب الوساطة الخاص بك عندما تكون جاهزاً.',
     manifestoKicker: 'لماذا أنشأنا سيال',
     manifestoStart: 'الاستثمار يجب أن يكون واضحاً ومرحّباً وقريباً من حياتك اليومية — ',
     manifestoMuted1: 'لا معقداً أو بعيد المنال.',
-    manifestoBody: 'يرغب الملايين في قطر والمنطقة في فهم الأسواق وبناء ثقة مالية طويلة الأمد، لكن الخطوة الأولى غالباً ما تبدو مربكة. أنشأنا سيال لنوفّر للجميع مساحة هادئة وواضحة للتعلّم بالوتيرة التي تناسبهم — بعملتك المحلية، بالعربية أو الإنجليزية، وبشفافية شرعية مدمجة منذ البداية.',
+    manifestoBody: 'الثقافة المالية الحقيقية والوصول العادل إلى الأسواق حقٌّ للجميع في قطر والمنطقة، لا لفئة محدودة فقط. أنشأنا سيال لنوفّر لكل فرد مساحة هادئة وواضحة للتعلّم بالوتيرة التي تناسبه — عبر التدريب دون مخاطرة بعملتك المحلية، وملخصات ذكية واضحة بالعربية والإنجليزية، وفحص شرعي موثوق منذ البداية.',
     stepsKicker: 'كيف يعمل سيال',
     stepsTitle: 'من أول خطوة تعلّم إلى امتلاكٍ واعٍ.',
     steps: [
@@ -93,7 +93,7 @@ export const HOME = {
         num: '01',
         arc: 'لا تخاطر بشيء',
         title: 'تدريب بـ 100,000 ر.ق',
-        desc: 'ابدأ برصيد افتراضي 100,000 ريال قطري لتجربة الأسواق العالمية بالريال وعملات الخليج بأسعار حية قبل المخاطرة بريال واحد.'
+        desc: 'ابدأ برصيد افتراضي 100,000 ريال قطري لتجربة الأسهم الأمريكية بالريال وعملات الخليج بأسعار حية قبل المخاطرة بريال واحد.'
       },
       {
         num: '02',
@@ -108,7 +108,7 @@ export const HOME = {
         desc: 'اربط حساب الوساطة الخارجي المرخّص عندما تكون جاهزاً — مع بورصة قطر وأسواق الخليج ضمن خارطة الطريق.'
       }
     ],
-    marketsTitle: 'الأسواق العالمية بالريال — وبعملتك المحلية.',
+    marketsTitle: 'الأسواق الأمريكية بالريال — وبعملتك المحلية.',
     marketsSub: 'تابع أبرز الأسهم الأمريكية والصناديق الشرعية بالريال القطري، الدينار الكويتي، الدينار الأردني، الريال العُماني، الدينار البحريني، أو الدولار.',
     marketsAll: 'استكشف جميع الأسواق ←',
     cardAction: 'عرض الشارت الحي ←',
@@ -157,10 +157,10 @@ export const PAGES = {
   download: {
     en: {
       metaTitle: 'Download Sayal | iOS & Android — Qatar & the GCC',
-      metaDesc: 'Download Sayal free on iPhone and Android. Practice with 100,000 QAR, follow global stocks in QAR and GCC currencies, read Sayal AI briefs, and check AAOIFI Halal status.',
+      metaDesc: 'Download Sayal free on iPhone and Android. Practice with 100,000 QAR, follow US stocks in QAR and GCC currencies, read Sayal AI briefs, and check AAOIFI Halal status.',
       kicker: 'iOS & Android',
       h1: 'Download Sayal.',
-      sub: 'Practice with 100,000 QAR, get bilingual AI briefs and AAOIFI Halal checks, and follow global markets in your local currency.',
+      sub: 'Practice with 100,000 QAR, get bilingual AI briefs and AAOIFI Halal checks, and follow US stocks in your local currency.',
       highlights: [
         '100,000 QAR risk-free Practice Mode',
         'QAR, KWD, JOD, OMR, BHD & USD views',
@@ -169,10 +169,10 @@ export const PAGES = {
     },
     ar: {
       metaTitle: 'تحميل سيال | iOS وأندرويد — قطر والخليج',
-      metaDesc: 'حمّل تطبيق سيال مجاناً على الآيفون والأندرويد. تدرّب برصيد ١٠٠ ألف ريال افتراضي، وتابع الأسهم العالمية بالريال وعملات الخليج مع ملخصات سيال الذكية وفحص أيوفي الحلال.',
+      metaDesc: 'حمّل تطبيق سيال مجاناً على الآيفون والأندرويد. تدرّب برصيد ١٠٠ ألف ريال افتراضي، وتابع الأسهم الأمريكية بالريال وعملات الخليج مع ملخصات سيال الذكية وفحص أيوفي الحلال.',
       kicker: 'iOS وأندرويد',
       h1: 'حمّل تطبيق سيال.',
-      sub: 'تدرّب برصيد ١٠٠ ألف ريال افتراضي، احصل على ملخصات سيال الذكية وفحص أيوفي الحلال، وتابع الأسواق العالمية بعملتك المحلية.',
+      sub: 'تدرّب برصيد ١٠٠ ألف ريال افتراضي، احصل على ملخصات سيال الذكية وفحص أيوفي الحلال، وتابع الأسهم الأمريكية بعملتك المحلية.',
       highlights: [
         'وضع تدريب مجاني برصيد 100,000 ر.ق',
         'عرض الأسعار بالريال وعملات الخليج والدولار',
@@ -206,10 +206,10 @@ export const PAGES = {
   },
   markets: {
     en: {
-      metaTitle: 'Global Markets in QAR & GCC Currencies | Sayal',
+      metaTitle: 'US Markets in QAR & GCC Currencies | Sayal',
       metaDesc: 'Browse 15 flagship US stocks and Islamic ETFs with live charts, QAR 3.64 peg & GCC currency context, and live Doha NYSE/NASDAQ market status.',
       kicker: 'Markets Directory',
-      h1: 'Global markets in QAR & your local currency.',
+      h1: 'US markets in QAR & your local currency.',
       sub: 'Fifteen flagship US stocks and Shariah-screened ETFs with live charts, 3.64 QAR/USD pricing context, and KWD, JOD, OMR, BHD, and USD support inside Sayal.',
       searchPh: 'Search NVDA, Apple, SPUS, ETF...',
       filterAll: 'All (15)',
@@ -218,10 +218,10 @@ export const PAGES = {
       openLabel: 'View live chart →'
     },
     ar: {
-      metaTitle: 'الأسواق العالمية بالريال وعملات الخليج | سيال',
+      metaTitle: 'الأسواق الأمريكية بالريال وعملات الخليج | سيال',
       metaDesc: 'تصفّح 15 من أبرز الأسهم الأمريكية والصناديق الشرعية بالريال القطري وعملات الخليج مع شارت حي وحالة السوق بتوقيت الدوحة.',
       kicker: 'دليل الأسواق',
-      h1: 'الأسواق العالمية بالريال وعملتك المحلية.',
+      h1: 'الأسواق الأمريكية بالريال وعملتك المحلية.',
       sub: 'خمسة عشر سهماً وصندوقاً شرعياً ومؤشراً أمريكياً مع شارت حي وسعر الربط 3.64 ر.ق ودعم عملات الخليج داخل تطبيق سيال.',
       searchPh: 'ابحث عن NVDA أو آبل أو SPUS...',
       filterAll: 'الكل (15)',
