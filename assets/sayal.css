@@ -1464,12 +1464,43 @@ html[lang="ar"] .footer-wordmark {
   position: relative;
   z-index: 2;
   width: 100%;
+  direction: ltr;
 }
 
 .footer-desert-art {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.footer-palms-art {
+  position: absolute;
+  left: 67%;
+  top: 3%;
+  width: 23.5%;
+  height: 54.545%;
+  display: block;
+  pointer-events: none;
+  transform-origin: 53% 92%;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  animation: sayal-palm-sway 5.8s ease-in-out infinite;
+}
+
+@keyframes sayal-palm-sway {
+  0%, 100% {
+    transform: rotate(-1.9deg) skewX(-1.1deg) translate3d(-1px, 0, 0);
+  }
+  28% {
+    transform: rotate(3.8deg) skewX(2.4deg) translate3d(2px, 0, 0);
+  }
+  52% {
+    transform: rotate(0.4deg) skewX(0.2deg) translate3d(0, 0, 0);
+  }
+  76% {
+    transform: rotate(2.6deg) skewX(1.5deg) translate3d(1px, 0, 0);
+  }
 }
 
 /* Sticky Subtle Mobile Bottom Pill */
@@ -2443,7 +2474,8 @@ html[lang="ar"] .compare-head {
   .phone-slide-3,
   .marquee-track,
   .obsidian-link-shine::before,
-  .candle-ring {
+  .candle-ring,
+  .footer-palms-art {
     animation: none !important;
   }
   .phone-slide-2,
