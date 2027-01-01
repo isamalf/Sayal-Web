@@ -280,6 +280,7 @@ const headersFile = `/.well-known/apple-app-site-association
   Cache-Control: public, max-age=3600
 `;
 writeFileRel('_headers', headersFile);
+writeFileRel('.nojekyll', '');
 
 // Clean up legacy unused root files from pre-revamp site if present
 for (const legacy of ['sayal.css', 'sayal-shared.js']) {
