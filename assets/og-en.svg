@@ -34,7 +34,7 @@
 
   <!-- Main Headline -->
   <text x="80" y="264" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-2.0">Invest in global stocks.</text>
-  <text x="80" y="344" fill="#22C55E" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="62" font-weight="400" letter-spacing="-0.8">Built for Qatar &amp; the GCC.</text>
+  <text x="80" y="344" fill="#22C55E" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-2.0">Built for Qatar &amp; the GCC.</text>
 
   <!-- Subtitle -->
   <text x="80" y="416" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="500">100,000 QAR Practice · Sayal AI Briefs · AAOIFI Halal</text>

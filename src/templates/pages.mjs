@@ -98,10 +98,6 @@ export function renderHome(lang) {
   <!-- 1. Editorial Hero + 3D Titanium iPhone 16 Pro Showcase -->
   <section class="hero">
     <div class="container">
-      <div class="hero-kicker">
-        <span class="hero-kicker-dot" aria-hidden="true"></span>
-        <span>${esc(d.heroKicker)}</span>
-      </div>
       <h1 class="h1-hero">
         <span class="h1-line">${esc(d.h1Lead)}</span>
         <span class="h1-line h1-accent">${esc(d.h1Accent)}</span>
@@ -134,21 +130,37 @@ export function renderHome(lang) {
     </div>
   </section>
 
-  <!-- 2. Editorial Manifesto — "Why we built Sayal" -->
-  <section class="section manifesto-section" aria-labelledby="manifesto-heading">
+  <!-- 2. Pure Obsidian Multi-Currency Markets + Seamless Auto-Rolling Carousel -->
+  <section id="markets" class="section obsidian-band">
     <div class="container">
-      <div class="manifesto-inner">
-        <span class="kicker" id="manifesto-heading">${esc(d.manifestoKicker)}</span>
-        <p class="manifesto-statement">
-          ${esc(d.manifestoStart)}<span class="manifesto-muted">${esc(d.manifestoMuted1)}</span>${esc(d.manifestoMid)}<span class="manifesto-muted">${esc(d.manifestoMuted2)}</span>
-        </p>
-        <p class="manifesto-body">${esc(d.manifestoBody)}</p>
+      <div class="obsidian-head">
+        <div class="obsidian-head-copy">
+          <h2 class="h2">${esc(d.marketsTitle)}</h2>
+          <p class="obsidian-sub">${esc(d.marketsSub)}</p>
+          <div class="currency-pills" aria-label="${isAr ? 'العملات المدعومة' : 'Supported currencies'}">
+            ${currencies.map((c, idx) => `<span class="currency-pill${idx === 0 ? ' currency-pill-primary' : ''}">${c}</span>`).join('')}
+          </div>
+        </div>
+        <a href="${marketsHref}" class="obsidian-link-shine">
+          <span>${esc(d.marketsAll)}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="marquee-viewport" aria-label="${isAr ? 'الأسهم الأمريكية والصناديق الشرعية المميزة' : 'Featured US stocks and Islamic ETFs'}">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          ${renderMarqueeCards(lang, stocksBase, d.cardAction, false)}
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          ${renderMarqueeCards(lang, stocksBase, d.cardAction, true)}
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 3. Three-Step Arc: 01 Risk nothing · 02 Learn everything · 03 Then own it -->
-  <section class="section-tight steps-section" aria-labelledby="steps-heading">
+  <section class="section steps-section" aria-labelledby="steps-heading">
     <div class="container">
       <div class="steps-head">
         <span class="kicker">${esc(d.stepsKicker)}</span>
@@ -169,29 +181,15 @@ export function renderHome(lang) {
     </div>
   </section>
 
-  <!-- 4. Pure Obsidian Multi-Currency Markets + Seamless Auto-Rolling Carousel -->
-  <section id="markets" class="section obsidian-band">
+  <!-- 4. Editorial Manifesto — "Why we built Sayal" -->
+  <section class="section manifesto-section" aria-labelledby="manifesto-heading">
     <div class="container">
-      <div class="obsidian-head">
-        <div class="obsidian-head-copy">
-          <h2 class="h2">${esc(d.marketsTitle)}</h2>
-          <p class="obsidian-sub">${esc(d.marketsSub)}</p>
-          <div class="currency-pills" aria-label="${isAr ? 'العملات المدعومة' : 'Supported currencies'}">
-            ${currencies.map((c, idx) => `<span class="currency-pill${idx === 0 ? ' currency-pill-primary' : ''}">${c}</span>`).join('')}
-          </div>
-        </div>
-        <a href="${marketsHref}" class="obsidian-link">${esc(d.marketsAll)}</a>
-      </div>
-    </div>
-
-    <div class="marquee-viewport" aria-label="${isAr ? 'الأسهم الأمريكية والصناديق الشرعية المميزة' : 'Featured US stocks and Islamic ETFs'}">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          ${renderMarqueeCards(lang, stocksBase, d.cardAction, false)}
-        </div>
-        <div class="marquee-group" aria-hidden="true">
-          ${renderMarqueeCards(lang, stocksBase, d.cardAction, true)}
-        </div>
+      <div class="manifesto-inner">
+        <span class="kicker" id="manifesto-heading">${esc(d.manifestoKicker)}</span>
+        <p class="manifesto-statement">
+          ${esc(d.manifestoStart)}<span class="manifesto-muted">${esc(d.manifestoMuted1)}</span>
+        </p>
+        <p class="manifesto-body">${esc(d.manifestoBody)}</p>
       </div>
     </div>
   </section>

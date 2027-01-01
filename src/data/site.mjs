@@ -29,7 +29,8 @@ export const UI = {
     nav: [
       { label: 'Markets', href: '/markets/' },
       { label: 'Guides', href: '/guides/' },
-      { label: 'Support', href: '/help-support/' }
+      { label: 'Support', href: '/help-support/' },
+      { label: 'Contact', href: '/#contact' }
     ],
     navCta: 'Download',
     menuOpen: 'Open menu',
@@ -60,7 +61,8 @@ export const UI = {
     nav: [
       { label: 'الأسواق', href: '/ar/markets/' },
       { label: 'الأدلة', href: '/ar/guides/' },
-      { label: 'الدعم', href: '/ar/help-support/' }
+      { label: 'الدعم', href: '/ar/help-support/' },
+      { label: 'تواصل معنا', href: '/ar/#contact' }
     ],
     navCta: 'تحميل',
     menuOpen: 'فتح القائمة',
