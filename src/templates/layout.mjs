@@ -41,7 +41,7 @@ export function renderFaq(faqs) {
 function desertIllustrationHtml() {
   return `<div class="footer-art-wrap">
     <img class="footer-desert-art" src="/assets/footer-desert.webp?v=5" alt="" width="2200" height="792" />
-    <img class="footer-palms-art" src="/assets/footer-palms.webp?v=1" alt="" width="517" height="432" />
+    <img class="footer-palms-art" src="/assets/footer-palms.webp?v=2" alt="" width="517" height="432" />
   </div>`;
 }
 
@@ -142,7 +142,7 @@ export function renderLayout({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="${fontsUrl}" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/sayal.css?v=12" />
+  <link rel="stylesheet" href="/assets/sayal.css?v=13" />
   ${schemaScript}
 </head>
 <body>
@@ -211,7 +211,7 @@ export function renderLayout({
 
   ${showStickyPill ? `<a href="${dlHref}" id="sticky-pill" class="sticky-pill"><span class="sticky-dot" aria-hidden="true"></span><span>${esc(t.stickyCta)}</span></a>` : ''}
 
-  <script src="/assets/sayal.js?v=12" defer></script>
+  <script src="/assets/sayal.js?v=13" defer></script>
 </body>
 </html>`;
 }

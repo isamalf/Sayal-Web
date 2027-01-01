@@ -523,6 +523,7 @@
         el.textContent = st.countdown;
       });
       if (mhRoot) {
+        mhRoot.setAttribute('data-state', st.state);
         var dotEl = mhRoot.querySelector('[data-mh-dot]');
         var titleEl = mhRoot.querySelector('[data-mh-title]');
         var subEl = mhRoot.querySelector('[data-mh-sub]');

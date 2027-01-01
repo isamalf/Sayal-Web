@@ -1449,8 +1449,10 @@ html[dir="rtl"] .field-select {
   font-weight: 800;
   line-height: 0.84;
   letter-spacing: -0.04em;
-  color: var(--emerald);
-  opacity: 0.095;
+  color: #FFFFFF;
+  paint-order: stroke fill;
+  -webkit-text-stroke: clamp(1.4px, 0.22vw, 3px) rgba(17, 94, 56, 0.28);
+  opacity: 1;
   white-space: nowrap;
 }
 html[lang="ar"] .footer-wordmark {
@@ -1458,6 +1460,7 @@ html[lang="ar"] .footer-wordmark {
   letter-spacing: 0;
   line-height: 1.04;
   font-size: clamp(5rem, 19vw, 14.5rem);
+  -webkit-text-stroke: clamp(1.6px, 0.24vw, 3.2px) rgba(17, 94, 56, 0.28);
 }
 
 .footer-art-wrap {
@@ -1476,12 +1479,12 @@ html[lang="ar"] .footer-wordmark {
 .footer-palms-art {
   position: absolute;
   left: 67%;
-  top: 3%;
+  top: 5.95%;
   width: 23.5%;
   height: 54.545%;
   display: block;
   pointer-events: none;
-  transform-origin: 53% 92%;
+  transform-origin: 53% 93%;
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -1936,17 +1939,40 @@ html[lang="ar"] .compare-head {
   margin-top: 20px;
 }
 .status-dot {
-  width: 8px;
-  height: 8px;
+  position: relative;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: var(--emerald-chart);
+  background: #22C55E;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22), 0 0 10px rgba(34, 197, 94, 0.72);
   flex-shrink: 0;
 }
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.45);
+  animation: sayal-status-pulse 2s ease-out infinite;
+}
 .status-dot.closed {
-  background: #9CA3AF;
+  background: #EF4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22), 0 0 10px rgba(239, 68, 68, 0.68);
+}
+.status-dot.closed::after {
+  display: none;
 }
 .status-dot.extended {
   background: #F59E0B;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22), 0 0 10px rgba(245, 158, 11, 0.68);
+}
+.status-dot.extended::after {
+  background: rgba(245, 158, 11, 0.4);
+}
+@keyframes sayal-status-pulse {
+  0% { transform: scale(0.75); opacity: 0.85; }
+  75% { transform: scale(1.85); opacity: 0; }
+  100% { transform: scale(1.85); opacity: 0; }
 }
 
 /* Dedicated US Market Hours Page (/us-market-hours/) */
@@ -1971,7 +1997,11 @@ html[lang="ar"] .compare-head {
 .mh-status-row {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+}
+.mh-live-card .status-dot {
+  width: 11px;
+  height: 11px;
 }
 .mh-status-title {
   font-size: clamp(1.0625rem, 2.2vw, 1.375rem);
@@ -1988,6 +2018,16 @@ html[lang="ar"] .compare-head {
   color: var(--emerald-chart);
   font-size: 0.8125rem;
   font-weight: 600;
+}
+.mh-live-card[data-state="closed"] .mh-countdown-pill {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.34);
+  color: #FCA5A5;
+}
+.mh-live-card[data-state="extended"] .mh-countdown-pill {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.34);
+  color: #FCD34D;
 }
 .mh-countdown-pill:empty { display: none; }
 .mh-status-sub {
@@ -2475,7 +2515,8 @@ html[lang="ar"] .compare-head {
   .marquee-track,
   .obsidian-link-shine::before,
   .candle-ring,
-  .footer-palms-art {
+  .footer-palms-art,
+  .status-dot::after {
     animation: none !important;
   }
   .phone-slide-2,
