@@ -80,37 +80,37 @@ export const HOME = {
     metaDesc: 'استثمر وتعلّم الأسهم الأمريكية من قطر والخليج. تدرّب برصيد ١٠٠ ألف ريال افتراضي، احصل على ملخصات سيال الذكية وفحص أيوفي الحلال، واربط حساب الوساطة عندما تكون جاهزاً.',
     h1Lead: 'استثمر في الأسهم الأمريكية.',
     h1Accent: 'مصمم لقطر والخليج.',
-    slogan: 'لا تخاطر بشيء. تعلّم كل شيء. ثم امتلكه.',
-    subtitle: 'تدرّب برصيد ١٠٠ ألف ريال افتراضي، احصل على ملخصات سيال الذكية والفحص الشرعي (أيوفي)، واربط حساب الوساطة الخاص بك عندما تكون جاهزاً.',
-    manifestoKicker: 'لماذا أنشأنا سيال',
-    manifestoStart: 'الاستثمار يجب أن يكون واضحاً ومرحّباً وقريباً من حياتك اليومية — ',
-    manifestoMuted1: 'لا معقداً أو بعيد المنال.',
-    manifestoBody: 'الثقافة المالية الحقيقية والوصول العادل إلى الأسواق حقٌّ للجميع في قطر والمنطقة، لا لفئة محدودة فقط. أنشأنا سيال لنوفّر لكل فرد مساحة هادئة وواضحة للتعلّم بالوتيرة التي تناسبه — عبر التدريب دون مخاطرة بعملتك المحلية، وملخصات ذكية واضحة بالعربية والإنجليزية، وفحص شرعي موثوق منذ البداية.',
+    slogan: 'تدرّب بدون مخاطرة. افهم السوق. وابدأ بثقة.',
+    subtitle: 'ابدأ برصيد ١٠٠ ألف ريال افتراضي، مع ملخصات سيال الذكية وفحص أيوفي الشرعي، واربط حساب الوساطة متى ما كنت جاهزاً.',
+    manifestoKicker: 'لماذا بنينا سيال',
+    manifestoStart: 'الاستثمار يجب أن يكون واضحاً وسهلاً وقريباً منك — ',
+    manifestoMuted1: 'لا معقداً ولا بعيداً عن متناولك.',
+    manifestoBody: 'الوعي المالي والوصول السهل للأسواق حق للجميع في قطر والمنطقة، لا لعدد محدود فقط. بنينا سيال لنعطيك مساحة هادئة وواضحة تتعلّم فيها على راحتك — بتدريب مجاني بعملتك المحلية، وملخصات ذكية واضحة بالعربية والإنجليزية، وفحص شرعي مريح للبال منذ البداية.',
     stepsKicker: 'كيف يعمل سيال',
-    stepsTitle: 'من أول خطوة تعلّم إلى امتلاكٍ واعٍ.',
+    stepsTitle: 'تعلّم السوق خطوة بخطوة، وابدأ بثقة.',
     steps: [
       {
         num: '01',
-        arc: 'لا تخاطر بشيء',
-        title: 'تدريب بـ 100,000 ر.ق',
-        desc: 'ابدأ برصيد افتراضي 100,000 ريال قطري لتجربة الأسهم الأمريكية بالريال وعملات الخليج بأسعار حية قبل المخاطرة بريال واحد.'
+        arc: 'بدون مخاطرة',
+        title: 'تدرّب بـ 100,000 ر.ق',
+        desc: 'جرّب الأسهم الأمريكية بالريال وعملات الخليج برصيد افتراضي 100,000 ر.ق وبأسعار حية قبل أن تخاطر بريال واحد.'
       },
       {
         num: '02',
-        arc: 'تعلّم كل شيء',
-        title: 'ملخصات سيال الذكية وفحص أيوفي الحلال',
-        desc: 'ملخصات واضحة للشركات بالعربية والإنجليزية مع فحص شرعي مدمج وفق معيار أيوفي 21. ثلاث مجانية من كل ميزة كل شهر.'
+        arc: 'افهم كل شركة',
+        title: 'ملخصات سيال الذكية وفحص أيوفي',
+        desc: 'ملخصات بسيطة وواضحة بالعربية والإنجليزية مع فحص شرعي مدمج حسب معيار أيوفي 21. ثلاث مجانية من كل ميزة كل شهر.'
       },
       {
         num: '03',
-        arc: 'ثم امتلكه',
+        arc: 'ابدأ بثقة',
         title: 'اربط حساب الوساطة الخاص بك',
-        desc: 'اربط حساب الوساطة الخارجي المرخّص عندما تكون جاهزاً — مع بورصة قطر وأسواق الخليج ضمن خارطة الطريق.'
+        desc: 'عندما تكون جاهزاً، اربط حساب الوساطة المرخّص الخاص بك — مع بورصة قطر وأسواق الخليج ضمن خطتنا القادمة.'
       }
     ],
-    marketsTitle: 'الأسواق الأمريكية بالريال — وبعملتك المحلية.',
-    marketsSub: 'تابع أبرز الأسهم الأمريكية والصناديق الشرعية بالريال القطري، الدينار الكويتي، الدينار الأردني، الريال العُماني، الدينار البحريني، أو الدولار.',
-    marketsAll: 'استكشف جميع الأسواق ←',
+    marketsTitle: 'السوق الأمريكي بالريال — وبعملتك المحلية.',
+    marketsSub: 'تابع أبرز الأسهم الأمريكية والصناديق الحلال بالريال القطري، الدينار الكويتي، الدينار الأردني، الريال العُماني، الدينار البحريني، أو الدولار.',
+    marketsAll: 'تصفّح جميع الأسواق ←',
     cardAction: 'عرض الشارت الحي ←',
     faqTitle: 'الأسئلة الشائعة',
     faqs: [
@@ -140,8 +140,8 @@ export const HOME = {
       }
     ],
     contactKicker: 'تواصل معنا',
-    contactTitle: 'تحدث مع فريقنا',
-    contactSub: 'لديك سؤال أو اقتراح أو استفسار؟ أرسل رسالتك أدناه وسنرد عليك في أقرب وقت.',
+    contactTitle: 'تواصل مع فريقنا',
+    contactSub: 'عندك سؤال أو اقتراح؟ أرسل لنا رسالتك وسنرد عليك في أقرب وقت.',
     contactDirectPre: 'أو راسلنا مباشرة عبر',
     formName: 'الاسم الكامل',
     formNamePh: 'الاسم الكامل',
@@ -206,28 +206,52 @@ export const PAGES = {
   },
   markets: {
     en: {
-      metaTitle: 'US Markets in QAR & GCC Currencies | Sayal',
-      metaDesc: 'Browse 15 flagship US stocks and Islamic ETFs with live charts, QAR 3.64 peg & GCC currency context, and live Doha NYSE/NASDAQ market status.',
+      metaTitle: 'US Markets in QAR & GCC Opening Hours | Sayal',
+      metaDesc: 'Browse 15 flagship US stocks and Islamic ETFs with live charts, QAR 3.64 peg & GCC currency context, and live US stock market opening hours in Qatar, Kuwait, Bahrain, Jordan, and Oman.',
       kicker: 'Markets Directory',
       h1: 'US markets in QAR & your local currency.',
-      sub: 'Fifteen flagship US stocks and Shariah-screened ETFs with live charts, 3.64 QAR/USD pricing context, and KWD, JOD, OMR, BHD, and USD support inside Sayal.',
+      sub: 'Fifteen flagship US stocks and Shariah-screened ETFs with live charts, 3.64 QAR/USD pricing context, and live NYSE/NASDAQ session times for Qatar and the GCC.',
       searchPh: 'Search NVDA, Apple, SPUS, ETF...',
       filterAll: 'All (15)',
       filterStock: 'Stocks (11)',
       filterEtf: 'ETFs (4)',
-      openLabel: 'View live chart →'
+      openLabel: 'View live chart →',
+      hoursTitle: 'US stock market opening times in Qatar & the GCC',
+      hoursSub: 'NYSE and NASDAQ trade Monday to Friday. Because the Gulf does not observe daylight saving time, local opening hours shift by one hour in March and November.',
+      hoursGuideLabel: 'Full pre-market & holiday guide →',
+      hoursRows: [
+        { region: 'Qatar, Kuwait, Bahrain & Jordan (UTC+3)', summer: '4:30 PM – 11:00 PM', winter: '5:30 PM – 12:00 AM' },
+        { region: 'Oman (UTC+4)', summer: '5:30 PM – 12:00 AM', winter: '6:30 PM – 1:00 AM' }
+      ],
+      faqs: [
+        { q: 'What time does the US stock market open in Qatar today?', a: 'NYSE and NASDAQ regular trading opens at 4:30 PM Doha time during US Daylight Time (March–November) and 5:30 PM Doha time during US Standard Time (November–March).' },
+        { q: 'What are US stock market hours in Kuwait, Bahrain, Jordan, and Oman?', a: 'Kuwait, Bahrain, and Jordan share Qatar’s UTC+3 window (4:30 PM – 11:00 PM in US summer; 5:30 PM – 12:00 AM in US winter). Oman (UTC+4) runs one hour later: 5:30 PM – 12:00 AM in summer and 6:30 PM – 1:00 AM in winter.' },
+        { q: 'Is the US stock market open on Friday or Saturday in Qatar?', a: 'Yes on Friday (Monday through Friday trading week), and closed all day Saturday and Sunday plus US federal market holidays.' }
+      ]
     },
     ar: {
-      metaTitle: 'الأسواق الأمريكية بالريال وعملات الخليج | سيال',
-      metaDesc: 'تصفّح 15 من أبرز الأسهم الأمريكية والصناديق الشرعية بالريال القطري وعملات الخليج مع شارت حي وحالة السوق بتوقيت الدوحة.',
+      metaTitle: 'السوق الأمريكي بالريال وأوقات الافتتاح في قطر والخليج | سيال',
+      metaDesc: 'تصفّح 15 من أبرز الأسهم الأمريكية والصناديق الحلال بالريال القطري وعملات الخليج مع أوقات فتح وإغلاق السوق الأمريكي الحية بتوقيت قطر والكويت والبحرين والأردن وعُمان.',
       kicker: 'دليل الأسواق',
-      h1: 'الأسواق الأمريكية بالريال وعملتك المحلية.',
-      sub: 'خمسة عشر سهماً وصندوقاً شرعياً ومؤشراً أمريكياً مع شارت حي وسعر الربط 3.64 ر.ق ودعم عملات الخليج داخل تطبيق سيال.',
+      h1: 'السوق الأمريكي بالريال وعملتك المحلية.',
+      sub: 'خمسة عشر سهماً وصندوقاً حلالاً ومؤشراً أمريكياً مع شارت حي وسعر الربط 3.64 ر.ق وأوقات جلسات نيويورك وناسداك بتوقيت قطر والخليج.',
       searchPh: 'ابحث عن NVDA أو آبل أو SPUS...',
       filterAll: 'الكل (15)',
       filterStock: 'الأسهم (11)',
       filterEtf: 'الصناديق (4)',
-      openLabel: 'عرض الشارت الحي ←'
+      openLabel: 'عرض الشارت الحي ←',
+      hoursTitle: 'أوقات فتح السوق الأمريكي بتوقيت قطر والخليج',
+      hoursSub: 'تعمل بورصتا نيويورك وناسداك من الاثنين إلى الجمعة، وتتغيّر ساعة الافتتاح بتوقيت الخليج ساعة واحدة في مارس ونوفمبر بسبب التوقيت الصيفي الأمريكي.',
+      hoursGuideLabel: 'دليل أوقات ما قبل السوق والعطلات ←',
+      hoursRows: [
+        { region: 'قطر والكويت والبحرين والأردن (UTC+3)', summer: '4:30 م – 11:00 م', winter: '5:30 م – 12:00 ص' },
+        { region: 'عُمان (UTC+4)', summer: '5:30 م – 12:00 ص', winter: '6:30 م – 1:00 ص' }
+      ],
+      faqs: [
+        { q: 'متى يفتح السوق الأمريكي اليوم بتوقيت قطر؟', a: 'تفتح الجلسة الرسمية لنيويورك وناسداك الساعة 4:30 مساءً بتوقيت الدوحة في الصيف الأمريكي (مارس – نوفمبر)، والساعة 5:30 مساءً في الشتاء الأمريكي (نوفمبر – مارس).' },
+        { q: 'ما أوقات السوق الأمريكي بتوقيت الكويت والبحرين والأردن وعُمان؟', a: 'الكويت والبحرين والأردن بنفس توقيت قطر (4:30 م – 11:00 م صيفاً، و5:30 م – 12:00 ص شتاءً). أما عُمان (UTC+4) فتتقدم بساعة: 5:30 م – 12:00 ص صيفاً و6:30 م – 1:00 ص شتاءً.' },
+        { q: 'هل السوق الأمريكي مفتوح يوم الجمعة أو السبت بتوقيت قطر؟', a: 'نعم يعمل يوم الجمعة (أسبوع التداول من الاثنين إلى الجمعة)، ويكون مغلقاً طوال يومي السبت والأحد والعطلات الأمريكية الرسمية.' }
+      ]
     }
   },
   guidesHub: {

@@ -2,7 +2,7 @@
 
 > Bilingual (English and Arabic) US stock investing and market-learning mobile platform built in Doha for Qatar and the GCC. Follow US stocks and Islamic ETFs in QAR (official 3.64 QAR/USD peg), KWD, JOD, OMR, BHD, or USD; practice risk-free with 100,000 QAR in virtual funds; read bilingual Sayal AI briefs; check AAOIFI Standard 21 Halal status; and optionally link a separate regulated brokerage account.
 
-Slogan: Risk nothing. Learn everything. Then own it. (AR: لا تخاطر بشيء. تعلّم كل شيء. ثم امتلكه.)
+Slogan: Risk nothing. Learn everything. Then own it. (AR: تدرّب بدون مخاطرة. افهم السوق. وابدأ بثقة.)
 Last updated: 2027-01-01
 Official domain: https://sayal.qa
 Languages: English (/) and Arabic (/ar/)

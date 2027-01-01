@@ -913,6 +913,30 @@ html[lang="ar"] .manifesto-statement {
   color: var(--emerald-chart);
 }
 
+.obsidian-hours-bar {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 0.8125rem;
+}
+.obsidian-hours-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+}
+.obsidian-hours-link {
+  color: var(--emerald-chart);
+  font-weight: 600;
+  transition: opacity 0.18s ease;
+}
+.obsidian-hours-link:hover {
+  opacity: 0.8;
+}
+
 /* Luminous "Explore all markets" CTA with gentle specular sheen */
 .obsidian-link-shine {
   position: relative;
@@ -1086,23 +1110,23 @@ html[dir="rtl"] .marquee-card {
   text-overflow: ellipsis;
 }
 
-.marquee-spark {
-  margin: 16px 0 12px;
-  height: 36px;
+.marquee-candles {
+  margin: 14px 0 12px;
+  height: 52px;
   width: 100%;
 }
-.marquee-spark svg {
+.marquee-candles svg {
   width: 100%;
-  height: 36px;
+  height: 52px;
   overflow: visible;
 }
-.spark-ring {
+.candle-ring {
   transform-box: fill-box;
   transform-origin: center;
   animation: sayal-pulse-ring 1.8s ease-out infinite;
 }
 @keyframes sayal-pulse-ring {
-  0% { transform: scale(0.75); opacity: 0.7; }
+  0% { transform: scale(0.75); opacity: 0.72; }
   70% { transform: scale(1.65); opacity: 0; }
   100% { transform: scale(1.65); opacity: 0; }
 }
@@ -1329,76 +1353,21 @@ html[dir="rtl"] .field-select {
 }
 
 /* ============================================================================
-   7. ARCHITECTURAL FOOTER + EMBOSSED WORDMARK & EDITORIAL DESERT ILLUSTRATION
+   7. ARCHITECTURAL FOOTER + FULL-BLEED BOTTOM-FLUSH ILLUSTRATED DESERT SCENE
    ============================================================================ */
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 0 0 44px;
+  padding: 44px 0 0;
   overflow-x: clip;
 }
 
-.footer-scene {
-  position: relative;
-  padding-top: 36px;
-  overflow: hidden;
-  user-select: none;
-  -webkit-user-select: none;
-  pointer-events: none;
-  color: var(--ink);
-  border-bottom: 1px solid var(--border);
-}
-
-.footer-wordmark-wrap {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  margin-bottom: -36px;
-}
-@media (min-width: 768px) {
-  .footer-scene { padding-top: 52px; }
-  .footer-wordmark-wrap { margin-bottom: -110px; }
-}
-
-.footer-wordmark {
-  display: block;
-  font-size: clamp(4.75rem, 20vw, 15.5rem);
-  font-weight: 800;
-  line-height: 0.86;
-  letter-spacing: -0.04em;
-  color: var(--ink);
-  opacity: 0.075;
-  white-space: nowrap;
-}
-html[lang="ar"] .footer-wordmark {
-  font-family: var(--font-ar);
-  letter-spacing: 0;
-  line-height: 1.06;
-  font-size: clamp(4.75rem, 18vw, 13.5rem);
-}
-
-.footer-art-wrap {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1400px;
-  margin-inline: auto;
-}
-
-.footer-desert-art {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 .footer-top {
-  margin-top: 32px;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 @media (min-width: 768px) {
   .footer-top {
-    margin-top: 36px;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
@@ -1422,7 +1391,15 @@ html[lang="ar"] .footer-wordmark {
   border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+}
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+  }
 }
 
 .footer-disclaimer {
@@ -1430,12 +1407,68 @@ html[lang="ar"] .footer-wordmark {
   font-size: 0.75rem;
   line-height: 1.55;
   color: var(--muted-light);
+  max-width: 76ch;
 }
 
 .footer-copy {
   margin: 0;
   font-size: 0.75rem;
   color: var(--muted-light);
+  white-space: nowrap;
+}
+
+.footer-scene {
+  position: relative;
+  width: 100%;
+  margin-top: 32px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 55% at 50% 62%, rgba(17, 94, 56, 0.055) 0%, rgba(245, 243, 238, 0) 75%);
+}
+@media (min-width: 768px) {
+  .footer-scene { margin-top: 40px; }
+}
+
+.footer-wordmark-wrap {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding-inline: var(--pad-x);
+  margin-bottom: -44px;
+}
+@media (min-width: 768px) {
+  .footer-wordmark-wrap { margin-bottom: -124px; }
+}
+
+.footer-wordmark {
+  display: block;
+  font-size: clamp(5rem, 21vw, 17rem);
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+  color: var(--emerald);
+  opacity: 0.095;
+  white-space: nowrap;
+}
+html[lang="ar"] .footer-wordmark {
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+  line-height: 1.04;
+  font-size: clamp(5rem, 19vw, 14.5rem);
+}
+
+.footer-art-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.footer-desert-art {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* Sticky Subtle Mobile Bottom Pill */
@@ -1992,6 +2025,90 @@ html[lang="ar"] .compare-head {
   border-radius: var(--radius-pill);
 }
 
+/* Markets Directory: Compact Qatar & GCC US Market Hours Card */
+.hours-card {
+  margin-top: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 22px;
+}
+@media (min-width: 768px) {
+  .hours-card { padding: 32px; }
+}
+.hours-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.hours-card-sub {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  max-width: 64ch;
+  line-height: 1.6;
+}
+.hours-countdown {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 94, 56, 0.08);
+  color: var(--emerald);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hours-countdown:empty {
+  display: none;
+}
+.hours-table {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.hours-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  align-items: center;
+}
+.hours-row:last-child {
+  border-bottom: 0;
+}
+.hours-row-head {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted-light);
+  padding-top: 0;
+}
+.hours-region {
+  font-weight: 600;
+  color: var(--ink);
+}
+@media (max-width: 600px) {
+  .hours-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hours-row-head > span:first-child {
+    display: none;
+  }
+  .hours-region {
+    grid-column: 1 / -1;
+  }
+}
+.hours-card-foot {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
 /* ============================================================================
    10. DOWNLOAD & INVITE OBSIDIAN STAGE (ZERO QR CODES)
    ============================================================================ */
@@ -2160,7 +2277,7 @@ html[lang="ar"] .compare-head {
   .phone-slide-3,
   .marquee-track,
   .obsidian-link-shine::before,
-  .spark-ring {
+  .candle-ring {
     animation: none !important;
   }
   .phone-slide-2,

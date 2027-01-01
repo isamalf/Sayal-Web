@@ -4,24 +4,6 @@ import { STOCKS } from '../data/stocks.mjs';
 import { STOCK_INSIGHTS } from '../data/stock-insights.mjs';
 import { esc, storePills, renderFaq, baseJsonLd, renderLayout } from './layout.mjs';
 
-const SPARKLINES = {
-  NVDA: 'M2 26 L32 22 L62 24 L92 15 L122 18 L152 11 L182 13 L212 6',
-  AAPL: 'M2 24 L32 21 L62 22 L92 17 L122 15 L152 16 L182 10 L212 8',
-  MSFT: 'M2 25 L32 22 L62 19 L92 20 L122 14 L152 12 L182 9 L212 7',
-  TSLA: 'M2 22 L32 26 L62 15 L92 23 L122 13 L152 17 L182 9 L212 6',
-  AMZN: 'M2 26 L32 23 L62 18 L92 19 L122 13 L152 15 L182 10 L212 7',
-  GOOGL: 'M2 23 L32 19 L62 21 L92 15 L122 16 L152 11 L182 12 L212 7',
-  META: 'M2 27 L32 21 L62 23 L92 14 L122 16 L152 10 L182 8 L212 5',
-  SPUS: 'M2 25 L32 22 L62 20 L92 18 L122 15 L152 13 L182 10 L212 7',
-  HLAL: 'M2 26 L32 23 L62 21 L92 17 L122 16 L152 12 L182 11 L212 8',
-  VOO: 'M2 25 L32 22 L62 20 L92 19 L122 15 L152 13 L182 9 L212 7',
-  QQQ: 'M2 26 L32 21 L62 22 L92 16 L122 14 L152 11 L182 8 L212 6',
-  AMD: 'M2 24 L32 27 L62 18 L92 20 L122 14 L152 16 L182 10 L212 7',
-  AVGO: 'M2 27 L32 23 L62 19 L92 17 L122 15 L152 10 L182 9 L212 5',
-  PLTR: 'M2 28 L32 24 L62 25 L92 18 L122 15 L152 11 L182 8 L212 4',
-  NFLX: 'M2 25 L32 20 L62 22 L92 16 L122 13 L152 14 L182 9 L212 6'
-};
-
 function stockCardBadge(st, lang) {
   if (st.ticker === 'SPUS' || st.ticker === 'HLAL') {
     return lang === 'ar' ? 'صندوق شرعي' : 'Shariah ETF';
@@ -60,34 +42,47 @@ function stockCardBadge(st, lang) {
     : `${st.exchange} · ${shortSecEn[st.ticker] || st.en.sector}`;
 }
 
+function initialCandlesSvg(seed) {
+  const count = 14;
+  let price = 36 - (seed % 4) * 3.5;
+  let out = '';
+  for (let i = 0; i < count; i++) {
+    const trend = Math.sin((i + 1) * 0.72 + seed * 1.9) * 8.5 + Math.cos((i + 2) * 1.35 + seed) * 5.2;
+    const open = price;
+    const close = Math.max(8, Math.min(44, open - trend * 0.78));
+    const high = Math.max(3, Math.min(open, close) - (2.4 + Math.abs(Math.sin(i * 2.1 + seed)) * 4.2));
+    const low = Math.min(49, Math.max(open, close) + (2.4 + Math.abs(Math.cos(i * 1.9 + seed)) * 4.2));
+    const up = close <= open;
+    const color = up ? '#22C55E' : '#EF4444';
+    const cx = 8 + i * 15.5;
+    const top = Math.min(open, close);
+    const bodyH = Math.max(3.6, Math.abs(close - open));
+    out += `<line class="cw" x1="${cx.toFixed(1)}" y1="${high.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${low.toFixed(1)}" stroke="${color}" stroke-opacity="0.82" stroke-width="1.35" stroke-linecap="round"/>`;
+    out += `<rect class="cb" x="${(cx - 4.4).toFixed(1)}" y="${top.toFixed(1)}" width="8.8" height="${bodyH.toFixed(1)}" rx="1.4" fill="${color}"/>`;
+    price = close;
+  }
+  const tipColor = price <= 26 ? '#22C55E' : '#EF4444';
+  out += `<circle class="candle-ring" cx="209.5" cy="${price.toFixed(1)}" r="6" fill="${tipColor}" fill-opacity="0.26"/>`;
+  out += `<circle class="candle-dot" cx="209.5" cy="${price.toFixed(1)}" r="2.6" fill="${tipColor}"/>`;
+  return out;
+}
+
 function renderMarqueeCards(lang, stocksBase, actionLabel, isClone = false) {
   const isAr = lang === 'ar';
   const liveLabel = isAr ? 'مباشر' : 'Live';
   return STOCKS.map((st, idx) => {
     const info = st[lang];
     const badge = stockCardBadge(st, lang);
-    const spark = SPARKLINES[st.ticker] || SPARKLINES.NVDA;
-    const sparkArea = `${spark} L212 36 L2 36 Z`;
     const isShariah = st.ticker === 'SPUS' || st.ticker === 'HLAL';
-    const gradId = `sg-${st.ticker.toLowerCase()}-${isClone ? 'c' : 'p'}`;
     return `<a href="${stocksBase}${st.slug}/" class="marquee-card"${isClone ? ' tabindex="-1"' : ''}>
       <div class="marquee-card-head">
         <span class="marquee-ticker">${st.ticker}</span>
         <span class="marquee-badge${isShariah ? ' marquee-badge-halal' : ''}">${esc(badge)}</span>
       </div>
       <div class="marquee-company">${esc(info.shortName)}</div>
-      <div class="marquee-spark" aria-hidden="true">
-        <svg viewBox="0 0 220 36" fill="none" data-live-spark="${st.ticker}" data-seed="${idx + 1}">
-          <defs>
-            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#22C55E" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <path class="spark-area" d="${sparkArea}" fill="url(#${gradId})"/>
-          <path class="spark-line" d="${spark}" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle class="spark-ring" cx="212" cy="7" r="6" fill="#22C55E" fill-opacity="0.24"/>
-          <circle class="spark-dot" cx="212" cy="7" r="3" fill="#22C55E"/>
+      <div class="marquee-candles" aria-hidden="true">
+        <svg viewBox="0 0 220 52" fill="none" data-live-candles="${st.ticker}" data-seed="${idx + 1}">
+          ${initialCandlesSvg(idx + 1)}
         </svg>
       </div>
       <div class="marquee-foot">
@@ -154,6 +149,13 @@ export function renderHome(lang) {
           <p class="obsidian-sub">${esc(d.marketsSub)}</p>
           <div class="currency-pills" aria-label="${isAr ? 'العملات المدعومة' : 'Supported currencies'}">
             ${currencies.map((c, idx) => `<span class="currency-pill${idx === 0 ? ' currency-pill-primary' : ''}">${c}</span>`).join('')}
+          </div>
+          <div class="obsidian-hours-bar">
+            <span class="obsidian-hours-status tabular" data-doha-status>
+              <span class="status-dot" data-dot aria-hidden="true"></span>
+              <span data-label>${isAr ? 'السوق الأمريكي بتوقيت الدوحة' : 'US Market Hours (Doha AST)'}</span>
+            </span>
+            <a href="${isAr ? '/ar/guides/us-market-hours-qatar/' : '/guides/us-market-hours-qatar/'}" class="obsidian-hours-link">${isAr ? 'أوقات الافتتاح في قطر والخليج ←' : 'Qatar &amp; GCC opening hours →'}</a>
           </div>
         </div>
         <a href="${marketsHref}" class="obsidian-link-shine">
@@ -450,6 +452,39 @@ export function renderMarkets(lang) {
           </a>`;
         }).join('')}
       </div>
+
+      <!-- Compact High-Intent US Market Opening Hours Card for Qatar & GCC (SEO & AI Search) -->
+      <section class="hours-card" aria-labelledby="gcc-hours-heading">
+        <div class="hours-card-head">
+          <div>
+            <h2 id="gcc-hours-heading" class="h3">${esc(d.hoursTitle)}</h2>
+            <p class="hours-card-sub">${esc(d.hoursSub)}</p>
+          </div>
+          <span class="hours-countdown tabular" data-doha-countdown></span>
+        </div>
+        <div class="hours-table" role="table">
+          <div class="hours-row hours-row-head" role="row">
+            <span role="columnheader">${isAr ? 'المنطقة' : 'Region'}</span>
+            <span role="columnheader">${isAr ? 'الصيف الأمريكي (مارس – نوفمبر)' : 'US Summer (Mar – Nov, EDT)'}</span>
+            <span role="columnheader">${isAr ? 'الشتاء الأمريكي (نوفمبر – مارس)' : 'US Winter (Nov – Mar, EST)'}</span>
+          </div>
+          ${d.hoursRows.map((row) => `
+            <div class="hours-row" role="row">
+              <span class="hours-region" role="cell">${esc(row.region)}</span>
+              <span class="tabular" role="cell">${esc(row.summer)}</span>
+              <span class="tabular" role="cell">${esc(row.winter)}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="hours-card-foot">
+          <a href="${isAr ? '/ar/guides/us-market-hours-qatar/' : '/guides/us-market-hours-qatar/'}" class="email-link">${esc(d.hoursGuideLabel)}</a>
+        </div>
+      </section>
+
+      <div style="margin-top:44px;max-width:720px;">
+        <h2 class="h2">${isAr ? 'أسئلة شائعة حول أوقات السوق الأمريكي' : 'US Market Timing FAQ'}</h2>
+        ${renderFaq(d.faqs)}
+      </div>
     </div>
   </section>`;
 
@@ -461,6 +496,14 @@ export function renderMarkets(lang) {
         { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${SITE.origin}${isAr ? '/ar/' : '/'}` },
         { '@type': 'ListItem', position: 2, name: isAr ? 'الأسواق' : 'Markets', item: `${SITE.origin}${path}` }
       ]
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: d.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
     }
   ]);
 

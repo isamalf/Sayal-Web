@@ -40,7 +40,7 @@ export function renderFaq(faqs) {
 
 function desertIllustrationHtml() {
   return `<div class="footer-art-wrap">
-    <img class="footer-desert-art" src="/assets/footer-desert.webp?v=2" alt="" width="1600" height="580" decoding="async" />
+    <img class="footer-desert-art" src="/assets/footer-desert.webp?v=3" alt="" width="1600" height="576" />
   </div>`;
 }
 
@@ -141,7 +141,7 @@ export function renderLayout({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="${fontsUrl}" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/sayal.css?v=9" />
+  <link rel="stylesheet" href="/assets/sayal.css?v=10" />
   ${schemaScript}
 </head>
 <body>
@@ -182,15 +182,6 @@ export function renderLayout({
   </main>
 
   <footer class="site-footer">
-    <div class="footer-scene" aria-hidden="true">
-      <div class="container">
-        <div class="footer-wordmark-wrap">
-          <span class="footer-wordmark">${esc(t.wordmark)}</span>
-        </div>
-      </div>
-      ${desertIllustrationHtml()}
-    </div>
-
     <div class="container">
       <div class="footer-top">
         <a href="${homeHref}" class="brand">
@@ -208,11 +199,18 @@ export function renderLayout({
         <p class="footer-copy">${esc(t.footerCopyright)}</p>
       </div>
     </div>
+
+    <div class="footer-scene" aria-hidden="true">
+      <div class="footer-wordmark-wrap">
+        <span class="footer-wordmark">${esc(t.wordmark)}</span>
+      </div>
+      ${desertIllustrationHtml()}
+    </div>
   </footer>
 
   ${showStickyPill ? `<a href="${dlHref}" id="sticky-pill" class="sticky-pill"><span class="sticky-dot" aria-hidden="true"></span><span>${esc(t.stickyCta)}</span></a>` : ''}
 
-  <script src="/assets/sayal.js?v=9" defer></script>
+  <script src="/assets/sayal.js?v=10" defer></script>
 </body>
 </html>`;
 }

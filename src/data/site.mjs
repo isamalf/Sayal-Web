@@ -55,7 +55,7 @@ export const UI = {
     dir: 'rtl',
     brand: 'سيال',
     wordmark: 'سيال',
-    slogan: 'لا تخاطر بشيء. تعلّم كل شيء. ثم امتلكه.',
+    slogan: 'تدرّب بدون مخاطرة. افهم السوق. وابدأ بثقة.',
     switchLabel: 'English',
     switchAria: 'Switch to English',
     nav: [

@@ -138,84 +138,121 @@
     });
   }
 
-  /* 6. Live-Ticking Mini Charts on Homepage Carousel Cards (Zero Fake Prices, Visibility-Gated) */
-  var sparkSvgs = document.querySelectorAll('[data-live-spark]');
+  /* 6. Live-Ticking Green & Red Candlestick Charts on Carousel Cards (Zero Fake Prices, Visibility-Gated) */
+  var candleSvgs = document.querySelectorAll('[data-live-candles]');
   if (
-    sparkSvgs.length &&
+    candleSvgs.length &&
     !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   ) {
     var byTicker = {};
-    sparkSvgs.forEach(function (svg) {
-      var tk = svg.dataset.liveSpark;
+    candleSvgs.forEach(function (svg) {
+      var tk = svg.dataset.liveCandles;
       if (!byTicker[tk]) {
         var seed = Number(svg.dataset.seed) || 1;
-        var pts = [];
-        var y = 24 - (seed % 5) * 1.4;
-        for (var i = 0; i < 16; i++) {
-          var wave = Math.sin(i * 0.65 + seed * 1.3) * 2.6 + Math.cos(i * 1.15 + seed) * 1.4;
-          y = Math.max(5, Math.min(28, y - 0.55 + wave * 0.35));
-          pts.push(y);
+        var candles = [];
+        var price = 36 - (seed % 4) * 3.5;
+        for (var i = 0; i < 14; i++) {
+          var step = Math.sin((i + 1) * 0.72 + seed * 1.9) * 8.5 + Math.cos((i + 2) * 1.35 + seed) * 5.2;
+          var o = price;
+          var c = Math.max(8, Math.min(44, o - step * 0.78));
+          var h = Math.max(3, Math.min(o, c) - (2.4 + Math.abs(Math.sin(i * 2.1 + seed)) * 4.2));
+          var l = Math.min(49, Math.max(o, c) + (2.4 + Math.abs(Math.cos(i * 1.9 + seed)) * 4.2));
+          candles.push({ o: o, c: c, h: h, l: l });
+          price = c;
         }
         byTicker[tk] = {
-          pts: pts,
+          candles: candles,
+          ticks: 0,
           svgs: [],
-          nextAt: performance.now() + 300 + (seed * 190) % 900
+          nextAt: performance.now() + 250 + (seed * 180) % 750
         };
       }
       byTicker[tk].svgs.push({
-        line: svg.querySelector('.spark-line'),
-        area: svg.querySelector('.spark-area'),
-        dot: svg.querySelector('.spark-dot'),
-        ring: svg.querySelector('.spark-ring')
+        wicks: svg.querySelectorAll('.cw'),
+        bodies: svg.querySelectorAll('.cb'),
+        dot: svg.querySelector('.candle-dot'),
+        ring: svg.querySelector('.candle-ring')
       });
     });
 
-    var renderTicker = function (st) {
-      var pts = st.pts;
-      var step = 210 / (pts.length - 1);
-      var d = 'M2 ' + pts[0].toFixed(1);
-      for (var i = 1; i < pts.length; i++) {
-        d += ' L' + (2 + i * step).toFixed(1) + ' ' + pts[i].toFixed(1);
-      }
-      var areaD = d + ' L212 36 L2 36 Z';
-      var tipY = pts[pts.length - 1].toFixed(1);
+    var renderCandles = function (st) {
+      var cs = st.candles;
+      var last = cs[cs.length - 1];
+      var lastColor = last.c <= last.o ? '#22C55E' : '#EF4444';
       st.svgs.forEach(function (el) {
-        if (el.line) el.line.setAttribute('d', d);
-        if (el.area) el.area.setAttribute('d', areaD);
-        if (el.dot) el.dot.setAttribute('cy', tipY);
-        if (el.ring) el.ring.setAttribute('cy', tipY);
+        for (var i = 0; i < cs.length; i++) {
+          var cd = cs[i];
+          var up = cd.c <= cd.o;
+          var col = up ? '#22C55E' : '#EF4444';
+          var top = Math.min(cd.o, cd.c);
+          var bh = Math.max(3.6, Math.abs(cd.c - cd.o));
+          var w = el.wicks[i];
+          var b = el.bodies[i];
+          if (w) {
+            w.setAttribute('y1', cd.h.toFixed(1));
+            w.setAttribute('y2', cd.l.toFixed(1));
+            w.setAttribute('stroke', col);
+          }
+          if (b) {
+            b.setAttribute('y', top.toFixed(1));
+            b.setAttribute('height', bh.toFixed(1));
+            b.setAttribute('fill', col);
+          }
+        }
+        if (el.dot) {
+          el.dot.setAttribute('cy', last.c.toFixed(1));
+          el.dot.setAttribute('fill', lastColor);
+        }
+        if (el.ring) {
+          el.ring.setAttribute('cy', last.c.toFixed(1));
+          el.ring.setAttribute('fill', lastColor);
+        }
       });
     };
 
     var tickers = Object.keys(byTicker);
-    tickers.forEach(function (tk) { renderTicker(byTicker[tk]); });
-
-    var sparkVisible = true;
+    var candlesVisible = true;
     var marketsBand = document.getElementById('markets');
     if (marketsBand && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        sparkVisible = !!(entries[0] && entries[0].isIntersecting);
+        candlesVisible = !!(entries[0] && entries[0].isIntersecting);
       }, { rootMargin: '120px 0px' }).observe(marketsBand);
     }
 
     setInterval(function () {
-      if (!sparkVisible || document.hidden) return;
+      if (!candlesVisible || document.hidden) return;
       var now = performance.now();
       for (var i = 0; i < tickers.length; i++) {
         var st = byTicker[tickers[i]];
         if (now >= st.nextAt) {
-          var last = st.pts[st.pts.length - 1];
-          // Mean-reverting organic micro-tick between y=5 (high) and y=26 (low)
-          var drift = (13 - last) * 0.14;
-          var shock = (Math.random() - 0.48) * 5.2;
-          var next = Math.max(5, Math.min(27, last + drift + shock));
-          st.pts.shift();
-          st.pts.push(next);
-          renderTicker(st);
-          st.nextAt = now + 750 + Math.random() * 650;
+          st.ticks++;
+          var cs = st.candles;
+          if (st.ticks % 4 === 0) {
+            // Roll in a new active candle smoothly
+            var prev = cs[cs.length - 1];
+            var o = prev.c;
+            var drift = (25 - o) * 0.14;
+            var c = Math.max(8, Math.min(44, o + drift + (Math.random() - 0.5) * 11.5));
+            cs.shift();
+            cs.push({
+              o: o,
+              c: c,
+              h: Math.max(3, Math.min(o, c) - 1.8 - Math.random() * 3.4),
+              l: Math.min(49, Math.max(o, c) + 1.8 + Math.random() * 3.4)
+            });
+          } else {
+            // Actively tick the rightmost live candle (green/red organic movement)
+            var active = cs[cs.length - 1];
+            var move = (Math.random() - 0.5) * 8.2 + (25 - active.c) * 0.08;
+            active.c = Math.max(7.5, Math.min(44.5, active.c + move));
+            if (active.c < active.h + 1.4) active.h = Math.max(3, active.c - 2.0);
+            if (active.c > active.l - 1.4) active.l = Math.min(49, active.c + 2.0);
+          }
+          renderCandles(st);
+          st.nextAt = now + 680 + Math.random() * 620;
         }
       }
-    }, 220);
+    }, 200);
   }
 
   /* 7. TradingView Click Interception -> Route 15 Flagship Tickers Internally */
@@ -264,16 +301,18 @@
     }
   }
 
-  /* 8. Lightweight Live Doha NYSE/NASDAQ Market Status Clock (/markets/ & /guides/us-market-hours-qatar/) */
+  /* 8. Lightweight Live Doha NYSE/NASDAQ Market Status Clock + Next Bell Countdown */
   var statusPills = document.querySelectorAll('[data-doha-status]');
-  if (statusPills.length) {
+  var countdownEls = document.querySelectorAll('[data-doha-countdown]');
+  if (statusPills.length || countdownEls.length) {
     var updateClock = function () {
       var parts = {};
       new Intl.DateTimeFormat('en-US', {
         timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short'
       }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
       var mins = Number(parts.hour) * 60 + Number(parts.minute);
-      var open = parts.weekday !== 'Sat' && parts.weekday !== 'Sun' && mins >= 570 && mins < 960;
+      var isWknd = parts.weekday === 'Sat' || parts.weekday === 'Sun';
+      var open = !isWknd && mins >= 570 && mins < 960;
       var isEdt = (parts.timeZoneName || '').indexOf('EDT') !== -1;
       var hours = isEdt ? (IS_AR ? '4:30 م – 11:00 م الدوحة' : '4:30 PM – 11:00 PM Doha') : (IS_AR ? '5:30 م – 12:00 ص الدوحة' : '5:30 PM – 12:00 AM Doha');
       var label = (open ? (IS_AR ? 'السوق الأمريكي مفتوح' : 'US Market Open') : (IS_AR ? 'السوق الأمريكي مغلق' : 'US Market Closed')) + ' · ' + hours;
@@ -283,6 +322,21 @@
         if (dot) dot.className = 'status-dot' + (open ? '' : ' closed');
         if (lbl) lbl.textContent = label;
       });
+      if (countdownEls.length) {
+        var cdText = '';
+        if (open) {
+          var rem = 960 - mins;
+          var h = Math.floor(rem / 60), m = rem % 60;
+          cdText = IS_AR ? ('يغلق خلال ' + h + ' س ' + m + ' د') : ('Closes in ' + h + 'h ' + m + 'm');
+        } else if (!isWknd && mins < 570) {
+          var wait = 570 - mins;
+          var wh = Math.floor(wait / 60), wm = wait % 60;
+          cdText = IS_AR ? ('يفتح اليوم خلال ' + wh + ' س ' + wm + ' د') : ('Opens today in ' + wh + 'h ' + wm + 'm');
+        } else {
+          cdText = IS_AR ? ('الجلسة القادمة: ' + hours) : ('Next session: ' + hours);
+        }
+        countdownEls.forEach(function (el) { el.textContent = cdText; });
+      }
     };
     updateClock();
     setInterval(updateClock, 60000);
