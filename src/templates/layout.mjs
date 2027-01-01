@@ -85,9 +85,9 @@ export function renderTickerTape(lang) {
     { t: 'META', s: 'meta-qar' }, { t: 'SPUS', s: 'spus-qar' }, { t: 'QQQ', s: 'qqq-qar' },
     { t: 'VOO', s: 'voo-qar' }
   ];
-  return `<div class="ticker-strip" aria-label="${isAr ? 'شريط أسعار السوق الأمريكي المباشر' : 'Live US market ticker tape'}">
-    <div class="ticker-strip-inner">
-      <div id="ticker-fallback" class="ticker-fallback">
+  return `<div class="ticker-ribbon" aria-label="${isAr ? 'شريط أسعار السوق الأمريكي المباشر' : 'Live US market ticker tape'}">
+    <div class="ticker-ribbon-inner">
+      <div class="ticker-fallback">
         ${fallbackLinks.map((x) => `<a href="${isAr ? '/ar/stocks/' : '/stocks/'}${x.s}/"><span class="dot"></span><span>${x.t}</span></a>`).join('')}
       </div>
       <tv-ticker-tape
@@ -127,7 +127,7 @@ export function renderLayout({
   const dlHref = isAr ? '/ar/download/' : '/download/';
   const fontsUrl = isAr
     ? 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap'
-    : 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
+    : 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap';
 
   const hreflangTags = (enPath && arPath)
     ? `<link rel="alternate" hreflang="en" href="${SITE.origin}${enPath}" />
@@ -179,15 +179,14 @@ export function renderLayout({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="${fontsUrl}" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/sayal.css?v=3" />
+  <link rel="stylesheet" href="/assets/sayal.css?v=4" />
   ${schemaScript}
 </head>
 <body>
   <a href="#main-content" class="skip-link">${esc(t.skipToContent)}</a>
-  ${showTicker ? renderTickerTape(lang) : ''}
 
   <div class="site-nav-wrap">
-    <header class="container site-nav">
+    <header class="site-nav">
       <a href="${homeHref}" class="brand-link">
         <span class="brand-mark">
           <img src="/LogoSayal_256px_transparent.png" alt="${esc(t.brand)}" width="26" height="26" />
@@ -273,8 +272,8 @@ export function renderLayout({
   </div>
 
   ${loadLwc ? '<script src="https://unpkg.com/lightweight-charts@5/dist/lightweight-charts.standalone.production.js" defer></script>' : ''}
-  <script src="/assets/sayal-app.js?v=3" defer></script>
-  ${extraScripts.map((src) => `<script src="${src}?v=3" defer></script>`).join('\n  ')}
+  <script src="/assets/sayal-app.js?v=4" defer></script>
+  ${extraScripts.map((src) => `<script src="${src}?v=4" defer></script>`).join('\n  ')}
 </body>
 </html>`;
 }

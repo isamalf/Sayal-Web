@@ -7,6 +7,7 @@ import {
   storeButtons,
   renderFaqAccordion,
   renderMarketStatusStrip,
+  renderTickerTape,
   baseJsonLd,
   renderLayout
 } from './layout.mjs';
@@ -152,37 +153,49 @@ export function renderHome(lang) {
   const marketsHref = isAr ? '/ar/markets/' : '/markets/';
   const blogHref = isAr ? '/ar/blog/' : '/blog/';
   const featuredTickers = ['NVDA', 'AAPL', 'MSFT', 'TSLA', 'SPUS', 'HLAL', 'VOO', 'QQQ'];
+  const blogPreview = Object.values(GUIDES).slice(0, 3);
+  const heroHeadline = isAr
+    ? 'الأسهم الأمريكية بالريال.<br><span class="h1-accent">بكل وضوح.</span>'
+    : 'US stocks in QAR.<br><span class="h1-accent">Zero guesswork.</span>';
 
   const content = `
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
+  <!-- MONUMENTAL CENTERED EDITORIAL HERO + INTERACTIVE 3-IPHONE STUDIO FAN -->
+  <section class="hero-editorial">
+    <div class="container">
+      <div class="hero-center-stack">
         <span class="eyebrow"><span class="pulse-dot"></span>${esc(d.eyebrow)}</span>
-        <h1 class="h1 mt-3">${d.h1}</h1>
-        <p class="lead mt-3" style="max-width:48ch;">${esc(d.subtitle)}</p>
+        <h1 class="h1 mt-3">${heroHeadline}</h1>
+        <p class="lead mt-3" style="max-width:52ch;">${esc(d.subtitle)}</p>
 
         <div class="mt-4">${storeButtons(lang, 'dark')}</div>
 
-        <div class="hero-metrics">
-          ${d.metrics.map((m) => `
-            <div>
-              <div class="hero-metric-val tabular">${esc(m.val)}</div>
-              <div class="hero-metric-label">${esc(m.label)}</div>
-            </div>
-          `).join('')}
+        <div class="hero-proof-strip">
+          ${d.metrics.map((m) => `<span><strong class="tabular">${esc(m.val)}</strong> ${esc(m.label)}</span>`).join('')}
         </div>
       </div>
 
-      <!-- REAL SAYAL IOS APP INSIDE TITANIUM IPHONE 16 PRO HARDWARE -->
-      <div class="device-stage">
-        <div class="device-glow" aria-hidden="true"></div>
-        <div class="iphone-hardware">
-          <div class="iphone-display">
-            <img src="/assets/screen-home.webp" alt="${isAr ? 'شاشة محفظة تطبيق سيال على الآيفون' : 'Sayal iOS app home portfolio screen priced in QAR'}" width="740" height="1604" fetchpriority="high" class="iphone-screen-img active" data-screen-img="home" />
-            <img src="/assets/screen-markets.webp" alt="${isAr ? 'شاشة البحث عن الأسهم الأمريكية بالريال في تطبيق سيال' : 'Sayal iOS app US stocks search screen priced in QAR'}" width="740" height="1604" loading="lazy" class="iphone-screen-img" data-screen-img="markets" />
-            <img src="/assets/screen-stock.webp" alt="${isAr ? 'شاشة تفاصيل السهم بالريال القطري في تطبيق سيال' : 'Sayal iOS app individual stock view priced in QAR'}" width="740" height="1604" loading="lazy" class="iphone-screen-img" data-screen-img="stock" />
-          </div>
+      <!-- INTERACTIVE 3-IPHONE STUDIO FAN (REAL SAYAL IOS APP SCREENS) -->
+      <div class="trio-stage">
+        <div class="trio-fan">
+          <div class="trio-spotlight" aria-hidden="true"></div>
+
+          <button type="button" class="trio-phone" data-trio-key="markets" data-slot="left" aria-label="${isAr ? 'استعراض شاشة الأسواق' : 'Focus Markets screen'}">
+            <div class="iphone-display">
+              <img src="/assets/screen-markets.webp" alt="${isAr ? 'شاشة الأسواق والبحث بالريال في سيال' : 'Sayal iOS Markets screen in QAR'}" width="740" height="1604" />
+            </div>
+          </button>
+
+          <button type="button" class="trio-phone" data-trio-key="home" data-slot="center" aria-label="${isAr ? 'استعراض شاشة المحفظة' : 'Focus Portfolio screen'}">
+            <div class="iphone-display">
+              <img src="/assets/screen-home.webp" alt="${isAr ? 'شاشة محفظة تطبيق سيال على الآيفون' : 'Sayal iOS Home Portfolio screen in QAR'}" width="740" height="1604" fetchpriority="high" />
+            </div>
+          </button>
+
+          <button type="button" class="trio-phone" data-trio-key="stock" data-slot="right" aria-label="${isAr ? 'استعراض شاشة السهم' : 'Focus Stock View screen'}">
+            <div class="iphone-display">
+              <img src="/assets/screen-stock.webp" alt="${isAr ? 'شاشة تفاصيل السهم بالريال في سيال' : 'Sayal iOS Stock Detail screen in QAR'}" width="740" height="1604" />
+            </div>
+          </button>
         </div>
 
         <div class="screen-switcher" role="tablist" aria-label="${isAr ? 'استعراض شاشات التطبيق' : 'Preview Sayal app screens'}">
@@ -194,36 +207,95 @@ export function renderHome(lang) {
     </div>
   </section>
 
-  <!-- UNIFIED OBSIDIAN FEATURE STAGE (Zero Checkerboard) -->
-  <section id="features" class="section-tight" data-reveal>
+  <!-- SEAMLESS OBSIDIAN LIVE MARKET RIBBON (Zero Ugly Top Skeleton Flash) -->
+  ${renderTickerTape(lang)}
+
+  <!-- ASYMMETRIC OBSIDIAN EDITORIAL BENTO (Robinhood / Apple / Linear Craft) -->
+  <section id="features" class="section" data-reveal>
     <div class="container">
-      <div class="obsidian-panel feature-stage">
-        <div class="feature-stage-head">
+      <div class="obsidian-panel bento-obsidian-wrap">
+        <div style="position:relative;z-index:2;max-width:60ch;">
           <span class="eyebrow eyebrow-dark">${esc(d.stageEyebrow)}</span>
           <h2 class="h2 mt-3" style="color:#FFFFFF;">${esc(d.stageTitle)}</h2>
           <p class="mt-3 text-muted-dark" style="font-size:1.02rem;line-height:1.7;">${esc(d.stageSub)}</p>
         </div>
 
-        <div class="feature-grid">
-          ${d.features.map((f) => `
-            <article class="feature-tile">
-              <div class="feature-tile-top">
-                <span class="feature-icon" aria-hidden="true">${featureIconSvg(f.icon)}</span>
-                <span class="feature-stat tabular">${esc(f.stat)}</span>
+        <div class="bento-asym">
+          <!-- Tile 1 (7-col): Interactive 100,000 QAR Practice Allocator -->
+          <article class="bento-tile span-7">
+            <div>
+              <span class="bento-kicker">${featureIconSvg('practice')}<span>${esc(d.features[0].stat)}</span></span>
+              <h3 class="mt-2">${esc(d.features[0].title)}</h3>
+              <p>${esc(d.features[0].desc)}</p>
+            </div>
+            <div class="mini-sim-box">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:0.8rem;color:var(--muted-dark);">
+                <span>${isAr ? 'جرّب توزيع محفظة التدريب:' : 'Try sizing a virtual practice position:'}</span>
+                <strong id="bento-practice-val" class="tabular" style="font-size:1.15rem;color:#FFFFFF;">25,000 ${isAr ? 'ر.ق' : 'QAR'}</strong>
               </div>
-              <div>
-                <h3>${esc(f.title)}</h3>
-                <p>${esc(f.desc)}</p>
+              <input id="bento-practice-slider" type="range" min="5000" max="100000" step="5000" value="25000" class="calc-range mt-2" aria-label="${isAr ? 'تحديد مبلغ محفظة التدريب' : 'Adjust virtual practice amount'}" />
+              <div class="mini-stat-row tabular">
+                <div class="mini-stat-pill">USD<span id="bento-practice-usd">$6,868</span></div>
+                <div class="mini-stat-pill">50% NVDA<span id="bento-practice-nvda">24.8 sh</span></div>
+                <div class="mini-stat-pill">50% SPUS<span id="bento-practice-spus">79.5 sh</span></div>
               </div>
-            </article>
-          `).join('')}
+            </div>
+          </article>
+
+          <!-- Tile 2 (5-col): Sayal AI 2.0 Briefs -->
+          <article class="bento-tile span-5">
+            <div>
+              <span class="bento-kicker">${featureIconSvg('ai')}<span>${esc(d.features[1].stat)}</span></span>
+              <h3 class="mt-2">${esc(d.features[1].title)}</h3>
+              <p>${esc(d.features[1].desc)}</p>
+            </div>
+            <div class="ai-glow-card">
+              <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--emerald-bright);font-weight:700;">
+                <span>NVDA · ${isAr ? 'ملخص سيال الذكي' : 'Sayal AI Brief'}</span>
+                <span>EN / AR</span>
+              </div>
+              <p style="margin:8px 0 0;font-size:0.82rem;color:#E2EAE5;line-height:1.6;">
+                ${isAr ? '«نمو مراكز البيانات ومنظومة CUDA يقودان الهوامش، مع تقلّب أعلى حول نتائج كل ربع سنة.»' : '"Data-center compute and CUDA retention anchor margins; expect elevated volatility around quarterly guidance."'}
+              </p>
+            </div>
+          </article>
+
+          <!-- Tile 3 (5-col): AAOIFI Standard 21 Screening -->
+          <article class="bento-tile span-5">
+            <div>
+              <span class="bento-kicker">${featureIconSvg('halal')}<span>${esc(d.features[2].stat)}</span></span>
+              <h3 class="mt-2">${esc(d.features[2].title)}</h3>
+              <p>${esc(d.features[2].desc)}</p>
+            </div>
+            <div class="aaoifi-rings tabular">
+              <div class="aaoifi-metric"><strong>&lt;30%</strong><span>${isAr ? 'ديون ربوية' : 'Interest Debt'}</span></div>
+              <div class="aaoifi-metric"><strong>&lt;30%</strong><span>${isAr ? 'ودائع ربوية' : 'Interest Cash'}</span></div>
+              <div class="aaoifi-metric"><strong>&lt;5%</strong><span>${isAr ? 'إيراد غير متوافق' : 'Non-Perm. Rev'}</span></div>
+            </div>
+          </article>
+
+          <!-- Tile 4 (7-col): Built for Qatar & the GCC -->
+          <article class="bento-tile span-7">
+            <div>
+              <span class="bento-kicker">${featureIconSvg('goals')}<span>${esc(d.features[3].stat)}</span></span>
+              <h3 class="mt-2">${esc(d.features[3].title)}</h3>
+              <p>${esc(d.features[3].desc)}</p>
+            </div>
+            <div class="mini-stat-row tabular" style="margin-top:0;">
+              <div class="mini-stat-pill">QAR<span>3.64</span></div>
+              <div class="mini-stat-pill">KWD<span>0.307</span></div>
+              <div class="mini-stat-pill">JOD<span>0.709</span></div>
+              <div class="mini-stat-pill">OMR<span>0.3845</span></div>
+              <div class="mini-stat-pill">BHD<span>0.376</span></div>
+            </div>
+          </article>
         </div>
       </div>
     </div>
   </section>
 
   <!-- LIVE MARKET & TOOLS STRIP -->
-  <section class="section" data-reveal>
+  <section class="section-tight" data-reveal>
     <div class="container">
       ${renderMarketStatusStrip(lang)}
 
@@ -255,10 +327,35 @@ export function renderHome(lang) {
             </a>
           `).join('')}
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="mt-4" style="display:flex;justify-content:flex-end;">
-          <a href="${blogHref}" class="btn btn-ghost" style="font-size:0.84rem;">${isAr ? 'اقرأ مقالات وأدلة مدونة سيال ←' : 'Read Sayal Blog & Guides →'}</a>
+  <!-- EDITORIAL BLOG PREVIEW STRIP -->
+  <section class="section-tight" data-reveal>
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;">
+        <div>
+          <span class="eyebrow">${isAr ? 'مدونة سيال' : 'Sayal Blog'}</span>
+          <h2 class="h2 mt-2">${isAr ? 'أدلة ومقالات للمستثمر الخليجي.' : 'Read before you invest.'}</h2>
         </div>
+        <a href="${blogHref}" class="btn btn-ghost">${isAr ? 'جميع المقالات ←' : 'All articles →'}</a>
+      </div>
+
+      <div class="blog-grid-3">
+        ${blogPreview.map((p) => `
+          <a href="${blogHref}${p.slug}/" class="blog-card">
+            <div>
+              <div class="blog-meta">
+                <span class="type-badge">${esc(isAr ? p.categoryLabelAr : p.categoryLabelEn)}</span>
+                <span>${esc(isAr ? p.readTimeAr : p.readTimeEn)}</span>
+              </div>
+              <h3 class="h3 mt-3">${esc(p[lang].h1)}</h3>
+              <p class="mt-2 text-muted" style="font-size:0.88rem;line-height:1.65;margin-bottom:0;">${esc(p[lang].lead)}</p>
+            </div>
+            <span style="font-weight:800;font-size:0.85rem;color:var(--emerald);">${isAr ? 'اقرأ المقال ←' : 'Read article →'}</span>
+          </a>
+        `).join('')}
       </div>
     </div>
   </section>
@@ -333,7 +430,7 @@ export function renderHome(lang) {
     arPath: '/ar/',
     title: d.metaTitle,
     description: d.metaDesc,
-    showTicker: true,
+    showTicker: false,
     jsonLd,
     content
   });
@@ -1083,8 +1180,8 @@ export function renderSupportPage(lang) {
         </div>
       </div>
 
-      <!-- Sayal AI Support Concierge -->
-      <div id="support-chat" class="chat-shell mt-5">
+      <!-- Sayal AI Support Concierge (Powered by Gemini 2.5 Flash Worker + Instant Streaming Fallback) -->
+      <div id="support-chat" class="chat-shell mt-5" data-ai-endpoint="https://sayal-support-ai.sayal.workers.dev/chat">
         <div class="chat-header">
           <div style="display:flex;align-items:center;gap:12px;">
             <span style="width:40px;height:40px;border-radius:12px;background:#FAF9F6;display:flex;align-items:center;justify-content:center;padding:6px;">

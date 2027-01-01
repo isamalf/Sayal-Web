@@ -1,4 +1,4 @@
-/* Sayal Core Engine: Navigation, Real iPhone Screen Switcher, Scroll Reveals, Sticky Bar, FAQ, Formspree, TradingView Router & Market Status */
+/* Sayal Core Engine v4: 3-iPhone Interactive Studio Fan, Smooth Ticker Ribbon, Scroll Reveals, FAQ, Formspree & Market Status */
 (function () {
   'use strict';
 
@@ -11,7 +11,7 @@
   };
 
   /* --------------------------------------------------------------------------
-     1. TradingView Click Interceptor (tv-link-open) + Lazy Script Loader
+     1. TradingView Click Interceptor (tv-link-open) + Smooth Lazy Loader
      -------------------------------------------------------------------------- */
   function routeSymbolToSayal(rawSymbol) {
     if (!rawSymbol) return null;
@@ -35,10 +35,7 @@
 
   var tvLoadedScripts = {};
   function loadTvModule(src, cb) {
-    if (tvLoadedScripts[src]) {
-      if (cb) cb();
-      return;
-    }
+    if (tvLoadedScripts[src]) { if (cb) cb(); return; }
     tvLoadedScripts[src] = true;
     var s = document.createElement('script');
     s.type = 'module';
@@ -51,37 +48,33 @@
     var localePath = IS_AR ? 'ar_AE' : 'en';
     var tape = document.querySelector('tv-ticker-tape[data-tv-lazy]');
     if (tape) {
+      var ribbon = tape.closest('.ticker-ribbon');
       var loadTape = function () {
         loadTvModule('https://widgets.tradingview-widget.com/w/' + localePath + '/tv-ticker-tape.js', function () {
-          var fb = document.getElementById('ticker-fallback');
-          if (fb) fb.classList.add('hidden');
+          setTimeout(function () {
+            if (ribbon) ribbon.classList.add('tv-ready');
+          }, 900);
         });
       };
-      if ('requestIdleCallback' in window) requestIdleCallback(loadTape, { timeout: 900 });
-      else setTimeout(loadTape, 250);
+      if ('requestIdleCallback' in window) requestIdleCallback(loadTape, { timeout: 1200 });
+      else setTimeout(loadTape, 400);
     }
 
     var lazyShells = document.querySelectorAll('[data-tv-widget]');
     if (!lazyShells.length) return;
-
     function mountWidget(shell) {
       if (shell.dataset.mounted) return;
       shell.dataset.mounted = '1';
       var kind = shell.dataset.tvWidget;
-      var src = 'https://widgets.tradingview-widget.com/w/' + localePath + '/' + kind + '.js';
-      loadTvModule(src, function () {
+      loadTvModule('https://widgets.tradingview-widget.com/w/' + localePath + '/' + kind + '.js', function () {
         setTimeout(function () { shell.classList.add('loaded'); }, 450);
       });
       setTimeout(function () { shell.classList.add('loaded'); }, 2600);
     }
-
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            mountWidget(entry.target);
-            io.unobserve(entry.target);
-          }
+          if (entry.isIntersecting) { mountWidget(entry.target); io.unobserve(entry.target); }
         });
       }, { rootMargin: '180px 0px' });
       lazyShells.forEach(function (el) { io.observe(el); });
@@ -91,7 +84,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     2. Live Doha US Market Status Helper (DST-aware America/New_York <-> Asia/Qatar)
+     2. Live Doha US Market Status Helper
      -------------------------------------------------------------------------- */
   var US_HOLIDAYS = {
     '2026-12-25': true, '2027-01-01': true, '2027-01-18': true, '2027-02-15': true,
@@ -109,16 +102,10 @@
     var parts = {};
     fmt.formatToParts(date).forEach(function (p) { parts[p.type] = p.value; });
     return {
-      year: Number(parts.year),
-      month: Number(parts.month),
-      day: Number(parts.day),
+      year: Number(parts.year), month: Number(parts.month), day: Number(parts.day),
       isoDate: parts.year + '-' + parts.month + '-' + parts.day,
-      weekday: parts.weekday,
-      hour: Number(parts.hour),
-      minute: Number(parts.minute),
-      second: Number(parts.second),
-      isDst: (parts.timeZoneName || '').indexOf('EDT') !== -1,
-      tzName: parts.timeZoneName || 'ET'
+      weekday: parts.weekday, hour: Number(parts.hour), minute: Number(parts.minute), second: Number(parts.second),
+      isDst: (parts.timeZoneName || '').indexOf('EDT') !== -1, tzName: parts.timeZoneName || 'ET'
     };
   }
 
@@ -171,38 +158,75 @@
   }
 
   /* --------------------------------------------------------------------------
-     3. Real iPhone Hardware Screen Switcher + Smooth Scroll Reveals + UI Controls
+     3. Interactive 3-iPhone Studio Fan (Click any phone or tab to focus center)
      -------------------------------------------------------------------------- */
-  function initUi() {
-    // Real iPhone screen tabs (cross-fade real iOS screenshots)
+  function initTrioFan() {
+    var phones = document.querySelectorAll('[data-trio-key]');
     var tabs = document.querySelectorAll('[data-screen-tab]');
-    var imgs = document.querySelectorAll('[data-screen-img]');
-    if (tabs.length && imgs.length) {
-      tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          var key = tab.getAttribute('data-screen-tab');
-          tabs.forEach(function (t) {
-            var active = t === tab;
-            t.classList.toggle('active', active);
-            t.setAttribute('aria-selected', String(active));
-          });
-          imgs.forEach(function (im) {
-            im.classList.toggle('active', im.getAttribute('data-screen-img') === key);
-          });
-        });
+    if (!phones.length) return;
+
+    var order = ['markets', 'home', 'stock'];
+    function focusKey(activeKey) {
+      var idx = order.indexOf(activeKey);
+      if (idx === -1) return;
+      var leftKey = order[(idx + 2) % 3];
+      var rightKey = order[(idx + 1) % 3];
+      phones.forEach(function (p) {
+        var k = p.getAttribute('data-trio-key');
+        var slot = k === activeKey ? 'center' : (k === leftKey ? 'left' : 'right');
+        p.setAttribute('data-slot', slot);
+      });
+      tabs.forEach(function (t) {
+        var active = t.getAttribute('data-screen-tab') === activeKey;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
       });
     }
 
-    // Subtle GPU Scroll Reveal
+    phones.forEach(function (p) {
+      p.addEventListener('click', function () {
+        focusKey(p.getAttribute('data-trio-key'));
+      });
+    });
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        focusKey(t.getAttribute('data-screen-tab'));
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     4. Scroll Reveals, Interactive Practice Slider in Bento, Drawer, FAQ, Formspree
+     -------------------------------------------------------------------------- */
+  function initUi() {
+    initTrioFan();
+
+    // Interactive 100,000 QAR Practice Allocation Slider inside Bento Tile 1
+    var simRange = document.getElementById('bento-practice-slider');
+    if (simRange) {
+      var simVal = document.getElementById('bento-practice-val');
+      var simUsd = document.getElementById('bento-practice-usd');
+      var simNvda = document.getElementById('bento-practice-nvda');
+      var simSpus = document.getElementById('bento-practice-spus');
+      var updateSim = function () {
+        var qar = Number(simRange.value);
+        var usd = qar / 3.64;
+        if (simVal) simVal.textContent = qar.toLocaleString('en-US') + (IS_AR ? ' ر.ق' : ' QAR');
+        if (simUsd) simUsd.textContent = '$' + usd.toLocaleString('en-US', { maximumFractionDigits: 0 });
+        if (simNvda) simNvda.textContent = (usd * 0.5 / 138.5).toFixed(1) + (IS_AR ? ' سهم' : ' sh');
+        if (simSpus) simSpus.textContent = (usd * 0.5 / 43.2).toFixed(1) + (IS_AR ? ' وحدة' : ' sh');
+      };
+      simRange.addEventListener('input', updateSim);
+      updateSim();
+    }
+
+    // GPU Scroll Reveals
     var reveals = document.querySelectorAll('[data-reveal]');
     if (reveals.length) {
       if ('IntersectionObserver' in window) {
         var rio = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
-            if (e.isIntersecting) {
-              e.target.classList.add('revealed');
-              rio.unobserve(e.target);
-            }
+            if (e.isIntersecting) { e.target.classList.add('revealed'); rio.unobserve(e.target); }
           });
         }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
         reveals.forEach(function (el) { rio.observe(el); });
@@ -229,16 +253,14 @@
       if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
       drawer.addEventListener('click', function (e) { if (e.target === drawer) closeDrawer(); });
       drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeDrawer); });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
-      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer(); });
     }
 
     // Sticky mobile download bar
     var stickyBar = document.getElementById('sticky-dl');
     if (stickyBar) {
       var onScroll = function () {
-        var past = window.scrollY > Math.min(480, window.innerHeight * 0.55);
+        var past = window.scrollY > Math.min(520, window.innerHeight * 0.6);
         var footer = document.querySelector('.site-footer');
         var atFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight - 20 : false;
         stickyBar.classList.toggle('show', past && !atFooter);
@@ -258,7 +280,7 @@
       });
     });
 
-    // Formspree contact form (homepage bottom)
+    // Formspree contact form
     var form = document.getElementById('contact-form');
     var status = document.getElementById('form-status');
     if (form && status) {
@@ -273,19 +295,13 @@
             headers: { Accept: 'application/json' }
           });
           if (res.ok) {
-            status.textContent = IS_AR
-              ? 'شكراً لك! تم استلام رسالتك وسنرد عليك قريباً.'
-              : 'Thank you! Your message has been sent.';
+            status.textContent = IS_AR ? 'شكراً لك! تم استلام رسالتك وسنرد عليك قريباً.' : 'Thank you! Your message has been sent.';
             form.reset();
           } else {
-            status.textContent = IS_AR
-              ? 'تعذر الإرسال حالياً. يمكنك مراسلتنا مباشرة على support@sayal.qa.'
-              : 'Could not send right now. Please email support@sayal.qa directly.';
+            status.textContent = IS_AR ? 'تعذر الإرسال حالياً. راسلنا على support@sayal.qa.' : 'Could not send right now. Please email support@sayal.qa.';
           }
         } catch (err) {
-          status.textContent = IS_AR
-            ? 'تعذر الاتصال. يرجى المحاولة مجدداً أو مراسلتنا على support@sayal.qa.'
-            : 'Network error. Please try again or email support@sayal.qa.';
+          status.textContent = IS_AR ? 'تعذر الاتصال. يرجى المحاولة مجدداً.' : 'Network error. Please try again.';
         }
       });
     }

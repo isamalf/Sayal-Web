@@ -39,30 +39,15 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/sayal.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/sayal.css?v=4" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sayal.qa/#organization","name":"Sayal","url":"https://sayal.qa/","logo":"https://sayal.qa/LogoSayal_256px_transparent.png","email":"support@sayal.qa","address":{"@type":"PostalAddress","addressLocality":"Doha","addressCountry":"QA"},"sameAs":["https://apps.apple.com/us/app/sayal/id6817152924","https://play.google.com/store/apps/details?id=com.sayal.app"]},{"@type":"WebSite","@id":"https://sayal.qa/#website","url":"https://sayal.qa/","name":"Sayal","inLanguage":["en","ar"],"publisher":{"@id":"https://sayal.qa/#organization"}},{"@type":"SoftwareApplication","name":"Sayal","operatingSystem":"iOS, Android","applicationCategory":"FinanceApplication","inLanguage":"en","url":"https://sayal.qa/","downloadUrl":["https://apps.apple.com/us/app/sayal/id6817152924","https://play.google.com/store/apps/details?id=com.sayal.app"],"description":"Track US stocks and ETFs priced natively in Qatari Riyals (QAR). Practice risk-free with 100,000 QAR virtual funds, Sayal AI briefs, and AAOIFI Standard 21 Halal checks.","offers":{"@type":"Offer","price":"0","priceCurrency":"QAR"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are US stock prices displayed in Qatari Riyals (QAR) on Sayal?","acceptedAnswer":{"@type":"Answer","text":"Sayal converts US dollar share prices and portfolio totals natively into Qatari Riyals using the official Qatar Central Bank peg (3.64 QAR per 1 USD), alongside optional USD, KWD, JOD, OMR, and BHD display so you always see market moves in familiar home-currency terms."}},{"@type":"Question","name":"How does the 100,000 QAR Practice Mode work?","acceptedAnswer":{"@type":"Answer","text":"Every new account starts with 100,000 QAR in virtual practice funds at no cost. You can place simulated paper orders on US-listed stocks and ETFs tracking live market prices to learn order sizing, diversification, and volatility with zero financial risk. Virtual funds have no cash value and cannot be withdrawn."}},{"@type":"Question","name":"How do Sayal AI Briefs and AAOIFI Halal checks work?","acceptedAnswer":{"@type":"Answer","text":"Sayal AI generates structured, educational company summaries and portfolio health notes in English and Arabic. Our Halal screening tool checks business activities and financial ratio indicators against AAOIFI Standard 21 thresholds (<30% interest-bearing debt, <30% interest-bearing deposits, and <5% non-permissible revenue) as an educational aid—not a personal fatwa or financial advice."}},{"@type":"Question","name":"What is included free vs. Sayal Pro?","acceptedAnswer":{"@type":"Answer","text":"Downloading Sayal, using the 100,000 QAR Practice Mode, tracking QAR prices, and setting wealth goals are free, and every free user receives 3 free AI briefs and 3 free Halal checks every month. Sayal Pro unlocks daily AI briefs, Halal checks, and portfolio insights via an optional App Store or Google Play subscription."}},{"@type":"Question","name":"Which GCC and Levant currencies does Sayal support?","acceptedAnswer":{"@type":"Answer","text":"Sayal is built for Qatar first (QAR at the 3.64 peg) and also supports viewing calculators and portfolio figures in Kuwaiti Dinar (KWD), Jordanian Dinar (JOD), Omani Rial (OMR), Bahraini Dinar (BHD), and US Dollar (USD)."}},{"@type":"Question","name":"Is Sayal a licensed broker-dealer or bank?","acceptedAnswer":{"@type":"Answer","text":"No. Sayal is financial software and an educational investing platform. Sayal is not a broker-dealer, bank, custodian, or investment adviser, never holds or custodies your money, and does not provide personalized investment recommendations."}},{"@type":"Question","name":"Can I link an external self-directed brokerage account?","acceptedAnswer":{"@type":"Answer","text":"Yes, optionally. Inside the app, eligible users who wish to view or interact with an external self-directed brokerage account may authorize a secure OAuth link directly with a separate regulated brokerage under that broker’s own account opening, custody, and terms."}},{"@type":"Question","name":"Can I switch between English and Arabic?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both the Sayal app and sayal.qa are natively bilingual in English and Arabic. You can switch languages anytime with a single tap while keeping every chart, AI brief, and goal aligned to your preference."}}]}]}</script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <div class="ticker-strip" aria-label="Live US market ticker tape">
-    <div class="ticker-strip-inner">
-      <div id="ticker-fallback" class="ticker-fallback">
-        <a href="/stocks/nvda-qar/"><span class="dot"></span><span>NVDA</span></a><a href="/stocks/aapl-qar/"><span class="dot"></span><span>AAPL</span></a><a href="/stocks/msft-qar/"><span class="dot"></span><span>MSFT</span></a><a href="/stocks/tsla-qar/"><span class="dot"></span><span>TSLA</span></a><a href="/stocks/amzn-qar/"><span class="dot"></span><span>AMZN</span></a><a href="/stocks/googl-qar/"><span class="dot"></span><span>GOOGL</span></a><a href="/stocks/meta-qar/"><span class="dot"></span><span>META</span></a><a href="/stocks/spus-qar/"><span class="dot"></span><span>SPUS</span></a><a href="/stocks/qqq-qar/"><span class="dot"></span><span>QQQ</span></a><a href="/stocks/voo-qar/"><span class="dot"></span><span>VOO</span></a>
-      </div>
-      <tv-ticker-tape
-        data-tv-lazy
-        theme="dark"
-        symbols="NASDAQ:NVDA,NASDAQ:AAPL,NASDAQ:MSFT,NASDAQ:TSLA,NASDAQ:AMZN,NASDAQ:GOOGL,NASDAQ:META,AMEX:SPUS,NASDAQ:QQQ,AMEX:VOO"
-        item-size="compact"
-        symbol-url="https://sayal.qa/stocks/{tvsymbol}-qar/"
-        
-      ></tv-ticker-tape>
-    </div>
-  </div>
 
   <div class="site-nav-wrap">
-    <header class="container site-nav">
+    <header class="site-nav">
       <a href="/" class="brand-link">
         <span class="brand-mark">
           <img src="/LogoSayal_256px_transparent.png" alt="Sayal" width="26" height="26" />
@@ -112,13 +97,13 @@
 
   <main id="main-content">
     
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
+  <!-- MONUMENTAL CENTERED EDITORIAL HERO + INTERACTIVE 3-IPHONE STUDIO FAN -->
+  <section class="hero-editorial">
+    <div class="container">
+      <div class="hero-center-stack">
         <span class="eyebrow"><span class="pulse-dot"></span>Built in Doha · 100,000 QAR Virtual Practice Mode</span>
-        <h1 class="h1 mt-3">US stocks in QAR.<br>Zero guesswork.</h1>
-        <p class="lead mt-3" style="max-width:48ch;">Track Wall Street in Qatari Riyals, test ideas risk-free with 100,000 QAR Practice Mode, and get Sayal AI briefs plus AAOIFI Standard 21 Halal checks.</p>
+        <h1 class="h1 mt-3">US stocks in QAR.<br><span class="h1-accent">Zero guesswork.</span></h1>
+        <p class="lead mt-3" style="max-width:52ch;">Track Wall Street in Qatari Riyals, test ideas risk-free with 100,000 QAR Practice Mode, and get Sayal AI briefs plus AAOIFI Standard 21 Halal checks.</p>
 
         <div class="mt-4"><div class="btn-row">
     <a href="https://apps.apple.com/us/app/sayal/id6817152924" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Download on the App Store">
@@ -131,35 +116,33 @@
     </a>
   </div></div>
 
-        <div class="hero-metrics">
-          
-            <div>
-              <div class="hero-metric-val tabular">100,000 QAR</div>
-              <div class="hero-metric-label">Risk-free practice portfolio</div>
-            </div>
-          
-            <div>
-              <div class="hero-metric-val tabular">3.64 QAR/USD</div>
-              <div class="hero-metric-label">Native QAR &amp; GCC pricing</div>
-            </div>
-          
-            <div>
-              <div class="hero-metric-val tabular">3 Free / Mo</div>
-              <div class="hero-metric-label">AI briefs &amp; AAOIFI checks</div>
-            </div>
-          
+        <div class="hero-proof-strip">
+          <span><strong class="tabular">100,000 QAR</strong> Risk-free practice portfolio</span><span><strong class="tabular">3.64 QAR/USD</strong> Native QAR &amp; GCC pricing</span><span><strong class="tabular">3 Free / Mo</strong> AI briefs &amp; AAOIFI checks</span>
         </div>
       </div>
 
-      <!-- REAL SAYAL IOS APP INSIDE TITANIUM IPHONE 16 PRO HARDWARE -->
-      <div class="device-stage">
-        <div class="device-glow" aria-hidden="true"></div>
-        <div class="iphone-hardware">
-          <div class="iphone-display">
-            <img src="/assets/screen-home.webp" alt="Sayal iOS app home portfolio screen priced in QAR" width="740" height="1604" fetchpriority="high" class="iphone-screen-img active" data-screen-img="home" />
-            <img src="/assets/screen-markets.webp" alt="Sayal iOS app US stocks search screen priced in QAR" width="740" height="1604" loading="lazy" class="iphone-screen-img" data-screen-img="markets" />
-            <img src="/assets/screen-stock.webp" alt="Sayal iOS app individual stock view priced in QAR" width="740" height="1604" loading="lazy" class="iphone-screen-img" data-screen-img="stock" />
-          </div>
+      <!-- INTERACTIVE 3-IPHONE STUDIO FAN (REAL SAYAL IOS APP SCREENS) -->
+      <div class="trio-stage">
+        <div class="trio-fan">
+          <div class="trio-spotlight" aria-hidden="true"></div>
+
+          <button type="button" class="trio-phone" data-trio-key="markets" data-slot="left" aria-label="Focus Markets screen">
+            <div class="iphone-display">
+              <img src="/assets/screen-markets.webp" alt="Sayal iOS Markets screen in QAR" width="740" height="1604" />
+            </div>
+          </button>
+
+          <button type="button" class="trio-phone" data-trio-key="home" data-slot="center" aria-label="Focus Portfolio screen">
+            <div class="iphone-display">
+              <img src="/assets/screen-home.webp" alt="Sayal iOS Home Portfolio screen in QAR" width="740" height="1604" fetchpriority="high" />
+            </div>
+          </button>
+
+          <button type="button" class="trio-phone" data-trio-key="stock" data-slot="right" aria-label="Focus Stock View screen">
+            <div class="iphone-display">
+              <img src="/assets/screen-stock.webp" alt="Sayal iOS Stock Detail screen in QAR" width="740" height="1604" />
+            </div>
+          </button>
         </div>
 
         <div class="screen-switcher" role="tablist" aria-label="Preview Sayal app screens">
@@ -175,69 +158,109 @@
     </div>
   </section>
 
-  <!-- UNIFIED OBSIDIAN FEATURE STAGE (Zero Checkerboard) -->
-  <section id="features" class="section-tight" data-reveal>
+  <!-- SEAMLESS OBSIDIAN LIVE MARKET RIBBON (Zero Ugly Top Skeleton Flash) -->
+  <div class="ticker-ribbon" aria-label="Live US market ticker tape">
+    <div class="ticker-ribbon-inner">
+      <div class="ticker-fallback">
+        <a href="/stocks/nvda-qar/"><span class="dot"></span><span>NVDA</span></a><a href="/stocks/aapl-qar/"><span class="dot"></span><span>AAPL</span></a><a href="/stocks/msft-qar/"><span class="dot"></span><span>MSFT</span></a><a href="/stocks/tsla-qar/"><span class="dot"></span><span>TSLA</span></a><a href="/stocks/amzn-qar/"><span class="dot"></span><span>AMZN</span></a><a href="/stocks/googl-qar/"><span class="dot"></span><span>GOOGL</span></a><a href="/stocks/meta-qar/"><span class="dot"></span><span>META</span></a><a href="/stocks/spus-qar/"><span class="dot"></span><span>SPUS</span></a><a href="/stocks/qqq-qar/"><span class="dot"></span><span>QQQ</span></a><a href="/stocks/voo-qar/"><span class="dot"></span><span>VOO</span></a>
+      </div>
+      <tv-ticker-tape
+        data-tv-lazy
+        theme="dark"
+        symbols="NASDAQ:NVDA,NASDAQ:AAPL,NASDAQ:MSFT,NASDAQ:TSLA,NASDAQ:AMZN,NASDAQ:GOOGL,NASDAQ:META,AMEX:SPUS,NASDAQ:QQQ,AMEX:VOO"
+        item-size="compact"
+        symbol-url="https://sayal.qa/stocks/{tvsymbol}-qar/"
+        
+      ></tv-ticker-tape>
+    </div>
+  </div>
+
+  <!-- ASYMMETRIC OBSIDIAN EDITORIAL BENTO (Robinhood / Apple / Linear Craft) -->
+  <section id="features" class="section" data-reveal>
     <div class="container">
-      <div class="obsidian-panel feature-stage">
-        <div class="feature-stage-head">
+      <div class="obsidian-panel bento-obsidian-wrap">
+        <div style="position:relative;z-index:2;max-width:60ch;">
           <span class="eyebrow eyebrow-dark">Engineered for clarity</span>
           <h2 class="h2 mt-3" style="color:#FFFFFF;">Everything you need to learn US markets. Nothing in your way.</h2>
           <p class="mt-3 text-muted-dark" style="font-size:1.02rem;line-height:1.7;">One calm, native iOS &amp; Android app designed around Qatari Riyals, plain-language AI research, and Shariah transparency.</p>
         </div>
 
-        <div class="feature-grid">
-          
-            <article class="feature-tile">
-              <div class="feature-tile-top">
-                <span class="feature-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
-                <span class="feature-stat tabular">100,000 QAR Virtual</span>
+        <div class="bento-asym">
+          <!-- Tile 1 (7-col): Interactive 100,000 QAR Practice Allocator -->
+          <article class="bento-tile span-7">
+            <div>
+              <span class="bento-kicker"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg><span>100,000 QAR Virtual</span></span>
+              <h3 class="mt-2">Risk-Free Practice Mode</h3>
+              <p>Simulate US stocks and ETFs against live market pricing with 100,000 QAR in virtual funds—zero financial risk, no cash value, pure real-market fluency.</p>
+            </div>
+            <div class="mini-sim-box">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:0.8rem;color:var(--muted-dark);">
+                <span>Try sizing a virtual practice position:</span>
+                <strong id="bento-practice-val" class="tabular" style="font-size:1.15rem;color:#FFFFFF;">25,000 QAR</strong>
               </div>
-              <div>
-                <h3>Risk-Free Practice Mode</h3>
-                <p>Simulate US stocks and ETFs against live market pricing with 100,000 QAR in virtual funds—zero financial risk, no cash value, pure real-market fluency.</p>
+              <input id="bento-practice-slider" type="range" min="5000" max="100000" step="5000" value="25000" class="calc-range mt-2" aria-label="Adjust virtual practice amount" />
+              <div class="mini-stat-row tabular">
+                <div class="mini-stat-pill">USD<span id="bento-practice-usd">$6,868</span></div>
+                <div class="mini-stat-pill">50% NVDA<span id="bento-practice-nvda">24.8 sh</span></div>
+                <div class="mini-stat-pill">50% SPUS<span id="bento-practice-spus">79.5 sh</span></div>
               </div>
-            </article>
-          
-            <article class="feature-tile">
-              <div class="feature-tile-top">
-                <span class="feature-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg></span>
-                <span class="feature-stat tabular">3 Free / Mo · Daily in Pro</span>
+            </div>
+          </article>
+
+          <!-- Tile 2 (5-col): Sayal AI 2.0 Briefs -->
+          <article class="bento-tile span-5">
+            <div>
+              <span class="bento-kicker"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg><span>3 Free / Mo · Daily in Pro</span></span>
+              <h3 class="mt-2">Sayal AI 2.0 Stock Briefs</h3>
+              <p>Turn dense earnings filings into calm, structured briefs in English or Arabic. Every free account gets 3 AI briefs per month, with daily access in Sayal Pro.</p>
+            </div>
+            <div class="ai-glow-card">
+              <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--emerald-bright);font-weight:700;">
+                <span>NVDA · Sayal AI Brief</span>
+                <span>EN / AR</span>
               </div>
-              <div>
-                <h3>Sayal AI 2.0 Stock Briefs</h3>
-                <p>Turn dense earnings filings into calm, structured briefs in English or Arabic. Every free account gets 3 AI briefs per month, with daily access in Sayal Pro.</p>
-              </div>
-            </article>
-          
-            <article class="feature-tile">
-              <div class="feature-tile-top">
-                <span class="feature-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11.5V5l-8-3-8 3v5.5C4 17.5 12 22 12 22Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-                <span class="feature-stat tabular">AAOIFI Standard 21</span>
-              </div>
-              <div>
-                <h3>Halal Screening Indicators</h3>
-                <p>Review business-activity screens and financial-ratio benchmarks (&lt;30% debt, &lt;30% interest deposits, &lt;5% non-permissible revenue) with 3 free checks monthly.</p>
-              </div>
-            </article>
-          
-            <article class="feature-tile">
-              <div class="feature-tile-top">
-                <span class="feature-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg></span>
-                <span class="feature-stat tabular">QAR · KWD · JOD · OMR · BHD</span>
-              </div>
-              <div>
-                <h3>Goals &amp; Optional Broker Linking</h3>
-                <p>Set personal wealth targets in QAR, inspect portfolio health, and optionally link an external self-directed brokerage account whenever you choose.</p>
-              </div>
-            </article>
-          
+              <p style="margin:8px 0 0;font-size:0.82rem;color:#E2EAE5;line-height:1.6;">
+                "Data-center compute and CUDA retention anchor margins; expect elevated volatility around quarterly guidance."
+              </p>
+            </div>
+          </article>
+
+          <!-- Tile 3 (5-col): AAOIFI Standard 21 Screening -->
+          <article class="bento-tile span-5">
+            <div>
+              <span class="bento-kicker"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11.5V5l-8-3-8 3v5.5C4 17.5 12 22 12 22Z"/><path d="m9 12 2 2 4-4"/></svg><span>AAOIFI Standard 21</span></span>
+              <h3 class="mt-2">Halal Screening Indicators</h3>
+              <p>Review business-activity screens and financial-ratio benchmarks (&lt;30% debt, &lt;30% interest deposits, &lt;5% non-permissible revenue) with 3 free checks monthly.</p>
+            </div>
+            <div class="aaoifi-rings tabular">
+              <div class="aaoifi-metric"><strong>&lt;30%</strong><span>Interest Debt</span></div>
+              <div class="aaoifi-metric"><strong>&lt;30%</strong><span>Interest Cash</span></div>
+              <div class="aaoifi-metric"><strong>&lt;5%</strong><span>Non-Perm. Rev</span></div>
+            </div>
+          </article>
+
+          <!-- Tile 4 (7-col): Built for Qatar & the GCC -->
+          <article class="bento-tile span-7">
+            <div>
+              <span class="bento-kicker"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg><span>QAR · KWD · JOD · OMR · BHD</span></span>
+              <h3 class="mt-2">Goals &amp; Optional Broker Linking</h3>
+              <p>Set personal wealth targets in QAR, inspect portfolio health, and optionally link an external self-directed brokerage account whenever you choose.</p>
+            </div>
+            <div class="mini-stat-row tabular" style="margin-top:0;">
+              <div class="mini-stat-pill">QAR<span>3.64</span></div>
+              <div class="mini-stat-pill">KWD<span>0.307</span></div>
+              <div class="mini-stat-pill">JOD<span>0.709</span></div>
+              <div class="mini-stat-pill">OMR<span>0.3845</span></div>
+              <div class="mini-stat-pill">BHD<span>0.376</span></div>
+            </div>
+          </article>
         </div>
       </div>
     </div>
   </section>
 
   <!-- LIVE MARKET & TOOLS STRIP -->
-  <section class="section" data-reveal>
+  <section class="section-tight" data-reveal>
     <div class="container">
       <div class="status-strip" data-market-status-strip>
     <div class="status-indicator">
@@ -305,10 +328,59 @@
             </a>
           
         </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="mt-4" style="display:flex;justify-content:flex-end;">
-          <a href="/blog/" class="btn btn-ghost" style="font-size:0.84rem;">Read Sayal Blog & Guides →</a>
+  <!-- EDITORIAL BLOG PREVIEW STRIP -->
+  <section class="section-tight" data-reveal>
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;">
+        <div>
+          <span class="eyebrow">Sayal Blog</span>
+          <h2 class="h2 mt-2">Read before you invest.</h2>
         </div>
+        <a href="/blog/" class="btn btn-ghost">All articles →</a>
+      </div>
+
+      <div class="blog-grid-3">
+        
+          <a href="/blog/us-stocks-qatar/" class="blog-card">
+            <div>
+              <div class="blog-meta">
+                <span class="type-badge">Qatar &amp; GCC</span>
+                <span>6 min read</span>
+              </div>
+              <h3 class="h3 mt-3">Tracking &amp; Learning US Stocks from Qatar and the GCC</h3>
+              <p class="mt-2 text-muted" style="font-size:0.88rem;line-height:1.65;margin-bottom:0;">Understanding how Wall Street works from Doha requires four fundamentals: how the 3.64 QAR/USD peg simplifies currency math, when NYSE and NASDAQ trade in Arabia Standard Time, how fractional shares work, and how Shariah screening benchmarks apply.</p>
+            </div>
+            <span style="font-weight:800;font-size:0.85rem;color:var(--emerald);">Read article →</span>
+          </a>
+        
+          <a href="/blog/aaoifi-halal-stocks/" class="blog-card">
+            <div>
+              <div class="blog-meta">
+                <span class="type-badge">Halal Investing</span>
+                <span>5 min read</span>
+              </div>
+              <h3 class="h3 mt-3">AAOIFI Standard 21 Explained: How Halal Stock Screening Works</h3>
+              <p class="mt-2 text-muted" style="font-size:0.88rem;line-height:1.65;margin-bottom:0;">AAOIFI Shariah Standard No. 21 is the most widely adopted institutional methodology in Qatar and the GCC for evaluating publicly traded equities. Here is how both the business-activity screen and the three financial ratios work.</p>
+            </div>
+            <span style="font-weight:800;font-size:0.85rem;color:var(--emerald);">Read article →</span>
+          </a>
+        
+          <a href="/blog/spus-vs-hlal-qatar/" class="blog-card">
+            <div>
+              <div class="blog-meta">
+                <span class="type-badge">Halal Investing</span>
+                <span>5 min read</span>
+              </div>
+              <h3 class="h3 mt-3">SPUS vs. HLAL: Comparing the Two Leading Shariah US ETFs in QAR</h3>
+              <p class="mt-2 text-muted" style="font-size:0.88rem;line-height:1.65;margin-bottom:0;">When Gulf investors look for diversified, Shariah-screened exposure to the US stock market, two US-listed ETFs stand at the top of every shortlist: SPUS and HLAL. Here is how their index rules and holdings differ.</p>
+            </div>
+            <span style="font-weight:800;font-size:0.85rem;color:var(--emerald);">Read article →</span>
+          </a>
+        
       </div>
     </div>
   </section>
@@ -482,7 +554,7 @@
   </div>
 
   
-  <script src="/assets/sayal-app.js?v=3" defer></script>
+  <script src="/assets/sayal-app.js?v=4" defer></script>
   
 </body>
 </html>

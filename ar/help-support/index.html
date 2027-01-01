@@ -40,15 +40,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/sayal.css?v=3" />
+  <link rel="stylesheet" href="/assets/sayal.css?v=4" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sayal.qa/#organization","name":"سيال","url":"https://sayal.qa/","logo":"https://sayal.qa/LogoSayal_256px_transparent.png","email":"support@sayal.qa","address":{"@type":"PostalAddress","addressLocality":"Doha","addressCountry":"QA"},"sameAs":["https://apps.apple.com/us/app/sayal/id6817152924","https://play.google.com/store/apps/details?id=com.sayal.app"]},{"@type":"WebSite","@id":"https://sayal.qa/#website","url":"https://sayal.qa/","name":"سيال","inLanguage":["en","ar"],"publisher":{"@id":"https://sayal.qa/#organization"}},{"@type":"WebPage","@id":"https://sayal.qa/ar/help-support/#webpage","url":"https://sayal.qa/ar/help-support/","name":"المساعدة والدعم — مساعد سيال الذكي | سيال","description":"تحدث فوراً مع مساعد سيال الذكي للدعم حول وضع التدريب، واشتراك سيال برو، وفحص أيوفي 21، والدعوات، أو راسل support@sayal.qa مباشرة.","inLanguage":"ar"}]}</script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">الانتقال إلى المحتوى الرئيسي</a>
-  
 
   <div class="site-nav-wrap">
-    <header class="container site-nav">
+    <header class="site-nav">
       <a href="/ar/" class="brand-link">
         <span class="brand-mark">
           <img src="/LogoSayal_256px_transparent.png" alt="سيال" width="26" height="26" />
@@ -112,8 +111,8 @@
         </div>
       </div>
 
-      <!-- Sayal AI Support Concierge -->
-      <div id="support-chat" class="chat-shell mt-5">
+      <!-- Sayal AI Support Concierge (Powered by Gemini 2.5 Flash Worker + Instant Streaming Fallback) -->
+      <div id="support-chat" class="chat-shell mt-5" data-ai-endpoint="https://sayal-support-ai.sayal.workers.dev/chat">
         <div class="chat-header">
           <div style="display:flex;align-items:center;gap:12px;">
             <span style="width:40px;height:40px;border-radius:12px;background:#FAF9F6;display:flex;align-items:center;justify-content:center;padding:6px;">
@@ -205,7 +204,7 @@
   </div>
 
   
-  <script src="/assets/sayal-app.js?v=3" defer></script>
-  <script src="/assets/sayal-support-ai.js?v=3" defer></script>
+  <script src="/assets/sayal-app.js?v=4" defer></script>
+  <script src="/assets/sayal-support-ai.js?v=4" defer></script>
 </body>
 </html>
