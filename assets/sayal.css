@@ -693,30 +693,52 @@ main {
   user-select: none;
 }
 
-/* Pure GPU Opacity Crossfade — 3 real V1.2.0 screens, 5s each (15s loop), zero flash */
+/* Pure GPU Opacity Crossfade — 5 curated V1.2.0 screens, 4s each (20s loop), zero peek-through */
 .phone-slide-1 {
   opacity: 1;
 }
 .phone-slide-2 {
   opacity: 0;
   will-change: opacity;
-  animation: sayal-slide-2 15s ease-in-out infinite;
+  animation: sayal-slide-2 20s ease-in-out infinite;
 }
 .phone-slide-3 {
   opacity: 0;
   will-change: opacity;
-  animation: sayal-slide-3 15s ease-in-out infinite;
+  animation: sayal-slide-3 20s ease-in-out infinite;
+}
+.phone-slide-4 {
+  opacity: 0;
+  will-change: opacity;
+  animation: sayal-slide-4 20s ease-in-out infinite;
+}
+.phone-slide-5 {
+  opacity: 0;
+  will-change: opacity;
+  animation: sayal-slide-5 20s ease-in-out infinite;
 }
 
 @keyframes sayal-slide-2 {
-  0%, 28% { opacity: 0; }
-  34%, 62% { opacity: 1; }
-  68%, 100% { opacity: 0; }
+  0%, 17% { opacity: 0; }
+  20%, 40% { opacity: 1; }
+  40.2%, 100% { opacity: 0; }
 }
 
 @keyframes sayal-slide-3 {
-  0%, 62% { opacity: 0; }
-  68%, 94% { opacity: 1; }
+  0%, 37% { opacity: 0; }
+  40%, 60% { opacity: 1; }
+  60.2%, 100% { opacity: 0; }
+}
+
+@keyframes sayal-slide-4 {
+  0%, 57% { opacity: 0; }
+  60%, 80% { opacity: 1; }
+  80.2%, 100% { opacity: 0; }
+}
+
+@keyframes sayal-slide-5 {
+  0%, 77% { opacity: 0; }
+  80%, 97% { opacity: 1; }
   100% { opacity: 0; }
 }
 
@@ -2806,6 +2828,8 @@ html[lang="ar"] .compare-head {
   .iphone-sheen,
   .phone-slide-2,
   .phone-slide-3,
+  .phone-slide-4,
+  .phone-slide-5,
   .marquee-track,
   .obsidian-link-shine::before,
   .candle-ring,
@@ -2814,7 +2838,9 @@ html[lang="ar"] .compare-head {
     animation: none !important;
   }
   .phone-slide-2,
-  .phone-slide-3 {
+  .phone-slide-3,
+  .phone-slide-4,
+  .phone-slide-5 {
     opacity: 0 !important;
   }
   .marquee-viewport {

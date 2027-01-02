@@ -104,6 +104,21 @@ export function renderHome(lang) {
   const stocksBase = isAr ? '/ar/stocks/' : '/stocks/';
   const marketsHref = isAr ? '/ar/markets/' : '/markets/';
   const currencies = ['QAR', 'KWD', 'JOD', 'OMR', 'BHD', 'USD'];
+  const phoneSlides = isAr
+    ? [
+        { src: '/assets/screen-v12-home-ar.webp', alt: 'محفظة سيال التدريبية بالريال القطري مع شعارات الشركات الحقيقية' },
+        { src: '/assets/screen-v12-buy-ar.webp', alt: 'شراء الأسهم الأمريكية بالريال القطري داخل سيال' },
+        { src: '/assets/screen-v12-ai-ar.webp', alt: 'ملخص سيال الذكي لسهم NVDA بالريال القطري' },
+        { src: '/assets/screen-v12-halal-ar.webp', alt: 'فحص الأسهم الحلال وفق معيار أيوفي 21 داخل سيال' },
+        { src: '/assets/screen-v12-health-ar.webp', alt: 'درجة صحة وتنويع المحفظة داخل سيال' }
+      ]
+    : [
+        { src: '/assets/screen-v12-home-en.webp', alt: 'Sayal Practice Portfolio in QAR with live holdings and market status' },
+        { src: '/assets/screen-v12-search-en.webp', alt: 'Browse 5,000+ US stocks and ETFs with live QAR pricing and company logos' },
+        { src: '/assets/screen-v12-chart-en.webp', alt: 'Netflix live candlestick stock chart priced in QAR inside Sayal' },
+        { src: '/assets/screen-v12-ai-en.webp', alt: 'Sayal AI Brief for NVDA with margins and QAR context' },
+        { src: '/assets/screen-v12-halal-en.webp', alt: 'AAOIFI Standard 21 Halal stock screening card inside Sayal' }
+      ];
 
   const content = `
   <!-- 1. Editorial Hero + 3D Titanium iPhone 16 Pro Showcase -->
@@ -129,9 +144,7 @@ export function renderHome(lang) {
             <div class="iphone-depth iphone-depth-back" aria-hidden="true"></div>
             <div class="iphone-face">
               <div class="iphone-screen">
-                <img class="phone-slide phone-slide-1" src="/assets/screen-v12-home-${lang}.webp" alt="${isAr ? 'محفظة سيال التدريبية بالريال القطري مع شعارات الشركات الحقيقية' : 'Sayal Practice Portfolio in QAR with live holdings and market status'}" width="804" height="1748" fetchpriority="high" />
-                <img class="phone-slide phone-slide-2" src="/assets/screen-v12-ai-${lang}.webp" alt="${isAr ? 'ملخص سيال الذكي لسهم NVDA بالريال القطري' : 'Sayal AI Brief for NVDA with margins and QAR context'}" width="804" height="1748" loading="eager" />
-                <img class="phone-slide phone-slide-3" src="/assets/screen-v12-halal-${lang}.webp" alt="${isAr ? 'فحص الأسهم الحلال وفق معيار أيوفي 21 داخل سيال' : 'AAOIFI Standard 21 Halal stock screening card inside Sayal'}" width="804" height="1748" loading="eager" />
+                ${phoneSlides.map((s, idx) => `<img class="phone-slide phone-slide-${idx + 1}" src="${s.src}" alt="${esc(s.alt)}" width="804" height="1748"${idx === 0 ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'} />`).join('\n                ')}
                 <div class="iphone-sheen" aria-hidden="true"></div>
               </div>
               <img class="iphone-hardware-frame" src="/assets/iphone-16-pro-frame.webp" alt="" width="872" height="1807" fetchpriority="high" />
