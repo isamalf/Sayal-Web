@@ -144,7 +144,7 @@ export function renderLayout({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="${fontsUrl}" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/sayal.css?v=15" />
+  <link rel="stylesheet" href="/assets/sayal.css?v=16" />
   ${schemaScript}
 </head>
 <body>
@@ -213,7 +213,7 @@ export function renderLayout({
 
   ${showStickyPill ? `<a href="${dlHref}" id="sticky-pill" class="sticky-pill"><span class="sticky-dot" aria-hidden="true"></span><span>${esc(t.stickyCta)}</span></a>` : ''}
 
-  <script src="/assets/sayal.js?v=14" defer></script>
+  <script src="/assets/sayal.js?v=16" defer></script>
 </body>
 </html>`;
 }

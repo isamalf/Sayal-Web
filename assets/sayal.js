@@ -71,52 +71,7 @@
     onScroll();
   }
 
-  /* 3. Desktop-Only Smoothly Damped 3D Mouse Tilt on Titanium Phone Showcase */
-  var phoneTilt = document.querySelector('[data-phone-tilt]');
-  if (
-    phoneTilt &&
-    window.matchMedia &&
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    var targetX = 0;
-    var targetY = 0;
-    var currentX = 0;
-    var currentY = 0;
-    var rafId = null;
-
-    var tick = function () {
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
-      phoneTilt.style.transform =
-        'rotateY(' + currentY.toFixed(3) + 'deg) rotateX(' + currentX.toFixed(3) + 'deg)';
-      if (Math.abs(targetX - currentX) > 0.02 || Math.abs(targetY - currentY) > 0.02) {
-        rafId = window.requestAnimationFrame(tick);
-      } else {
-        rafId = null;
-      }
-    };
-
-    var scheduleTick = function () {
-      if (!rafId) rafId = window.requestAnimationFrame(tick);
-    };
-
-    var heroEl = document.querySelector('.hero') || phoneTilt;
-    heroEl.addEventListener('mousemove', function (e) {
-      var rect = heroEl.getBoundingClientRect();
-      var nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      var ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      targetY = Math.max(-4.5, Math.min(4.5, nx * 4.5));
-      targetX = Math.max(-3.0, Math.min(3.0, -ny * 3.0));
-      scheduleTick();
-    }, { passive: true });
-
-    heroEl.addEventListener('mouseleave', function () {
-      targetX = 0;
-      targetY = 0;
-      scheduleTick();
-    });
-  }
+  /* 3. 3D Phone runs purely on GPU CSS keyframes (zero hover/touch reaction) */
 
   /* 4. Quiet Collapsed FAQ Accordion */
   document.querySelectorAll('.faq-btn').forEach(function (btn) {

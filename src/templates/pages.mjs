@@ -118,25 +118,27 @@ export function renderHome(lang) {
       <div class="hero-actions">${storePills(lang, 'light', true)}</div>
 
       <div class="hero-stage">
-        <div class="phone-tilt-wrap" data-phone-tilt>
-          <div class="phone-float-3d">
-            <div class="iphone-titanium" role="img" aria-label="${isAr ? 'شاشة تطبيق سيال للأسهم العالمية بالريال القطري' : 'Sayal mobile app dark-mode screens in QAR'}">
-              <div class="iphone-btn-l1" aria-hidden="true"></div>
-              <div class="iphone-btn-l2" aria-hidden="true"></div>
-              <div class="iphone-btn-l3" aria-hidden="true"></div>
-              <div class="iphone-btn-r1" aria-hidden="true"></div>
-              <div class="iphone-screen-bezel">
-                <div class="iphone-screen">
-                  <img class="phone-slide phone-slide-1" src="/assets/screen-v12-home-${lang}.webp" alt="${isAr ? 'محفظة سيال التدريبية بالريال القطري مع شعارات الشركات الحقيقية' : 'Sayal Practice Portfolio in QAR with live holdings and market status'}" width="804" height="1748" fetchpriority="high" />
-                  <img class="phone-slide phone-slide-2" src="/assets/screen-v12-ai-${lang}.webp" alt="${isAr ? 'ملخص سيال الذكي لسهم NVDA بالريال القطري' : 'Sayal AI Brief for NVDA with margins and QAR context'}" width="804" height="1748" loading="eager" />
-                  <img class="phone-slide phone-slide-3" src="/assets/screen-v12-halal-${lang}.webp" alt="${isAr ? 'فحص الأسهم الحلال وفق معيار أيوفي 21 داخل سيال' : 'AAOIFI Standard 21 Halal stock screening card inside Sayal'}" width="804" height="1748" loading="eager" />
-                  <div class="iphone-island" aria-hidden="true"></div>
-                  <div class="iphone-sheen" aria-hidden="true"></div>
-                </div>
+        <div class="phone-float-3d">
+          <div class="iphone-3d-body" role="img" aria-label="${isAr ? 'شاشة تطبيق سيال للأسهم الأمريكية بالريال القطري على آيفون' : 'Sayal mobile app OLED dark-mode screens in QAR on iPhone 16 Pro'}">
+            <div class="iphone-depth iphone-depth-1" aria-hidden="true"></div>
+            <div class="iphone-depth iphone-depth-2" aria-hidden="true"></div>
+            <div class="iphone-depth iphone-depth-3" aria-hidden="true"></div>
+            <div class="iphone-depth iphone-depth-4" aria-hidden="true"></div>
+            <div class="iphone-depth iphone-depth-5" aria-hidden="true"></div>
+            <div class="iphone-depth iphone-depth-6" aria-hidden="true"></div>
+            <div class="iphone-depth iphone-depth-back" aria-hidden="true"></div>
+            <div class="iphone-face">
+              <div class="iphone-screen">
+                <img class="phone-slide phone-slide-1" src="/assets/screen-v12-home-${lang}.webp" alt="${isAr ? 'محفظة سيال التدريبية بالريال القطري مع شعارات الشركات الحقيقية' : 'Sayal Practice Portfolio in QAR with live holdings and market status'}" width="804" height="1748" fetchpriority="high" />
+                <img class="phone-slide phone-slide-2" src="/assets/screen-v12-ai-${lang}.webp" alt="${isAr ? 'ملخص سيال الذكي لسهم NVDA بالريال القطري' : 'Sayal AI Brief for NVDA with margins and QAR context'}" width="804" height="1748" loading="eager" />
+                <img class="phone-slide phone-slide-3" src="/assets/screen-v12-halal-${lang}.webp" alt="${isAr ? 'فحص الأسهم الحلال وفق معيار أيوفي 21 داخل سيال' : 'AAOIFI Standard 21 Halal stock screening card inside Sayal'}" width="804" height="1748" loading="eager" />
+                <div class="iphone-sheen" aria-hidden="true"></div>
               </div>
+              <img class="iphone-hardware-frame" src="/assets/iphone-16-pro-frame.webp" alt="" width="872" height="1807" fetchpriority="high" />
             </div>
           </div>
         </div>
+        <div class="phone-floor-shadow" aria-hidden="true"></div>
       </div>
     </div>
   </section>
