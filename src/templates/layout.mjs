@@ -144,7 +144,7 @@ export function renderLayout({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="${fontsUrl}" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/sayal.css?v=14" />
+  <link rel="stylesheet" href="/assets/sayal.css?v=15" />
   ${schemaScript}
 </head>
 <body>

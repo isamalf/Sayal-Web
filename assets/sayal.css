@@ -651,8 +651,8 @@ main {
   overflow: hidden;
   isolation: isolate;
   transform: translate3d(0, 0, 0);
-  background: #050606;
-  aspect-ratio: 740 / 1604;
+  background: #000000;
+  aspect-ratio: 804 / 1748;
 }
 
 .phone-slide {

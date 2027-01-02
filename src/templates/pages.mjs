@@ -127,9 +127,9 @@ export function renderHome(lang) {
               <div class="iphone-btn-r1" aria-hidden="true"></div>
               <div class="iphone-screen-bezel">
                 <div class="iphone-screen">
-                  <img class="phone-slide phone-slide-1" src="/assets/screen-home.webp" alt="${isAr ? 'محفظة سيال التدريبية بالريال القطري' : 'Sayal Practice Portfolio screen in QAR'}" width="740" height="1604" fetchpriority="high" />
-                  <img class="phone-slide phone-slide-2" src="/assets/screen-markets.webp" alt="${isAr ? 'قائمة الأسهم الأمريكية بالريال القطري في سيال' : 'Sayal US stocks watchlist screen in QAR'}" width="740" height="1604" loading="eager" />
-                  <img class="phone-slide phone-slide-3" src="/assets/screen-stock.webp" alt="${isAr ? 'تفاصيل سهم بالريال القطري داخل سيال' : 'Sayal individual stock detail screen in QAR'}" width="740" height="1604" loading="eager" />
+                  <img class="phone-slide phone-slide-1" src="/assets/screen-v12-home-${lang}.webp" alt="${isAr ? 'محفظة سيال التدريبية بالريال القطري مع شعارات الشركات الحقيقية' : 'Sayal Practice Portfolio in QAR with live holdings and market status'}" width="804" height="1748" fetchpriority="high" />
+                  <img class="phone-slide phone-slide-2" src="/assets/screen-v12-ai-${lang}.webp" alt="${isAr ? 'ملخص سيال الذكي لسهم NVDA بالريال القطري' : 'Sayal AI Brief for NVDA with margins and QAR context'}" width="804" height="1748" loading="eager" />
+                  <img class="phone-slide phone-slide-3" src="/assets/screen-v12-halal-${lang}.webp" alt="${isAr ? 'فحص الأسهم الحلال وفق معيار أيوفي 21 داخل سيال' : 'AAOIFI Standard 21 Halal stock screening card inside Sayal'}" width="804" height="1748" loading="eager" />
                   <div class="iphone-island" aria-hidden="true"></div>
                   <div class="iphone-sheen" aria-hidden="true"></div>
                 </div>
