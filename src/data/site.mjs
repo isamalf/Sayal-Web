@@ -28,7 +28,7 @@ export const UI = {
     switchAria: 'Switch to Arabic',
     nav: [
       { label: 'Markets', href: '/markets/' },
-      { label: 'Guides', href: '/guides/' },
+      { label: 'Blogs', href: '/blogs/' },
       { label: 'Support', href: '/help-support/' },
       { label: 'Contact', href: '/#contact' }
     ],
@@ -41,7 +41,7 @@ export const UI = {
     footerLinks: [
       { label: 'Download', href: '/download/' },
       { label: 'Markets', href: '/markets/' },
-      { label: 'Guides', href: '/guides/' },
+      { label: 'Blogs', href: '/blogs/' },
       { label: 'Support', href: '/help-support/' },
       { label: 'Privacy', href: '/privacy/' },
       { label: 'Terms', href: '/terms/' },
@@ -60,7 +60,7 @@ export const UI = {
     switchAria: 'Switch to English',
     nav: [
       { label: 'الأسواق', href: '/ar/markets/' },
-      { label: 'الأدلة', href: '/ar/guides/' },
+      { label: 'المدونة', href: '/ar/blogs/' },
       { label: 'الدعم', href: '/ar/help-support/' },
       { label: 'تواصل معنا', href: '/ar/#contact' }
     ],
@@ -73,7 +73,7 @@ export const UI = {
     footerLinks: [
       { label: 'تحميل التطبيق', href: '/ar/download/' },
       { label: 'الأسواق', href: '/ar/markets/' },
-      { label: 'الأدلة', href: '/ar/guides/' },
+      { label: 'المدونة', href: '/ar/blogs/' },
       { label: 'الدعم', href: '/ar/help-support/' },
       { label: 'الخصوصية', href: '/privacy/' },
       { label: 'الشروط', href: '/terms/' },

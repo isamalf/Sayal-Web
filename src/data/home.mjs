@@ -1,11 +1,11 @@
 export const HOME = {
   en: {
     metaTitle: 'Sayal | Invest in US Stocks — Built for Qatar & the GCC',
-    metaDesc: 'Invest in US stocks from Qatar and the GCC. Practice with 100,000 QAR, get bilingual Sayal AI briefs, check AAOIFI Halal status, and link your brokerage account when ready.',
+    metaDesc: 'Explore 5,000+ US stocks and ETFs from Qatar and the GCC. Practice with 100,000 QAR, get bilingual Sayal AI briefs, check AAOIFI Halal status, and link your brokerage account when ready.',
     h1Lead: 'Invest in US stocks.',
     h1Accent: 'Built for Qatar & the GCC.',
     slogan: 'Risk nothing. Learn everything. Then own it.',
-    subtitle: "Practice with 100,000 QAR, get bilingual AI briefs and AAOIFI Halal checks, and link your brokerage account when you're ready.",
+    subtitle: "Explore 5,000+ US stocks and ETFs with 100,000 QAR in practice funds, bilingual AI briefs, and AAOIFI Halal checks — then link your brokerage account when you're ready.",
     manifestoKicker: 'Why we built Sayal',
     manifestoStart: 'Investing should feel clear, welcoming, and built for everyday life — ',
     manifestoMuted1: 'not intimidating or out of reach.',
@@ -77,11 +77,11 @@ export const HOME = {
   },
   ar: {
     metaTitle: 'سيال | استثمر في الأسهم الأمريكية — مصمم لقطر والخليج',
-    metaDesc: 'استثمر وتعلّم الأسهم الأمريكية من قطر والخليج. تدرّب برصيد ١٠٠ ألف ريال افتراضي، احصل على ملخصات سيال الذكية وفحص أيوفي الحلال، واربط حساب الوساطة عندما تكون جاهزاً.',
+    metaDesc: 'استكشف أكثر من 5,000 سهم وصندوق أمريكي من قطر والخليج. تدرّب برصيد 100,000 ر.ق افتراضي، احصل على ملخصات سيال الذكية وفحص أيوفي الحلال، واربط حساب الوساطة عندما تكون جاهزاً.',
     h1Lead: 'استثمر في الأسهم الأمريكية.',
     h1Accent: 'مصمم لقطر والخليج.',
     slogan: 'تدرّب بدون مخاطرة. افهم السوق. وابدأ بثقة.',
-    subtitle: 'ابدأ برصيد ١٠٠ ألف ريال افتراضي، مع ملخصات سيال الذكية وفحص أيوفي الشرعي، واربط حساب الوساطة متى ما كنت جاهزاً.',
+    subtitle: 'استكشف أكثر من 5,000 سهم وصندوق أمريكي برصيد 100,000 ر.ق افتراضي، مع ملخصات سيال الذكية وفحص أيوفي الشرعي — واربط حساب الوساطة متى ما كنت جاهزاً.',
     manifestoKicker: 'لماذا بنينا سيال',
     manifestoStart: 'الاستثمار يجب أن يكون واضحاً وسهلاً وقريباً منك — ',
     manifestoMuted1: 'لا معقداً ولا بعيداً عن متناولك.',
@@ -160,7 +160,7 @@ export const PAGES = {
       metaDesc: 'Download Sayal free on iPhone and Android. Practice with 100,000 QAR, follow US stocks in QAR and GCC currencies, read Sayal AI briefs, and check AAOIFI Halal status.',
       kicker: 'iOS & Android',
       h1: 'Download Sayal.',
-      sub: 'Practice with 100,000 QAR, get bilingual AI briefs and AAOIFI Halal checks, and follow US stocks in your local currency.',
+      sub: 'Explore 5,000+ US stocks and ETFs with 100,000 QAR in practice funds, bilingual AI briefs, and AAOIFI Halal checks in your local currency.',
       highlights: [
         '100,000 QAR risk-free Practice Mode',
         'QAR, KWD, JOD, OMR, BHD & USD views',
@@ -172,7 +172,7 @@ export const PAGES = {
       metaDesc: 'حمّل تطبيق سيال مجاناً على الآيفون والأندرويد. تدرّب برصيد ١٠٠ ألف ريال افتراضي، وتابع الأسهم الأمريكية بالريال وعملات الخليج مع ملخصات سيال الذكية وفحص أيوفي الحلال.',
       kicker: 'iOS وأندرويد',
       h1: 'حمّل تطبيق سيال.',
-      sub: 'تدرّب برصيد ١٠٠ ألف ريال افتراضي، احصل على ملخصات سيال الذكية وفحص أيوفي الحلال، وتابع الأسهم الأمريكية بعملتك المحلية.',
+      sub: 'استكشف أكثر من 5,000 سهم وصندوق أمريكي برصيد 100,000 ر.ق افتراضي، مع ملخصات سيال الذكية وفحص أيوفي الحلال بعملتك المحلية.',
       highlights: [
         'وضع تدريب مجاني برصيد 100,000 ر.ق',
         'عرض الأسعار بالريال وعملات الخليج والدولار',
@@ -256,22 +256,34 @@ export const PAGES = {
   },
   guidesHub: {
     en: {
-      metaTitle: 'Investing Guides for Qatar & the GCC | Sayal',
-      metaDesc: 'Clear, practical investing guides built in Doha: US stocks from Qatar and the GCC, AAOIFI Standard 21 Halal stock screening, and US market hours in Qatar time.',
-      kicker: 'Sayal Guides',
-      h1: 'Guides for Qatar & GCC investors.',
-      sub: 'Clear, plain-language references on global stocks, Shariah screening, and US trading sessions in Gulf time.',
-      readLabel: 'Read guide →',
-      backLabel: '← All Guides'
+      metaTitle: 'Sayal Blogs | Research, Guides & Market Insights for Qatar & the GCC',
+      metaDesc: 'Read Sayal Blogs: practical investing guides, AAOIFI Shariah research, US market hours updates, and financial literacy articles written in Doha for Qatar and the GCC.',
+      kicker: 'Sayal Blogs',
+      h1: 'Research, guides & market insights.',
+      sub: 'Practical investing guides, Shariah research, market explainers, and news written in Doha for Qatar and GCC investors.',
+      topics: [
+        { key: 'all', label: 'All Posts' },
+        { key: 'guide', label: 'Guides' },
+        { key: 'research', label: 'Shariah & Research' },
+        { key: 'news', label: 'Market Briefs & News' }
+      ],
+      readLabel: 'Read article →',
+      backLabel: '← All Blogs'
     },
     ar: {
-      metaTitle: 'أدلة الاستثمار لقطر والخليج | سيال',
-      metaDesc: 'أدلة استثمارية عملية وواضحة من الدوحة: الاستثمار في الأسهم الأمريكية من قطر والخليج، فحص الأسهم الحلال وفق معيار أيوفي 21، وأوقات السوق الأمريكي بتوقيت قطر والخليج.',
-      kicker: 'أدلة سيال',
-      h1: 'أدلة الاستثمار لقطر والخليج.',
-      sub: 'مراجع مبسّطة وواضحة حول الأسهم العالمية، والضوابط الشرعية، ومواعيد جلسات السوق الأمريكي بتوقيت الخليج.',
-      readLabel: 'اقرأ الدليل ←',
-      backLabel: '← جميع الأدلة'
+      metaTitle: 'مدونة سيال | أبحاث، أدلة، وأخبار الأسواق لقطر والخليج',
+      metaDesc: 'اقرأ مدونة سيال: أدلة استثمارية عملية، أبحاث الضوابط الشرعية (أيوفي)، شروحات أوقات السوق الأمريكي، وأحدث المقالات والأخبار للمستثمرين في قطر والخليج.',
+      kicker: 'مدونة سيال',
+      h1: 'أبحاث، أدلة، ومقالات عن الأسواق.',
+      sub: 'أدلة استثمارية عملية، أبحاث شرعية، شروحات للأسواق، وأحدث الأخبار مكتوبة في الدوحة للمستثمرين في قطر والخليج.',
+      topics: [
+        { key: 'all', label: 'جميع المقالات' },
+        { key: 'guide', label: 'أدلة عملية' },
+        { key: 'research', label: 'أبحاث شرعية' },
+        { key: 'news', label: 'الأسواق والأخبار' }
+      ],
+      readLabel: 'اقرأ المقال ←',
+      backLabel: '← جميع المقالات'
     }
   },
   support: {

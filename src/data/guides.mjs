@@ -1,17 +1,26 @@
 export const GUIDES = [
   {
     slug: 'us-stocks-qatar',
+    topic: 'guide',
     datePublished: '2026-12-01',
     dateModified: '2027-01-01',
+    dateDisplayEn: 'Dec 1, 2026',
+    dateDisplayAr: '1 ديسمبر 2026',
     readTimeEn: '4 min read',
-    readTimeAr: '٤ دقائق قراءة',
+    readTimeAr: '4 دقائق قراءة',
     hasLiveStatus: false,
     en: {
-      metaTitle: 'Investing in US Stocks from Qatar & the GCC | Sayal',
+      metaTitle: 'Investing in US Stocks from Qatar & the GCC | Sayal Blogs',
       metaDesc: 'Plain-English guide to investing in US stocks from Qatar and the GCC: the 3.64 QAR/USD peg, regional currencies, fractional shares, and software versus brokerage clarity.',
-      category: 'Getting Started',
+      category: 'Guide',
+      author: 'Sayal Research Team',
       h1: 'Investing in US Stocks from Qatar & the GCC',
       lead: 'How Gulf currency pegs work, why local-currency views remove friction, fractional shares and ETFs, and how Sayal fits alongside regulated brokerages.',
+      takeaways: [
+        'Qatar’s official 3.64 QAR/USD peg removes major FX swings when tracking US equities in riyals.',
+        'Fractional concepts and diversified ETFs (like VOO, QQQ, SPUS, and HLAL) simplify starting with any budget.',
+        'Practice with 100,000 QAR risk-free across 5,000+ US stocks and ETFs before linking a regulated brokerage account.'
+      ],
       bodyHtml: `
 <div class="notice"><strong>Educational guide:</strong> For financial education only. Sayal is financial software, not a broker, bank, or investment adviser.</div>
 
@@ -34,11 +43,17 @@ export const GUIDES = [
       ]
     },
     ar: {
-      metaTitle: 'الاستثمار في الأسهم الأمريكية من قطر والخليج | سيال',
+      metaTitle: 'الاستثمار في الأسهم الأمريكية من قطر والخليج | مدونة سيال',
       metaDesc: 'دليل مبسّط للاستثمار في الأسهم الأمريكية من قطر والخليج: سعر الربط 3.64 ر.ق، عملات الخليج، الأسهم الجزئية والصناديق، ودور سيال مقارنة بشركات الوساطة.',
-      category: 'البداية',
+      category: 'دليل عملي',
+      author: 'فريق أبحاث سيال',
       h1: 'الاستثمار في الأسهم الأمريكية من قطر والخليج',
       lead: 'كيف يعمل ربط العملات الخليجية بالدولار، وأهمية العرض بعملتك المحلية، والأسهم الجزئية وصناديق المؤشرات، ودور سيال كأداة برمجية.',
+      takeaways: [
+        'سعر الربط الرسمي 3.64 ريال لكل دولار يجعل متابعة الأسهم الأمريكية بالريال مستقرة وواضحة.',
+        'الأسهم الجزئية وصناديق المؤشرات (مثل VOO وQQQ وSPUS وHLAL) تتيح تنويعاً واسعاً بأي ميزانية.',
+        'تدرّب مجاناً برصيد 100,000 ر.ق افتراضي عبر أكثر من 5,000 سهم وصندوق أمريكي قبل ربط حساب وساطة.'
+      ],
       bodyHtml: `
 <div class="notice"><strong>تنبيه تعليمي:</strong> هذا الدليل للتثقيف المالي فقط. سيال تطبيق برمجي مالي وليس وسيطاً أو بنكاً أو مستشاراً استثمارياً.</div>
 
@@ -63,17 +78,26 @@ export const GUIDES = [
   },
   {
     slug: 'aaoifi-halal-stocks',
+    topic: 'research',
     datePublished: '2026-12-01',
     dateModified: '2027-01-01',
+    dateDisplayEn: 'Dec 1, 2026',
+    dateDisplayAr: '1 ديسمبر 2026',
     readTimeEn: '4 min read',
-    readTimeAr: '٤ دقائق قراءة',
+    readTimeAr: '4 دقائق قراءة',
     hasLiveStatus: false,
     en: {
-      metaTitle: 'How AAOIFI Standard 21 Halal Stock Screening Works | Sayal',
+      metaTitle: 'How AAOIFI Standard 21 Halal Stock Screening Works | Sayal Blogs',
       metaDesc: 'Plain-English breakdown of AAOIFI Standard 21 Shariah stock screening: core business exclusions plus the <30% debt, <30% interest deposits, and <5% non-permissible income rules.',
-      category: 'Shariah & Halal',
+      category: 'Shariah Research',
+      author: 'Sayal Research Team',
       h1: 'How AAOIFI Standard 21 Halal Stock Screening Works',
       lead: 'A clear look at how AAOIFI Shariah Standard 21 evaluates US stocks through business activity filters and three quarterly financial thresholds.',
+      takeaways: [
+        'AAOIFI Standard 21 applies a two-stage filter: permissible core business activity first, then quarterly balance-sheet ratios.',
+        'Quantitative thresholds: interest-bearing debt < 30% of market cap, interest deposits < 30% of market cap, and impure revenue < 5%.',
+        'Because share prices and quarterly reports change continuously, periodic re-screening inside Sayal keeps your watchlist current.'
+      ],
       bodyHtml: `
 <div class="notice"><strong>Educational disclaimer:</strong> This page summarizes published AAOIFI Standard 21 criteria for education only and is not a personal fatwa. Consult a qualified Shariah scholar for personal rulings.</div>
 
@@ -100,11 +124,17 @@ export const GUIDES = [
       ]
     },
     ar: {
-      metaTitle: 'كيف يعمل فحص الأسهم الحلال وفق معيار أيوفي 21 | سيال',
+      metaTitle: 'كيف يعمل فحص الأسهم الحلال وفق معيار أيوفي 21 | مدونة سيال',
       metaDesc: 'شرح مبسّط لمعيار أيوفي 21 لفحص الأسهم الأمريكية: استبعاد الأنشطة غير المباحة وقواعد أقل من 30% ديون، وأقل من 30% ودائع ربوية، وأقل من 5% إيرادات غير متوافقة.',
-      category: 'الضوابط الشرعية',
+      category: 'أبحاث شرعية',
+      author: 'فريق أبحاث سيال',
       h1: 'كيف يعمل فحص الأسهم الحلال وفق معيار أيوفي 21',
       lead: 'شرح واضح لكيفية تقييم الأسهم الأمريكية وفق معيار أيوفي الشرعي رقم 21 عبر ضوابط النشاط وثلاث نسب مالية فصلية.',
+      takeaways: [
+        'يعتمد معيار أيوفي 21 على مرحلتين: التحقق من إباحة النشاط الرئيسي أولاً، ثم فحص ثلاث نسب مالية فصلية.',
+        'الحدود المالية: ديون ربوية أقل من 30%، ودائع ربوية أقل من 30% من القيمة السوقية، وإيرادات غير متوافقة أقل من 5%.',
+        'تتغيّر النسب مع تحديث القوائم الفصلية وحركة السهم، لذلك يوفّر سيال فحصاً دورياً محدثاً.'
+      ],
       bodyHtml: `
 <div class="notice"><strong>تنبيه تعليمي:</strong> يلخّص هذا الدليل ضوابط معيار أيوفي 21 المنشورة للتثقيف فقط ولا يُعد فتوى شخصية. استشر دائماً مختصاً شرعياً.</div>
 
@@ -133,17 +163,26 @@ export const GUIDES = [
   },
   {
     slug: 'us-market-hours-qatar',
+    topic: 'news',
     datePublished: '2027-01-01',
     dateModified: '2027-01-01',
+    dateDisplayEn: 'Jan 1, 2027',
+    dateDisplayAr: '1 يناير 2027',
     readTimeEn: '3 min read',
-    readTimeAr: '٣ دقائق قراءة',
+    readTimeAr: '3 دقائق قراءة',
     hasLiveStatus: true,
     en: {
-      metaTitle: 'US Stock Market Hours in Qatar & GCC Time (Live Doha Status) | Sayal',
+      metaTitle: 'US Stock Market Hours in Qatar & GCC Time (Live Doha Status) | Sayal Blogs',
       metaDesc: 'Exact NYSE and NASDAQ opening, closing, pre-market, and after-hours times in Qatar (Doha AST), Kuwait, Bahrain, Jordan, and Oman — with live open/closed status.',
-      category: 'Market Hours',
+      category: 'Market Brief',
+      author: 'Sayal Research Team',
       h1: 'US Stock Market Hours in Qatar & GCC Time',
       lead: 'NYSE and NASDAQ opening bell, closing bell, pre-market, and US daylight saving shifts mapped cleanly to Doha and Gulf local time.',
+      takeaways: [
+        'Regular US hours in Qatar, Kuwait, Bahrain & Jordan (UTC+3): 4:30 PM – 11:00 PM in US Summer (EDT) and 5:30 PM – 12:00 AM in US Winter (EST).',
+        'Oman & UAE (UTC+4) run one hour later: 5:30 PM – 12:00 AM in Summer and 6:30 PM – 1:00 AM in Winter.',
+        'Check our live NYSE/NASDAQ clock, 2027 US holiday calendar, and 24-hour overnight breakdown anytime on the US Market Hours page.'
+      ],
       bodyHtml: `
 <div class="notice"><strong>Quick answer:</strong> NYSE and NASDAQ trade Monday to Friday. In <strong>Qatar, Kuwait, Bahrain, and Jordan (UTC+3)</strong>, regular hours run <strong>4:30 PM – 11:00 PM</strong> during US Summer (EDT) and <strong>5:30 PM – 12:00 AM</strong> during US Winter (EST). In <strong>Oman (UTC+4)</strong>, add one hour.</div>
 
@@ -169,11 +208,17 @@ export const GUIDES = [
       ]
     },
     ar: {
-      metaTitle: 'أوقات تداول السوق الأمريكي بتوقيت قطر والخليج (حالة السوق الحية) | سيال',
+      metaTitle: 'أوقات تداول السوق الأمريكي بتوقيت قطر والخليج (حالة السوق الحية) | مدونة سيال',
       metaDesc: 'مواعيد فتح وإغلاق بورصتي نيويورك وناسداك وجلسات ما قبل وبعد السوق بتوقيت قطر (الدوحة)، الكويت، البحرين، الأردن، وعُمان مع حالة السوق المباشرة.',
-      category: 'أوقات السوق',
+      category: 'ملخص الأسواق',
+      author: 'فريق أبحاث سيال',
       h1: 'أوقات تداول السوق الأمريكي بتوقيت قطر والخليج',
       lead: 'مواعيد الافتتاح والإغلاق وما قبل السوق وتبدّل التوقيت الصيفي الأمريكي بتوقيت الدوحة ودول الخليج.',
+      takeaways: [
+        'الجلسة الرسمية بتوقيت قطر والكويت والبحرين والأردن (UTC+3): من 4:30 م – 11:00 م صيفاً، ومن 5:30 م – 12:00 ص شتاءً.',
+        'بتوقيت الإمارات وعُمان (UTC+4) تتقدم الجلسة بساعة: من 5:30 م – 12:00 ص صيفاً، ومن 6:30 م – 1:00 ص شتاءً.',
+        'تابع الساعة الحية والعطلات الأمريكية الرسمية وجدول تداول 24 ساعة في أي وقت عبر صفحة أوقات السوق الأمريكي.'
+      ],
       bodyHtml: `
 <div class="notice"><strong>إجابة سريعة:</strong> تعمل بورصتا نيويورك وناسداك من الاثنين إلى الجمعة. بتوقيت <strong>قطر والكويت والبحرين والأردن (UTC+3)</strong> تكون الجلسة الرسمية من <strong>4:30 مساءً إلى 11:00 مساءً</strong> في الصيف الأمريكي، ومن <strong>5:30 مساءً إلى 12:00 منتصف الليل</strong> في الشتاء الأمريكي. وبتوقيت <strong>عُمان (UTC+4)</strong> أضف ساعة واحدة.</div>
 

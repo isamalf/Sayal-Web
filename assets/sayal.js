@@ -3,6 +3,33 @@
   'use strict';
 
   var IS_AR = document.documentElement.lang === 'ar';
+  var mainEl = document.getElementById('main');
+  var PAGE_TICKER = (mainEl && mainEl.dataset && mainEl.dataset.stockTicker) || '';
+
+  /* 0. Lightweight Non-PII GA4 Acquisition Attribution */
+  var trackEvent = function (name, extra) {
+    if (typeof window.gtag !== 'function') return;
+    var payload = {
+      page_path: window.location.pathname,
+      locale: IS_AR ? 'ar' : 'en'
+    };
+    if (PAGE_TICKER) payload.ticker = PAGE_TICKER;
+    if (extra) {
+      for (var k in extra) {
+        if (Object.prototype.hasOwnProperty.call(extra, k)) payload[k] = extra[k];
+      }
+    }
+    try { window.gtag('event', name, payload); } catch (e) {}
+  };
+
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[data-cta]') : null;
+    if (!link) return;
+    var cta = link.dataset.cta;
+    if (cta === 'app_store') trackEvent('app_store_click');
+    else if (cta === 'google_play') trackEvent('google_play_click');
+    if (PAGE_TICKER) trackEvent('stock_page_cta_click', { store: cta });
+  });
   var FLAGSHIP = {
     NVDA: 'nvda-qar', AAPL: 'aapl-qar', MSFT: 'msft-qar', TSLA: 'tsla-qar',
     AMZN: 'amzn-qar', GOOGL: 'googl-qar', META: 'meta-qar', SPUS: 'spus-qar',
@@ -128,6 +155,7 @@
         });
         if (res.ok) {
           statusEl.textContent = IS_AR ? 'تم استلام رسالتك. سنرد عليك قريباً.' : 'Message sent. We will reply soon.';
+          trackEvent('contact_form_submit', { form_source: window.location.pathname.indexOf('help-support') !== -1 ? 'support' : 'home' });
           form.reset();
         } else {
           setErrorWithEmail(IS_AR ? 'تعذر الإرسال. راسلنا مباشرة على' : 'Could not send. Email us directly at');
@@ -586,9 +614,13 @@
       var copyStatus = document.getElementById('invite-copy-status');
       if (wrap) wrap.classList.remove('hidden');
       if (codeEl) codeEl.textContent = code;
-      if (openBtn) openBtn.setAttribute('href', 'sayal://invite?ref=' + encodeURIComponent(code));
+      if (openBtn) {
+        openBtn.setAttribute('href', 'sayal://invite?ref=' + encodeURIComponent(code));
+        openBtn.addEventListener('click', function () { trackEvent('invite_open_app_click'); });
+      }
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
+          trackEvent('invite_code_copy');
           var done = function () {
             if (copyStatus) copyStatus.textContent = copyBtn.dataset.copied || (IS_AR ? 'تم النسخ!' : 'Copied!');
           };
@@ -601,4 +633,182 @@
       }
     }
   }
+
+  /* 11. Interactive Mouse-Drag & Touch-Swipe Seamless Auto-Rolling Stock Carousel */
+  var marqueeVp = document.querySelector('.marquee-viewport');
+  var marqueeTrack = marqueeVp ? marqueeVp.querySelector('.marquee-track') : null;
+  var marqueeGroup = marqueeVp ? marqueeVp.querySelector('.marquee-group') : null;
+  if (
+    marqueeVp && marqueeTrack && marqueeGroup &&
+    !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  ) {
+    marqueeVp.classList.add('marquee-js');
+    var isRtlDir = document.documentElement.dir === 'rtl';
+    var halfW = 0;
+    var offset = 0;
+    var velocity = 0;
+    var dragging = false;
+    var draggedDist = 0;
+    var pointerLocked = false;
+    var startX = 0;
+    var startY = 0;
+    var lastX = 0;
+    var lastTime = performance.now();
+    var hovered = false;
+    var inView = true;
+
+    var measure = function () {
+      halfW = marqueeGroup.offsetWidth || 1;
+      if (offset === 0 && isRtlDir) offset = -halfW * 0.5;
+    };
+    measure();
+    window.addEventListener('resize', measure, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = !!(entries[0] && entries[0].isIntersecting);
+      }, { rootMargin: '120px 0px' }).observe(marqueeVp);
+    }
+
+    var wrapOffset = function () {
+      if (halfW <= 0) return;
+      while (offset <= -halfW) offset += halfW;
+      while (offset > 0) offset -= halfW;
+    };
+
+    var stepMarquee = function (now) {
+      var dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      if (inView && !document.hidden) {
+        if (!dragging) {
+          if (Math.abs(velocity) > 2) {
+            offset += velocity * dt;
+            velocity *= Math.pow(0.08, dt);
+          } else {
+            velocity = 0;
+            if (!hovered) {
+              var baseSpeed = isRtlDir ? 42 : -42;
+              offset += baseSpeed * dt;
+            }
+          }
+          wrapOffset();
+        }
+        marqueeTrack.style.transform = 'translate3d(' + offset.toFixed(2) + 'px, 0, 0)';
+      }
+      window.requestAnimationFrame(stepMarquee);
+    };
+    window.requestAnimationFrame(stepMarquee);
+
+    marqueeVp.addEventListener('mouseenter', function () { hovered = true; });
+    marqueeVp.addEventListener('mouseleave', function () { hovered = false; });
+
+    var onStart = function (x, y) {
+      dragging = true;
+      pointerLocked = false;
+      draggedDist = 0;
+      startX = lastX = x;
+      startY = y;
+      velocity = 0;
+      marqueeVp.classList.add('is-dragging');
+    };
+    var onMove = function (x, y, evt) {
+      if (!dragging) return;
+      var dxTotal = x - startX;
+      var dyTotal = y - startY;
+      if (!pointerLocked) {
+        if (Math.abs(dyTotal) > Math.abs(dxTotal) && Math.abs(dyTotal) > 6) {
+          dragging = false;
+          marqueeVp.classList.remove('is-dragging');
+          return;
+        }
+        if (Math.abs(dxTotal) > 5) pointerLocked = true;
+      }
+      if (pointerLocked && evt && evt.cancelable) evt.preventDefault();
+      var dx = x - lastX;
+      lastX = x;
+      draggedDist += Math.abs(dx);
+      offset += dx;
+      velocity = dx * 55;
+      wrapOffset();
+      marqueeTrack.style.transform = 'translate3d(' + offset.toFixed(2) + 'px, 0, 0)';
+    };
+    var onEnd = function () {
+      if (!dragging) return;
+      dragging = false;
+      marqueeVp.classList.remove('is-dragging');
+    };
+
+    marqueeVp.addEventListener('mousedown', function (e) {
+      if (e.button !== 0) return;
+      onStart(e.clientX, e.clientY);
+    });
+    window.addEventListener('mousemove', function (e) { onMove(e.clientX, e.clientY, e); });
+    window.addEventListener('mouseup', onEnd);
+
+    marqueeVp.addEventListener('touchstart', function (e) {
+      if (!e.touches || !e.touches[0]) return;
+      onStart(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    marqueeVp.addEventListener('touchmove', function (e) {
+      if (!e.touches || !e.touches[0]) return;
+      onMove(e.touches[0].clientX, e.touches[0].clientY, e);
+    }, { passive: false });
+    marqueeVp.addEventListener('touchend', onEnd, { passive: true });
+    marqueeVp.addEventListener('touchcancel', onEnd, { passive: true });
+
+    marqueeVp.addEventListener('click', function (e) {
+      if (draggedDist > 8) {
+        e.preventDefault();
+        e.stopPropagation();
+        draggedDist = 0;
+      }
+    }, true);
+  }
+
+  /* 12. Blogs Topic Filter, Reading Progress Bar & Article Share Copy */
+  var blogFilterBtns = document.querySelectorAll('[data-blog-filter]');
+  var blogCards = document.querySelectorAll('[data-blog-card]');
+  if (blogFilterBtns.length && blogCards.length) {
+    blogFilterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var topic = btn.dataset.blogFilter;
+        blogFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        blogCards.forEach(function (card) {
+          var show = topic === 'all' || card.dataset.topic === topic;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  }
+
+  var progBar = document.getElementById('reading-progress');
+  if (progBar) {
+    var updateProgress = function () {
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docH > 0 ? Math.max(0, Math.min(100, (window.scrollY / docH) * 100)) : 0;
+      progBar.style.width = pct.toFixed(1) + '%';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  document.querySelectorAll('[data-copy-url]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.dataset.copyUrl || window.location.href;
+      var span = btn.querySelector('span');
+      var origText = span ? span.textContent : '';
+      var copiedText = btn.dataset.copied || (IS_AR ? 'تم النسخ' : 'Copied');
+      var done = function () {
+        if (span) {
+          span.textContent = copiedText;
+          setTimeout(function () { span.textContent = origText; }, 1800);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(done);
+      } else {
+        done();
+      }
+    });
+  });
 })();

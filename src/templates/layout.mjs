@@ -13,11 +13,11 @@ export function storePills(lang, theme = 'light', centered = false) {
   const appleCls = theme === 'dark' ? 'store-pill store-pill-on-dark' : 'store-pill store-pill-dark';
   const googleCls = theme === 'dark' ? 'store-pill store-pill-on-dark-ghost' : 'store-pill store-pill-secondary';
   return `<div class="btn-row${centered ? ' btn-row-center' : ''}">
-    <a href="${SITE.appStoreUrl}" target="_blank" rel="noopener noreferrer" class="${appleCls}" aria-label="${esc(t.appleLabel)}">
+    <a href="${SITE.appStoreUrl}" target="_blank" rel="noopener noreferrer" class="${appleCls}" data-cta="app_store" aria-label="${esc(t.appleLabel)}">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.41-.93-2.43-3.67zM14.8 5.09c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.95 2.79 1.02.08 2.05-.52 2.68-1.27z"/></svg>
       <span>${esc(t.appleLabel)}</span>
     </a>
-    <a href="${SITE.googlePlayUrl}" target="_blank" rel="noopener noreferrer" class="${googleCls}" aria-label="${esc(t.googleLabel)}">
+    <a href="${SITE.googlePlayUrl}" target="_blank" rel="noopener noreferrer" class="${googleCls}" data-cta="google_play" aria-label="${esc(t.googleLabel)}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.5.7-.5 1.3v17.8c0 .6.2 1 .5 1.3l.1.1L13.6 12v-.2L3.7 1.7l-.1.1z" fill="#00A0FF"/><path d="M16.9 15.3l-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1z" fill="#FFBC00"/><path d="M17 15.2l-3.4-3.2-10 10c.4.4 1 .5 1.7.1l11.7-6.9" fill="#FF3A44"/><path d="M17 8.8L5.3 1.9C4.6 1.5 4 1.6 3.6 2l10 10 3.4-3.2z" fill="#00D084"/></svg>
       <span>${esc(t.googleLabel)}</span>
     </a>
@@ -40,8 +40,9 @@ export function renderFaq(faqs) {
 
 function desertIllustrationHtml() {
   return `<div class="footer-art-wrap">
-    <img class="footer-desert-art" src="/assets/footer-desert.webp?v=5" alt="" width="2200" height="792" />
-    <img class="footer-palms-art" src="/assets/footer-palms.webp?v=2" alt="" width="517" height="432" />
+    <img class="footer-desert-art" src="/assets/footer-desert.webp?v=6" alt="" width="2200" height="792" />
+    <img class="footer-palms-art" src="/assets/footer-palms.webp?v=3" alt="" width="517" height="472" />
+    <img class="footer-bushes-art" src="/assets/footer-bushes-fg.webp?v=1" alt="" width="517" height="117" />
   </div>`;
 }
 
@@ -81,6 +82,7 @@ export function renderLayout({
   jsonLd = null,
   activeNav = '',
   showStickyPill = false,
+  pageTicker = '',
   content
 }) {
   const t = UI[lang];
@@ -142,7 +144,7 @@ export function renderLayout({
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="${fontsUrl}" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/sayal.css?v=13" />
+  <link rel="stylesheet" href="/assets/sayal.css?v=14" />
   ${schemaScript}
 </head>
 <body>
@@ -178,7 +180,7 @@ export function renderLayout({
     </div>
   </div>
 
-  <main id="main">
+  <main id="main"${pageTicker ? ` data-stock-ticker="${esc(pageTicker)}"` : ''}>
     ${content}
   </main>
 
@@ -211,7 +213,7 @@ export function renderLayout({
 
   ${showStickyPill ? `<a href="${dlHref}" id="sticky-pill" class="sticky-pill"><span class="sticky-dot" aria-hidden="true"></span><span>${esc(t.stickyCta)}</span></a>` : ''}
 
-  <script src="/assets/sayal.js?v=13" defer></script>
+  <script src="/assets/sayal.js?v=14" defer></script>
 </body>
 </html>`;
 }

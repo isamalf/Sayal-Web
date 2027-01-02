@@ -3,7 +3,7 @@
     "apps": [],
     "details": [
       {
-        "appID": "REPLACE_WITH_APPLE_TEAM_ID.com.sayal.app",
+        "appID": "BW8LZZBBY8.com.sayal.app",
         "paths": [
           "/invite",
           "/invite/*",

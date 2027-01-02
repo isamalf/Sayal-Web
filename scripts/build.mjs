@@ -24,7 +24,8 @@ import {
   renderGuidePage,
   renderSupportPage,
   renderLegalPage,
-  renderDeleteAccountPage
+  renderDeleteAccountPage,
+  render404Page
 } from '../src/templates/pages.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -85,15 +86,15 @@ for (const stock of STOCKS) {
   registerIndexable(arPath, { enPath, arPath, priority: '0.85', changefreq: 'weekly' });
 }
 
-// 6. Guides Hub (/guides/ & /ar/guides/) + 3 Evergreen Bilingual Guides (8 Pages)
-writeRoute('/guides/', renderGuidesHub('en', GUIDES));
-writeRoute('/ar/guides/', renderGuidesHub('ar', GUIDES));
-registerIndexable('/guides/', { enPath: '/guides/', arPath: '/ar/guides/', priority: '0.88', changefreq: 'monthly' });
-registerIndexable('/ar/guides/', { enPath: '/guides/', arPath: '/ar/guides/', priority: '0.88', changefreq: 'monthly' });
+// 6. Blogs Hub (/blogs/ & /ar/blogs/) + 3 Evergreen Bilingual Blog Articles (8 Pages)
+writeRoute('/blogs/', renderGuidesHub('en', GUIDES));
+writeRoute('/ar/blogs/', renderGuidesHub('ar', GUIDES));
+registerIndexable('/blogs/', { enPath: '/blogs/', arPath: '/ar/blogs/', priority: '0.88', changefreq: 'weekly' });
+registerIndexable('/ar/blogs/', { enPath: '/blogs/', arPath: '/ar/blogs/', priority: '0.88', changefreq: 'weekly' });
 
 for (const guide of GUIDES) {
-  const enPath = `/guides/${guide.slug}/`;
-  const arPath = `/ar/guides/${guide.slug}/`;
+  const enPath = `/blogs/${guide.slug}/`;
+  const arPath = `/ar/blogs/${guide.slug}/`;
   writeRoute(enPath, renderGuidePage(guide, 'en', GUIDES));
   writeRoute(arPath, renderGuidePage(guide, 'ar', GUIDES));
   registerIndexable(enPath, { enPath, arPath, priority: '0.85', changefreq: 'monthly' });
@@ -141,33 +142,25 @@ writeRoute('/delete-account/', renderDeleteAccountPage({
 }));
 registerIndexable('/delete-account/', { priority: '0.3', changefreq: 'yearly' });
 
-// 9. robots.txt (Allow major Search & AI Search bots)
-const robotsTxt = `User-agent: Googlebot
-Allow: /
+// 8B. Clean Custom 404 Page (GitHub Pages root 404.html)
+writeFileRel('404.html', render404Page());
 
-User-agent: Bingbot
+// 9. robots.txt (Allow major Search & AI Search bots, block generator source directories)
+const robotsAgents = [
+  'Googlebot',
+  'Bingbot',
+  'OAI-SearchBot',
+  'GPTBot',
+  'PerplexityBot',
+  'ClaudeBot',
+  'Applebot',
+  'Google-Extended',
+  '*'
+];
+const robotsTxt = `${robotsAgents.map((ua) => `User-agent: ${ua}
 Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: *
-Allow: /
+Disallow: /src/
+Disallow: /scripts/`).join('\n\n')}
 
 Sitemap: ${SITE.origin}/sitemap.xml
 `;
@@ -198,7 +191,7 @@ writeFileRel('sitemap.xml', sitemapXml);
 // 11. /llms.txt (<8 KB Markdown index for ChatGPT, Perplexity, Claude, Gemini)
 const llmsTxt = `# Sayal (sayal.qa)
 
-> Bilingual (English and Arabic) US stock investing and market-learning mobile platform built in Doha for Qatar and the GCC. Follow US stocks and Islamic ETFs in QAR (official 3.64 QAR/USD peg), KWD, JOD, OMR, BHD, or USD; practice risk-free with 100,000 QAR in virtual funds; read bilingual Sayal AI briefs; check AAOIFI Standard 21 Halal status; and optionally link a separate regulated brokerage account.
+> Bilingual (English and Arabic) US stock investing and market-learning mobile platform built in Doha for Qatar and the GCC. Explore 5,000+ US stocks and ETFs in QAR (official 3.64 QAR/USD peg), KWD, JOD, OMR, BHD, or USD; practice risk-free with 100,000 QAR in virtual funds; read bilingual Sayal AI briefs; check AAOIFI Standard 21 Halal status; and optionally link a separate regulated brokerage account.
 
 Slogan: Risk nothing. Learn everything. Then own it. (AR: تدرّب بدون مخاطرة. افهم السوق. وابدأ بثقة.)
 Last updated: ${SITE.lastMod}
@@ -219,11 +212,11 @@ Support: ${SITE.email}
 - [Download (EN)](${SITE.origin}/download/) | [العربية](${SITE.origin}/ar/download/)
 - [US Markets Directory (EN)](${SITE.origin}/markets/) | [العربية](${SITE.origin}/ar/markets/)
 - [Live US Stock Market Hours, Holidays & 24h Schedule (EN)](${SITE.origin}/us-market-hours/) | [العربية](${SITE.origin}/ar/us-market-hours/)
-- [Investing Guides Hub (EN)](${SITE.origin}/guides/) | [العربية](${SITE.origin}/ar/guides/)
+- [Sayal Blogs — Research, Guides & News (EN)](${SITE.origin}/blogs/) | [العربية](${SITE.origin}/ar/blogs/)
 - [Help & Support (EN)](${SITE.origin}/help-support/) | [العربية](${SITE.origin}/ar/help-support/)
 
-## Investing Guides
-${GUIDES.map((g) => `- [${g.en.h1}](${SITE.origin}/guides/${g.slug}/) | [العربية](${SITE.origin}/ar/guides/${g.slug}/): ${g.en.lead}`).join('\n')}
+## Sayal Blogs (Guides, Shariah Research & Market Briefs)
+${GUIDES.map((g) => `- [${g.en.h1}](${SITE.origin}/blogs/${g.slug}/) | [العربية](${SITE.origin}/ar/blogs/${g.slug}/): ${g.en.lead}`).join('\n')}
 
 ## 15 Flagship US Stocks & Islamic ETFs in QAR (EN + AR)
 ${STOCKS.map((s) => `- [${s.ticker} — ${s.en.shortName}](${SITE.origin}/stocks/${s.slug}/) | [العربية](${SITE.origin}/ar/stocks/${s.slug}/): ${s.exchange} · ${s.en.sector}`).join('\n')}
@@ -240,7 +233,7 @@ const aasa = {
   applinks: {
     apps: [],
     details: [{
-      appID: 'REPLACE_WITH_APPLE_TEAM_ID.com.sayal.app',
+      appID: 'BW8LZZBBY8.com.sayal.app',
       paths: ['/invite', '/invite/*', '/ar/invite', '/ar/invite/*', '/stocks/*', '/ar/stocks/*']
     }]
   }
@@ -252,7 +245,7 @@ const assetlinks = [{
   target: {
     namespace: 'android_app',
     package_name: 'com.sayal.app',
-    sha256_cert_fingerprints: ['REPLACE_WITH_PLAY_APP_SIGNING_SHA256']
+    sha256_cert_fingerprints: ['D8:4A:B3:D4:55:1C:8B:AE:B6:EA:B8:67:EC:E2:F5:FE:C3:E5:4A:A8:06:07:85:97:76:E8:BB:A3:B6:11:C0:EE']
   }
 }];
 writeFileRel('.well-known/assetlinks.json', JSON.stringify(assetlinks, null, 2) + '\n');

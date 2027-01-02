@@ -1,6 +1,6 @@
 # Sayal (sayal.qa)
 
-> Bilingual (English and Arabic) US stock investing and market-learning mobile platform built in Doha for Qatar and the GCC. Follow US stocks and Islamic ETFs in QAR (official 3.64 QAR/USD peg), KWD, JOD, OMR, BHD, or USD; practice risk-free with 100,000 QAR in virtual funds; read bilingual Sayal AI briefs; check AAOIFI Standard 21 Halal status; and optionally link a separate regulated brokerage account.
+> Bilingual (English and Arabic) US stock investing and market-learning mobile platform built in Doha for Qatar and the GCC. Explore 5,000+ US stocks and ETFs in QAR (official 3.64 QAR/USD peg), KWD, JOD, OMR, BHD, or USD; practice risk-free with 100,000 QAR in virtual funds; read bilingual Sayal AI briefs; check AAOIFI Standard 21 Halal status; and optionally link a separate regulated brokerage account.
 
 Slogan: Risk nothing. Learn everything. Then own it. (AR: تدرّب بدون مخاطرة. افهم السوق. وابدأ بثقة.)
 Last updated: 2027-01-01
@@ -21,13 +21,13 @@ Support: support@sayal.qa
 - [Download (EN)](https://sayal.qa/download/) | [العربية](https://sayal.qa/ar/download/)
 - [US Markets Directory (EN)](https://sayal.qa/markets/) | [العربية](https://sayal.qa/ar/markets/)
 - [Live US Stock Market Hours, Holidays & 24h Schedule (EN)](https://sayal.qa/us-market-hours/) | [العربية](https://sayal.qa/ar/us-market-hours/)
-- [Investing Guides Hub (EN)](https://sayal.qa/guides/) | [العربية](https://sayal.qa/ar/guides/)
+- [Sayal Blogs — Research, Guides & News (EN)](https://sayal.qa/blogs/) | [العربية](https://sayal.qa/ar/blogs/)
 - [Help & Support (EN)](https://sayal.qa/help-support/) | [العربية](https://sayal.qa/ar/help-support/)
 
-## Investing Guides
-- [Investing in US Stocks from Qatar & the GCC](https://sayal.qa/guides/us-stocks-qatar/) | [العربية](https://sayal.qa/ar/guides/us-stocks-qatar/): How Gulf currency pegs work, why local-currency views remove friction, fractional shares and ETFs, and how Sayal fits alongside regulated brokerages.
-- [How AAOIFI Standard 21 Halal Stock Screening Works](https://sayal.qa/guides/aaoifi-halal-stocks/) | [العربية](https://sayal.qa/ar/guides/aaoifi-halal-stocks/): A clear look at how AAOIFI Shariah Standard 21 evaluates US stocks through business activity filters and three quarterly financial thresholds.
-- [US Stock Market Hours in Qatar & GCC Time](https://sayal.qa/guides/us-market-hours-qatar/) | [العربية](https://sayal.qa/ar/guides/us-market-hours-qatar/): NYSE and NASDAQ opening bell, closing bell, pre-market, and US daylight saving shifts mapped cleanly to Doha and Gulf local time.
+## Sayal Blogs (Guides, Shariah Research & Market Briefs)
+- [Investing in US Stocks from Qatar & the GCC](https://sayal.qa/blogs/us-stocks-qatar/) | [العربية](https://sayal.qa/ar/blogs/us-stocks-qatar/): How Gulf currency pegs work, why local-currency views remove friction, fractional shares and ETFs, and how Sayal fits alongside regulated brokerages.
+- [How AAOIFI Standard 21 Halal Stock Screening Works](https://sayal.qa/blogs/aaoifi-halal-stocks/) | [العربية](https://sayal.qa/ar/blogs/aaoifi-halal-stocks/): A clear look at how AAOIFI Shariah Standard 21 evaluates US stocks through business activity filters and three quarterly financial thresholds.
+- [US Stock Market Hours in Qatar & GCC Time](https://sayal.qa/blogs/us-market-hours-qatar/) | [العربية](https://sayal.qa/ar/blogs/us-market-hours-qatar/): NYSE and NASDAQ opening bell, closing bell, pre-market, and US daylight saving shifts mapped cleanly to Doha and Gulf local time.
 
 ## 15 Flagship US Stocks & Islamic ETFs in QAR (EN + AR)
 - [NVDA — NVIDIA](https://sayal.qa/stocks/nvda-qar/) | [العربية](https://sayal.qa/ar/stocks/nvda-qar/): NASDAQ · Semiconductors & AI

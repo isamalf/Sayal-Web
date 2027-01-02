@@ -535,7 +535,7 @@ export function renderStockPage(stock, lang) {
   const arPath = `/ar/stocks/${stock.slug}/`;
   const homeHref = isAr ? '/ar/' : '/';
   const marketsHref = isAr ? '/ar/markets/' : '/markets/';
-  const guidesHref = isAr ? '/ar/guides/' : '/guides/';
+  const guidesHref = isAr ? '/ar/blogs/' : '/blogs/';
   const peers = STOCKS.filter((s) => s.ticker !== stock.ticker).slice(0, 5);
 
   const teaserCopy = isAr
@@ -724,6 +724,7 @@ export function renderStockPage(stock, lang) {
     activeNav: marketsHref,
     jsonLd,
     showStickyPill: true,
+    pageTicker: stock.ticker,
     content
   });
 }
@@ -882,13 +883,13 @@ export function renderMarketHoursPage(lang) {
 }
 
 /* ============================================================================
-   6. GUIDES CHOOSER HUB (/guides/ & /ar/guides/)
+   6. SAYAL BLOGS HUB (/blogs/ & /ar/blogs/) — GUIDES, RESEARCH, BRIEFS & NEWS
    ============================================================================ */
 export function renderGuidesHub(lang, allGuides) {
   const isAr = lang === 'ar';
   const d = PAGES.guidesHub[lang];
-  const path = isAr ? '/ar/guides/' : '/guides/';
-  const base = isAr ? '/ar/guides/' : '/guides/';
+  const path = isAr ? '/ar/blogs/' : '/blogs/';
+  const base = isAr ? '/ar/blogs/' : '/blogs/';
 
   const content = `
   <section class="section-tight">
@@ -899,22 +900,28 @@ export function renderGuidesHub(lang, allGuides) {
         <p class="sub-page">${esc(d.sub)}</p>
       </div>
 
+      <div class="blog-filter-bar" role="group" aria-label="${isAr ? 'تصفية المقالات' : 'Filter blog posts'}">
+        ${d.topics.map((tp, idx) => `<button type="button" class="filter-btn${idx === 0 ? ' active' : ''}" data-blog-filter="${esc(tp.key)}">${esc(tp.label)}</button>`).join('')}
+      </div>
+
       <div class="guides-grid">
-        ${allGuides.map((guide, idx) => {
+        ${allGuides.map((guide) => {
           const g = guide[lang];
           const readTime = isAr ? guide.readTimeAr : guide.readTimeEn;
-          const num = String(idx + 1).padStart(2, '0');
-          return `<a href="${base}${guide.slug}/" class="guide-card">
+          const dateDisp = isAr ? guide.dateDisplayAr : guide.dateDisplayEn;
+          return `<a href="${base}${guide.slug}/" class="guide-card" data-blog-card data-topic="${esc(guide.topic)}">
             <div>
               <div class="guide-card-meta">
                 <span class="guide-cat">${esc(g.category)}</span>
-                <span class="guide-time tabular">${esc(readTime)}</span>
+                <span class="guide-time tabular">${esc(dateDisp)} · ${esc(readTime)}</span>
               </div>
-              <span class="guide-num tabular" aria-hidden="true">${num}</span>
               <h2 class="guide-card-title">${esc(g.h1)}</h2>
               <p class="guide-card-lead">${esc(g.lead)}</p>
             </div>
-            <span class="guide-card-cta">${esc(d.readLabel)}</span>
+            <div class="blog-card-foot">
+              <span class="blog-card-author">${esc(g.author)}</span>
+              <span class="guide-card-cta">${esc(d.readLabel)}</span>
+            </div>
           </a>`;
         }).join('')}
       </div>
@@ -933,7 +940,7 @@ export function renderGuidesHub(lang, allGuides) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${SITE.origin}${isAr ? '/ar/' : '/'}` },
-        { '@type': 'ListItem', position: 2, name: isAr ? 'الأدلة' : 'Guides', item: `${SITE.origin}${path}` }
+        { '@type': 'ListItem', position: 2, name: isAr ? 'المدونة' : 'Blogs', item: `${SITE.origin}${path}` }
       ]
     }
   ]);
@@ -941,8 +948,8 @@ export function renderGuidesHub(lang, allGuides) {
   return renderLayout({
     lang,
     path,
-    enPath: '/guides/',
-    arPath: '/ar/guides/',
+    enPath: '/blogs/',
+    arPath: '/ar/blogs/',
     title: d.metaTitle,
     description: d.metaDesc,
     activeNav: path,
@@ -952,19 +959,20 @@ export function renderGuidesHub(lang, allGuides) {
 }
 
 /* ============================================================================
-   7. INDIVIDUAL GUIDE PAGES (/guides/[slug]/ & /ar/guides/[slug]/)
+   7. EDITORIAL BLOG ARTICLE PAGE (/blogs/[slug]/ & /ar/blogs/[slug]/)
    ============================================================================ */
 export function renderGuidePage(guide, lang, allGuides) {
   const isAr = lang === 'ar';
   const g = guide[lang];
   const hubMeta = PAGES.guidesHub[lang];
-  const enPath = `/guides/${guide.slug}/`;
-  const arPath = `/ar/guides/${guide.slug}/`;
+  const enPath = `/blogs/${guide.slug}/`;
+  const arPath = `/ar/blogs/${guide.slug}/`;
   const path = isAr ? arPath : enPath;
   const homeHref = isAr ? '/ar/' : '/';
-  const guidesHref = isAr ? '/ar/guides/' : '/guides/';
+  const blogsHref = isAr ? '/ar/blogs/' : '/blogs/';
   const others = allGuides.filter((x) => x.slug !== guide.slug);
   const readTime = isAr ? guide.readTimeAr : guide.readTimeEn;
+  const dateDisp = isAr ? guide.dateDisplayAr : guide.dateDisplayEn;
 
   const liveStatusPill = guide.hasLiveStatus
     ? `<div class="market-status-pill tabular" data-doha-status>
@@ -973,44 +981,80 @@ export function renderGuidePage(guide, lang, allGuides) {
       </div>`
     : '';
 
+  const takeawaysHtml = Array.isArray(g.takeaways) && g.takeaways.length
+    ? `<aside class="blog-takeaways" aria-label="${isAr ? 'أبرز النقاط' : 'Key takeaways'}">
+        <span class="blog-takeaways-kicker">${isAr ? 'أبرز النقاط' : 'Key takeaways'}</span>
+        <ul>
+          ${g.takeaways.map((pt) => `<li>${esc(pt)}</li>`).join('')}
+        </ul>
+      </aside>`
+    : '';
+
   const content = `
-  <section class="section-tight">
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <article class="section-tight blog-article">
     <div class="container-read">
-      <a href="${guidesHref}" class="back-link">${esc(hubMeta.backLabel)}</a>
+      <header class="blog-masthead">
+        <a href="${blogsHref}" class="back-link">${esc(hubMeta.backLabel)}</a>
 
-      <div class="guide-article-meta">
-        <span class="kicker">${esc(g.category)}</span>
-        <span class="guide-dot" aria-hidden="true">·</span>
-        <span class="guide-time tabular">${esc(readTime)}</span>
-      </div>
-      <h1 class="h1-page" style="margin-top:8px;">${esc(g.h1)}</h1>
-      <p class="sub-page">${esc(g.lead)}</p>
-      ${liveStatusPill}
+        <div class="blog-meta-pills">
+          <span class="guide-cat">${esc(g.category)}</span>
+          <span class="guide-time tabular">${esc(readTime)}</span>
+        </div>
 
-      <article class="prose-card prose">
+        <h1 class="blog-h1">${esc(g.h1)}</h1>
+        <p class="blog-lead">${esc(g.lead)}</p>
+
+        <div class="blog-byline">
+          <div class="blog-author-block">
+            <span class="blog-avatar" aria-hidden="true"><img src="${SITE.logoPath}" alt="" width="28" height="28" /></span>
+            <div>
+              <strong class="blog-author-name">${esc(g.author)}</strong>
+              <span class="blog-author-meta tabular">${isAr ? 'الدوحة، قطر' : 'Doha, Qatar'} · <time datetime="${esc(guide.datePublished)}">${esc(dateDisp)}</time></span>
+            </div>
+          </div>
+          <button type="button" class="blog-share-btn" data-copy-url="${SITE.origin}${path}" data-copied="${isAr ? 'تم نسخ الرابط' : 'Link copied'}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>${isAr ? 'نسخ الرابط' : 'Share link'}</span>
+          </button>
+        </div>
+
+        ${liveStatusPill}
+      </header>
+
+      ${takeawaysHtml}
+
+      <div class="blog-prose prose">
         ${g.bodyHtml}
-      </article>
+      </div>
+
+      <div class="teaser-card" style="margin-top:44px;">
+        <h2 class="h2" style="color:#FFFFFF;font-size:clamp(1.25rem,2.4vw,1.625rem);">${isAr ? 'طبّق ما قرأته في سيال بدون مخاطرة' : 'Put this into practice on Sayal'}</h2>
+        <p>${isAr ? 'استكشف أكثر من 5,000 سهم وصندوق أمريكي برصيد 100,000 ر.ق افتراضي، مع ملخصات سيال الذكية وفحص أيوفي الشرعي.' : 'Explore 5,000+ US stocks and ETFs with 100,000 QAR in virtual practice funds, bilingual AI briefs, and AAOIFI Halal checks.'}</p>
+        <div style="margin-top:20px;">${storePills(lang, 'dark', false)}</div>
+      </div>
 
       <div style="margin-top:48px;">
-        <h2 class="h2">${isAr ? 'أسئلة شائعة' : 'Common Questions'}</h2>
+        <h2 class="h2">${isAr ? 'أسئلة شائعة' : 'Frequently asked questions'}</h2>
         ${renderFaq(g.faqs)}
       </div>
 
       ${others.length ? `
         <div class="peer-strip">
-          <span style="font-size:0.8125rem;font-weight:600;color:var(--muted);">${isAr ? 'أدلة أخرى من سيال' : 'More guides from Sayal'}</span>
-          <div class="guide-next-list">
+          <span class="kicker">${isAr ? 'اقرأ أيضاً في مدونة سيال' : 'More from Sayal Blogs'}</span>
+          <div class="blog-more-grid">
             ${others.map((o) => `
-              <a href="${guidesHref}${o.slug}/" class="guide-next-link">
-                <span>${esc(o[lang].h1)}</span>
-                <span aria-hidden="true">${isAr ? '←' : '→'}</span>
+              <a href="${blogsHref}${o.slug}/" class="blog-more-card">
+                <span class="guide-cat">${esc(o[lang].category)}</span>
+                <strong class="blog-more-title">${esc(o[lang].h1)}</strong>
+                <span class="blog-more-cta">${esc(hubMeta.readLabel)}</span>
               </a>
             `).join('')}
           </div>
         </div>
       ` : ''}
     </div>
-  </section>`;
+  </article>`;
 
   const jsonLd = baseJsonLd(lang, [
     {
@@ -1028,7 +1072,7 @@ export function renderGuidePage(guide, lang, allGuides) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: isAr ? 'الرئيسية' : 'Home', item: `${SITE.origin}${homeHref}` },
-        { '@type': 'ListItem', position: 2, name: isAr ? 'الأدلة' : 'Guides', item: `${SITE.origin}${guidesHref}` },
+        { '@type': 'ListItem', position: 2, name: isAr ? 'المدونة' : 'Blogs', item: `${SITE.origin}${blogsHref}` },
         { '@type': 'ListItem', position: 3, name: g.h1, item: `${SITE.origin}${path}` }
       ]
     },
@@ -1049,8 +1093,9 @@ export function renderGuidePage(guide, lang, allGuides) {
     arPath,
     title: g.metaTitle,
     description: g.metaDesc,
-    activeNav: guidesHref,
+    activeNav: blogsHref,
     jsonLd,
+    showStickyPill: true,
     content
   });
 }
@@ -1211,4 +1256,32 @@ ${bodyHtml}
     { '@type': 'WebPage', '@id': `${SITE.origin}${path}#webpage`, url: `${SITE.origin}${path}`, name: title, description, inLanguage: 'en' }
   ]);
   return renderLayout({ lang: 'en', path, title, description, jsonLd, content });
+}
+
+/* ============================================================================
+   10. CUSTOM 404 PAGE (404.html)
+   ============================================================================ */
+export function render404Page() {
+  const content = `
+  <section class="section">
+    <div class="container-read" style="text-align:center;">
+      <span class="kicker">404</span>
+      <h1 class="h1-page" style="margin-top:10px;">Page not found.</h1>
+      <p class="sub-page" style="margin-inline:auto;">The page you requested may have moved or no longer exists. Explore US stocks in QAR, read Sayal Blogs, or head back home.</p>
+      <div class="btn-row btn-row-center" style="margin-top:28px;">
+        <a href="/" class="btn btn-dark">Back to Home</a>
+        <a href="/markets/" class="btn btn-outline">Explore Markets</a>
+        <a href="/blogs/" class="btn btn-outline">Sayal Blogs</a>
+      </div>
+    </div>
+  </section>`;
+
+  return renderLayout({
+    lang: 'en',
+    path: '/404.html',
+    title: 'Page Not Found | Sayal',
+    description: 'The requested page on sayal.qa could not be found.',
+    robotsMeta: 'noindex, nofollow',
+    content
+  });
 }
